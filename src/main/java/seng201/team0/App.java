@@ -1,5 +1,6 @@
 package seng201.team0;
 
+import org.w3c.dom.ls.LSOutput;
 import seng201.team0.gui.MainWindow;
 
 /**
@@ -8,6 +9,7 @@ import seng201.team0.gui.MainWindow;
  */
 public class App {
 
+
     /**
      * Entry point which runs the javaFX application
      * Due to how JavaFX works we must call MainWindow.launchWrapper() from here,
@@ -15,6 +17,7 @@ public class App {
      * @param args program arguments from command line
      */
     public static void main(String[] args) {
+        System.out.println("Hello");
         MainWindow.launchWrapper(args);
     }
 }
