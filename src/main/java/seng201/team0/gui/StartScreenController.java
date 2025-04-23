@@ -19,9 +19,29 @@ public class StartScreenController extends ScreenController {
     private Button StartButton;
 
     @FXML
+    private void initialize() {
+        StartButton.setDisable(true);
+    }
+
+
+    @FXML
+    void nameEntered(ActionEvent event) {
+        String name = NameField.getText();
+
+        if (!name.isEmpty()){
+            getGameManager().setPlayer(name);
+            StartButton.setDisable(false);
+        }
+
+        else {
+            StartButton.setDisable(true);
+        }
+    }
+
+    @FXML
     void onStartClicked(ActionEvent event) {
         getGameManager().startMenuEnter();
-        getGameManager().setPlayer(NameField.getText());
+
         System.out.println(NameField.getText());
         System.out.println(getGameManager().getPlayer().getName());
     }

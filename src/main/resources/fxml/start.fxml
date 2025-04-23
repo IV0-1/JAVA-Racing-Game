@@ -9,7 +9,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1" fx:controller="seng201.team0.gui.StartScreenController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.StartScreenController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -28,7 +28,7 @@
       </Text>
       <Button fx:id="StartButton" mnemonicParsing="false" onAction="#onStartClicked" prefHeight="98.0" prefWidth="427.0" text="Start" GridPane.columnIndex="1" GridPane.rowIndex="2" />
       <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-      <TextField fx:id="NameField" promptText="What is your name?" GridPane.columnIndex="1" GridPane.rowIndex="1">
+      <TextField fx:id="NameField" onAction="#nameEntered" promptText="What is your name?" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <font>
             <Font size="18.0" />
          </font>

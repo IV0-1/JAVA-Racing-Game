@@ -24,7 +24,6 @@ public class StartMenuScreenController extends ScreenController {
     @FXML
     void onGarageClicked(ActionEvent event) {
         getGameManager().garageScreenEnter();
-
     }
 
     @FXML
@@ -34,15 +33,6 @@ public class StartMenuScreenController extends ScreenController {
 
     @FXML
     void onStartClicked(ActionEvent event) {
-
-    }
-
-
-    public void updateHelloLabel(){
-        if (getGameManager().getPlayer() != null) {
-            String playerName = getGameManager().getPlayer().getName();
-            helloLabel.setText("Hello, " + playerName + "!");
-        }
     }
 
 
