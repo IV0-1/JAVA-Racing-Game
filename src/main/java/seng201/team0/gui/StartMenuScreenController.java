@@ -35,6 +35,19 @@ public class StartMenuScreenController extends ScreenController {
     void onStartClicked(ActionEvent event) {
     }
 
+    @FXML
+    private void initialize() {
+        updateHelloLabel();
+    }
+
+
+    public void updateHelloLabel(){
+        if (getGameManager().getPlayer() != null) {
+            String playerName = getGameManager().getPlayer().getName();
+            helloLabel.setText("Hello, " + playerName + "!");
+        }
+    }
+
 
     /**
      * Do all these 3 for each controller
