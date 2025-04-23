@@ -4,6 +4,8 @@ import seng201.team0.gui.MainWindow;
 
 import java.util.ArrayList;
 
+import seng201.team0.gui.FXAppEntry;
+
 /**
  * Default entry point class
  * @author seng201 teaching team
@@ -18,6 +20,6 @@ public class App {
      */
     public static void main(String[] args) {
         System.out.println("Hello");
-        MainWindow.launchWrapper(args);
+        FXAppEntry.launch(FXAppEntry.class, args);
     }
 }

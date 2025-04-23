@@ -7,12 +7,16 @@ public class Player {
     private static ArrayList<Car> carsOwned;
     private static ArrayList<Part> partsOwned;
     private static int money;
-    private final String name;
-    private final int difficulty;
-    private final int season_length;
+    private static String name;
+    private int difficulty;
+    private int season_length;
 
     // ?? I could not use the partsOwned therefore intelij suggested to create this
     public boolean getPartsOwned;
+
+    public Player(String name){
+        this.name = name;
+    };
 
     public Player(String name, int difficulty, int season_length, int money) {
         this.name = name;
@@ -40,6 +44,8 @@ public class Player {
     public String getName() {
         return name;
     }
+
+    public void setName(String name){name = name;}
 
     public int getDifficulty() {
         return difficulty;
