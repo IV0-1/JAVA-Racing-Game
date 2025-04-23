@@ -55,7 +55,7 @@ public class Player {
 
     // remove later, setMoney not needed
     public void setMoney(int amount) {
-        this.money = amount;
+        money = amount;
     }
 
     public static void deductMoney(int amount) {
@@ -63,7 +63,7 @@ public class Player {
     }
 
     public void addMoney(int amount) {
-        this.money += amount;
+        money += amount;
     }
 
     public static void addCar(Car car) {
