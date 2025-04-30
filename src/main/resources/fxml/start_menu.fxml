@@ -86,9 +86,9 @@
             <RowConstraints maxHeight="223.0" minHeight="10.0" prefHeight="68.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" text="Easy" GridPane.halignment="CENTER" />
-            <Button mnemonicParsing="false" prefHeight="100.0" prefWidth="100.0" text="Hard" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-            <Label text="Difficutlty" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+            <Button fx:id="EasyButton" mnemonicParsing="false" onAction="#onEasyButtonClicked" prefHeight="100.0" prefWidth="100.0" text="Easy" GridPane.halignment="CENTER" />
+            <Button fx:id="HardButton" mnemonicParsing="false" onAction="#onHardButtonClicked" prefHeight="100.0" prefWidth="100.0" text="Hard" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
+            <Label fx:id="DifficultyLabel" text="Difficutlty" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP" />
          </children>
       </GridPane>
    </children>

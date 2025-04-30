@@ -9,6 +9,16 @@ import javafx.scene.control.Label;
 
 public class StartMenuScreenController extends ScreenController {
 
+
+    @FXML
+    private Label DifficultyLabel;
+
+    @FXML
+    private Button EasyButton;
+
+    @FXML
+    private Button HardButton;
+
     @FXML
     private Button garageButton;
 
@@ -20,6 +30,18 @@ public class StartMenuScreenController extends ScreenController {
 
     @FXML
     private Button startGameButton;
+
+    @FXML
+    void onHardButtonClicked(ActionEvent event) {
+        String difficulty = getGameManager().setDifficulty("Hard");
+        DifficultyLabel.setText("Difficulty:" + difficulty);
+    }
+
+    @FXML
+    void onEasyButtonClicked(ActionEvent event) {
+        String difficulty = getGameManager().setDifficulty("Easy");
+        DifficultyLabel.setText("Difficulty:" + difficulty);
+    }
 
     @FXML
     void onGarageClicked(ActionEvent event) {

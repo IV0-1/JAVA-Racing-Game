@@ -10,6 +10,8 @@ public class GameManager {
 
     private Player player;
 
+    private String Difficulty = "Easy";
+
     public GameManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchStartScreen(this);
@@ -36,11 +38,28 @@ public class GameManager {
     }
 
 
+    /**
+     * GetPlayer
+     * @return
+     */
     public Player getPlayer(){
         return player;
     }
 
+    /**
+     * Set Player's Name
+     * @param name
+     */
     public void setPlayer(String name){
         player = new Player(name);
+    }
+
+    /**
+     * Set Game difficutly
+     * @param difficulty
+     */
+    public String setDifficulty(String difficulty) {
+        difficulty = difficulty;
+        return difficulty;
     }
 }
