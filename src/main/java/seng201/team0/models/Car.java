@@ -1,8 +1,7 @@
 package seng201.team0.models;
 
-import seng201.team0.App;
-
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Car {
     private String name;
@@ -20,6 +19,9 @@ public class Car {
     private int yPosition;
     private int currentFuel;
     private final int maxFuel;
+    private boolean hasCrashed;
+    private Random random;
+    private static final int SEED = 201;
 
     public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost) {
         this.name = name;
@@ -36,6 +38,9 @@ public class Car {
         this.currentFuel = maxFuel;
         this.xPosition = 0;
         this.yPosition = 0;
+
+        this.hasCrashed = false;
+        this.random = new Random(SEED);
     }
 
     private boolean move(int dx, int dy) {
@@ -99,4 +104,31 @@ public class Car {
     public void addUpgrade(Part part) {
         upgrades.add(part);
     }
+    public boolean checkForCrash() {
+        if (hasCrashed) {
+            return true; // Car already crashed
+        }
+
+        // Simple crash calculation:
+        // Base chance (20%) minus reliability factor
+        // For reliability 100, crash chance is 0%
+        // For reliability 0, crash chance is 20%
+        double crashChance = 20.0 - (reliability / 5.0);
+
+        // Ensure crash chance is always at least 1% (even for very reliable cars)
+        crashChance = Math.max(1.0, crashChance);
+
+        // Generate random number between 0-100
+        double randomValue = random.nextDouble() * 100;
+
+        // Check if crash occurs
+        boolean crashes = randomValue < crashChance;
+
+        if (crashes) {
+            this.hasCrashed = true;
+            System.out.println(name + " has crashed!");
+        }
+        return crashes;
+    }
+
 }
