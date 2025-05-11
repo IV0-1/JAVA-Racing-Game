@@ -17,8 +17,8 @@ public class Player {
         this.name = name;
         this.carsOwned = new ArrayList<Car>();
         this.partsOwned = new ArrayList<Part>();
-        this.money = 20000;
-        this.season_length = 10;
+        this.money = 30000;
+        this.season_length = 20;
 
         carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
     };
