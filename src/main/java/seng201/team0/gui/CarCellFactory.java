@@ -25,7 +25,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                     // Add a 'hero' image of a rocket
 
                     // Rocket emoji taken from: https://creazilla.com/nodes/52975-rocket-emoji-clipart
-                    ImageView imageView = new ImageView("/images/rockets.png");
+                    ImageView imageView = new ImageView("/images/rockets.png"); //(car.getImage) for each one
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(50);
                     imageView.setFitHeight(50);
@@ -39,7 +39,10 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                     vBox.getChildren().addAll(
                             nameLabel,
                             new Label(String.format("Fuel level: %s",car.getFuelEconomy())),
-                            new Label(String.format("Handling level: %s", car.getHandling()))
+                            new Label(String.format("Handling level: %s", car.getHandling())),
+                            new Label(String.format("Fuel level: %s",car.getSpeed())),
+                            new Label(String.format("Fuel level: %s",car.getCost())),
+                            new Label(String.format("Handling level: %s", car.getReliability()))
                     );
                     // Add the image and the VBox to the HBox
                     hBox.getChildren().addAll(

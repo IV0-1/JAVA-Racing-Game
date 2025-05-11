@@ -72,7 +72,7 @@ public class Car {
     public int getHandling() { return handling; }
     public int getReliability() { return reliability; }
     public int getFuelEconomy() { return fuelEconomy; }
-    public static int getCost() { return cost; }
+    public int getCost() { return cost; }
     public ArrayList<Part> getUpgrades() { return upgrades; }
     public void deductFuel(int amount){this.fuelEconomy -= amount;}
     public void addFuel(int amount){this.fuelEconomy += amount;}
