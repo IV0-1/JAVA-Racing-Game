@@ -8,6 +8,7 @@ import seng201.team0.GameManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import seng201.team0.models.Car;
+import seng201.team0.models.Part;
 import seng201.team0.services.Shop_Handler;
 
 
@@ -17,6 +18,8 @@ public class ShopScreenController extends ScreenController{
 
     @FXML
     ListView<Car> carsOnSaleListView;
+    @FXML
+    ListView<Part> partListView;
 
     @FXML
     private Button backButton;
@@ -32,8 +35,10 @@ public class ShopScreenController extends ScreenController{
     @FXML
     public void initialize() {
         carsOnSaleListView.setCellFactory(new CarCellFactory());
+        partListView.setCellFactory(new PartCellFactory());
 //        carsOnSaleListView.setItems(FXCollections.observableArrayList(getGameManager().getPlayer().getCarsOwned()));
         carsOnSaleListView.setItems(FXCollections.observableArrayList(shopService.getCarsForSale()));
+        partListView.setItems(FXCollections.observableArrayList(shopService.getPartsForSale()));
 
 //        carsOwnedListView.getSelectionModel().getSelectionMode(SelectionMode.MULTIPLE);
         carsOnSaleListView.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
