@@ -55,6 +55,7 @@ public class StartMenuScreenController extends ScreenController {
 
     @FXML
     void onStartClicked(ActionEvent event) {
+        getGameManager().gameScreenEnter();
     }
 
     @FXML
