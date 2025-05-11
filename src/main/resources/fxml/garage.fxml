@@ -21,10 +21,13 @@
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <ListView fx:id="carsOwnedListView" prefHeight="200.0" prefWidth="200.0" GridPane.rowIndex="1">
+      <ListView fx:id="carsOwnedListView" prefHeight="50.0" prefWidth="50.0" GridPane.rowIndex="1">
          <padding>
             <Insets left="10.0" right="10.0" />
          </padding>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
       </ListView>
       <ListView prefHeight="512.0" prefWidth="345.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <padding>

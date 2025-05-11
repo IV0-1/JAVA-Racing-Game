@@ -25,7 +25,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                     // Add a 'hero' image of a rocket
 
                     // Rocket emoji taken from: https://creazilla.com/nodes/52975-rocket-emoji-clipart
-                    ImageView imageView = new ImageView("/images/rocket.png");
+                    ImageView imageView = new ImageView("/images/rockets.png");
                     imageView.setPreserveRatio(true);
                     imageView.setFitWidth(50);
                     imageView.setFitHeight(50);
@@ -50,6 +50,5 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                 }
             }
         };
-
     }
 }

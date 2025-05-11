@@ -30,7 +30,6 @@ public class GarageScreenController extends  ScreenController{
             System.out.println("Action");
             System.out.println("Current Selection: " + carsOwnedListView.getSelectionModel().getSelectedItems());
         });
-
     };
 
 
