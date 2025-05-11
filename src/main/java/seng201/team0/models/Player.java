@@ -4,11 +4,10 @@ import java.util.ArrayList;
 
 public class Player {
 
-    private static ArrayList<Car> carsOwned;
-    private static ArrayList<Part> partsOwned;
-    private static int money;
-    private static String name;
-    private int difficulty;
+    private ArrayList<Car> carsOwned;
+    private ArrayList<Part> partsOwned;
+    private int money;
+    private String name;
     private int season_length;
 
     // ?? I could not use the partsOwned therefore intelij suggested to create this
@@ -16,11 +15,16 @@ public class Player {
 
     public Player(String name){
         this.name = name;
+        this.carsOwned = new ArrayList<Car>();
+        this.partsOwned = new ArrayList<Part>();
+        this.money = 1000;
+        this.season_length = 10;
+
+        carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
     };
 
     public Player(String name, int difficulty, int season_length, int money) {
         this.name = name;
-        this.difficulty = difficulty;
         this.season_length = season_length;
         this.money = money;
         this.carsOwned = new ArrayList<Car>();
@@ -37,7 +41,7 @@ public class Player {
         return partsOwned;
     }
 
-    public static int getMoney() {
+    public int getMoney() {
         return money;
     }
 
@@ -47,15 +51,11 @@ public class Player {
 
     public void setName(String name){name = name;}
 
-    public int getDifficulty() {
-        return difficulty;
-    }
-
     public int getSeason() {
         return season_length;
     }
 
-    public static void addPart(Part part) {
+    public void addPart(Part part) {
         partsOwned.add(part);
     }
 
@@ -64,7 +64,7 @@ public class Player {
         money = amount;
     }
 
-    public static void deductMoney(int amount) {
+    public void deductMoney(int amount) {
         money -= amount;
     }
 
@@ -72,11 +72,11 @@ public class Player {
         money += amount;
     }
 
-    public static void addCar(Car car) {
+    public void addCar(Car car) {
         carsOwned.add(car);
     }
 
-    public static boolean removeCar(Car car) {
+    public boolean removeCar(Car car) {
         return carsOwned.remove(car);
     }
 
@@ -119,7 +119,6 @@ public class Player {
     public String toString() {
         return "Player: " + name +
                 "\nMoney: $" + money +
-                "\nDifficulty: " + difficulty +
                 "\nSeason Length: " + season_length +
                 "\nCars Owned: " + carsOwned.size() +
                 "\nParts Owned: " + partsOwned.size();

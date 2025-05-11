@@ -2,7 +2,10 @@ package seng201.team0;
 
 import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.models.Car;
 import seng201.team0.models.Player;
+
+import java.util.ArrayList;
 
 public class GameManager {
 
@@ -52,7 +55,22 @@ public class GameManager {
      */
     public void setPlayer(String name){
         player = new Player(name);
+        player.addCar(new Car("Basic", 10, 10, 10, 10, 10));
     }
+
+    /**
+     * Create a new player with custom settings (fOR USE IN FUTURE)
+     * @param name Player's name
+     * @param difficulty Game difficulty level
+     * @param seasonLength Season length
+     * @param startingMoney Starting amount of money
+     */
+    public void setPlayer(String name, int difficulty, int seasonLength, int startingMoney) {
+        player = new Player(name, difficulty, seasonLength, startingMoney);
+        // Add a basic starter car to the player
+        player.addCar(new Car("Basic", 10, 10, 10, 10, 10));
+    }
+
 
     /**
      * Set Game difficutly

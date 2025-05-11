@@ -47,59 +47,59 @@ class Garage_Handler{
         return car.toString();
     }
 
-    public boolean buyPart(Player player, Part part){
-        if(Player.getMoney() >= Part.getCost()){
-            Player.deductMoney(part.getCost());
-            Player.addPart(part);
-            return true;
-
-        }
-        return false;
+//    public boolean buyPart(Player player, Part part){
+//        if(Player.getMoney() >= Part.getCost()){
+//            Player.deductMoney(part.getCost());
+////            Player.addPart(part);
+//            return true;
+//
+//        }
+//        return false;
 
     }
 
-    public String viewPart(Part part) {
-        return part.toString();
-    }
-    public void viewAvailableUpgrades(Car car) {
-        System.out.println("Current Upgrade Level: " + car.getUpgradeLevel());
-        if (car.canUpgrade()) {
-            System.out.println("Next Upgrade Cost: $" + car.getUpgradeCost());
-        } else {
-            System.out.println("This car is fully upgraded.");
-        }
-    }
+//    public String viewPart(Part part) {
+//        return part.toString();
+//    }
+//    public void viewAvailableUpgrades(Car car) {
+//        System.out.println("Current Upgrade Level: " + car.getUpgradeLevel());
+//        if (car.canUpgrade()) {
+//            System.out.println("Next Upgrade Cost: $" + car.getUpgradeCost());
+//        } else {
+//            System.out.println("This car is fully upgraded.");
+//        }
+//    }
 
-    public boolean upgradeCar(Player player, Car car) {
-        if (!car.canUpgrade()) {
-            System.out.println("Max upgrade level reached.");
-            return false;
-        }
+//    public boolean upgradeCar(Player player, Car car) {
+//        if (!car.canUpgrade()) {
+//            System.out.println("Max upgrade level reached.");
+//            return false;
+//        }
 
-        int cost = car.getUpgradeCost();
-        if (player.getMoney() < cost) {
-            System.out.println("Not enough money to upgrade.");
-            return false;
-        }
-
-        player.deductMoney(cost);
-        car.upgrade();
-        System.out.println("Car upgraded to level " + car.getUpgradeLevel());
-        return true;
-    }
-
-    // Reset (undo) the last upgrade
-    public boolean resetLastUpgrade(Player player, Car car) {
-        if (car.getUpgradeLevel() <= 0) {
-            System.out.println("No upgrades to reset.");
-            return false;
-        }
-        car.downgrade();
-        int refundAmount = car.getUpgradeCost();
-        player.addMoney(refundAmount);
-        System.out.println("Upgrade reverted. Refunded $" + refundAmount);
-        return true;
-    }
-
-
-}
+//        int cost = car.getUpgradeCost();
+//        if (player.getMoney() < cost) {
+//            System.out.println("Not enough money to upgrade.");
+//            return false;
+//        }
+//
+//        player.deductMoney(cost);
+//        car.upgrade();
+//        System.out.println("Car upgraded to level " + car.getUpgradeLevel());
+//        return true;
+//    }
+//
+//    // Reset (undo) the last upgrade
+//    public boolean resetLastUpgrade(Player player, Car car) {
+//        if (car.getUpgradeLevel() <= 0) {
+//            System.out.println("No upgrades to reset.");
+//            return false;
+//        }
+//        car.downgrade();
+//        int refundAmount = car.getUpgradeCost();
+//        player.addMoney(refundAmount);
+//        System.out.println("Upgrade reverted. Refunded $" + refundAmount);
+//        return true;
+//    }
+//
+//
+//}
