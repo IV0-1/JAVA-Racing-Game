@@ -91,10 +91,17 @@ public class Car {
     }
     public double getMaxFuel(){return maxFuel;}
 
+
+
+
+
     //Upgrade system
     public int getUpgradeLevel(){return upgradeLevel;}
     public int getUpgradeCost() {return baseUpgradeCost * (upgradeLevel + 1);}
     public boolean canUpgrade(){return upgradeLevel < maxUpgradgeLevel;}
+
+
+
 
     public void upgrade(){
         if (canUpgrade()){
@@ -149,5 +156,21 @@ public class Car {
         }
         return crashes;
     }
+
+    private List<Part> equippedParts = new ArrayList<>();
+
+    public void equipPart(Part part) {
+        equippedParts.add(part);
+    }
+
+    public boolean hasEquippedPartType(Class<?> partType) {
+        for (Part part : equippedParts) {
+            if (part.getClass().equals(partType)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 
 }

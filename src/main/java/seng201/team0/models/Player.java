@@ -1,5 +1,5 @@
 package seng201.team0.models;
-import java.util.Random;
+
 import java.util.ArrayList;
 
 public class Player {
@@ -11,34 +11,28 @@ public class Player {
     private int season_length;
     private Car carEquipped;
 
-    // ?? I could not use the partsOwned therefore intelij suggested to create this
-    public boolean getPartsOwned;
-
-    public Player(String name){
+    public Player(String name) {
         this.name = name;
-        this.carsOwned = new ArrayList<Car>();
-        this.partsOwned = new ArrayList<Part>();
+        this.carsOwned = new ArrayList<>();
+        this.partsOwned = new ArrayList<>();
         this.money = 40000;
         this.season_length = 20;
         addStarterItems();
-        //carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
-    };
+    }
 
     public Player(String name, int season_length, int money) {
         this.name = name;
         this.season_length = season_length;
         this.money = money;
-        this.carsOwned = new ArrayList<Car>();
-        this.partsOwned = new ArrayList<Part>();
+        this.carsOwned = new ArrayList<>();
+        this.partsOwned = new ArrayList<>();
         addStarterItems();
-
     }
 
     private void addStarterItems() {
         Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
         carsOwned.add(starterCar);
         this.carEquipped = starterCar;
-        partsOwned.add(new Part("Starter Engine", "Speed", 5, 1000));
     }
 
     // Getters
@@ -58,7 +52,7 @@ public class Player {
         return name;
     }
 
-    public Car getCarEquipped(){
+    public Car getCarEquipped() {
         return carEquipped;
     }
 
@@ -66,8 +60,10 @@ public class Player {
         return season_length;
     }
 
-
-    public void setName(String name){name = name;}
+    // Setters and actions
+    public void setName(String name) {
+        this.name = name;
+    }
 
     public void setCarEquipped(Car car) {
         if (carsOwned.contains(car)) {
@@ -81,7 +77,6 @@ public class Player {
         partsOwned.add(part);
     }
 
-    // remove later, setMoney not needed
     public void setMoney(int amount) {
         money = amount;
     }
@@ -106,16 +101,13 @@ public class Player {
         return partsOwned.remove(part);
     }
 
-
     public boolean canAfford(int cost) {
         return money >= cost;
     }
 
-
     public boolean ownsCar(Car car) {
         return carsOwned.contains(car);
     }
-
 
     public boolean ownsPart(Part part) {
         return partsOwned.contains(part);

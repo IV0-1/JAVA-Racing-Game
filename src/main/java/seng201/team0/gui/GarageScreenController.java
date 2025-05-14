@@ -80,6 +80,10 @@ public class GarageScreenController extends ScreenController {
         boolean soldSomething = false;
 
         if (selectedCar != null) {
+            if (garageHandler.getOwnedCars().size() <= 1) {
+                showAlert(AlertType.WARNING, "Sale Blocked", "You cannot sell your last remaining car!");
+                return;
+            }
             soldSomething = garageHandler.sellCar(selectedCar);
         } else if (selectedPart != null) {
             soldSomething = garageHandler.sellPart(selectedPart);
@@ -89,19 +93,39 @@ public class GarageScreenController extends ScreenController {
             refreshGarageLists();
             updateMoneyLabel();
             showAlert(AlertType.INFORMATION, "Sale Successful", "You have successfully sold the item!");
+        } else if (selectedCar == null && selectedPart == null) {
+            showAlert(AlertType.ERROR, "No Selection", "Please select a car or part to sell.");
         } else {
             showAlert(AlertType.ERROR, "Sale Failed", "The selected item could not be sold.");
         }
     }
+
 
     @FXML
     void onEquipClicked(ActionEvent event) {
         selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
         selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
 
-        getGameManager().getPlayer().setCarEquipped(selectedCar);
-        showAlert(AlertType.INFORMATION, "Equip Feature", "Equip feature is under development.");
+        if (selectedCar == null || selectedPart == null) {
+            showAlert(AlertType.ERROR, "No Selection", "Please select both a car and a part to equip.");
+            return;
+        }
+
+        // Prevent equipping same part type twice
+        if (selectedCar.hasEquippedPartType(selectedPart.getClass())) {
+            showAlert(AlertType.WARNING, "Equip Blocked", "This type of part is already equipped on the selected car.");
+            return;
+        }
+
+        // Apply effect and equip
+        selectedPart.applyEffect(selectedCar);
+        selectedCar.equipPart(selectedPart);  // You need to implement this in the Car class
+        getGameManager().getPlayer().getPartsOwned().remove(selectedPart); // Remove part from inventory
+
+        refreshGarageLists(); // Update UI list
+        showAlert(AlertType.INFORMATION, "Equipped", selectedPart.getName() + " equipped to " + selectedCar.getName());
     }
+
 
     private void showAlert(AlertType type, String title, String message) {
         Alert alert = new Alert(type);

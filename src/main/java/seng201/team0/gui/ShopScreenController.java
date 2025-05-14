@@ -2,21 +2,16 @@ package seng201.team0.gui;
 
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
-import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
-import javafx.scene.control.ListView;
 import javafx.scene.control.*;
 import seng201.team0.GameManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.Shop_Handler;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-
 
 public class ShopScreenController extends ScreenController {
 
-    private  Shop_Handler shopService;
+    private Shop_Handler shopService;
 
     @FXML
     private Label MoneyLabel;
@@ -45,15 +40,12 @@ public class ShopScreenController extends ScreenController {
     public void initialize() {
         updateMoneyLabel();
 
-        // Set cell factories
         carsOnSaleListView.setCellFactory(new CarCellFactory());
         partListView.setCellFactory(new PartCellFactory());
 
-        // Load shop items
         carsOnSaleListView.setItems(FXCollections.observableArrayList(shopService.getCarsForSale()));
         partListView.setItems(FXCollections.observableArrayList(shopService.getPartsForSale()));
 
-        // Allow only one selection at a time
         carsOnSaleListView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 partListView.getSelectionModel().clearSelection();
@@ -73,6 +65,13 @@ public class ShopScreenController extends ScreenController {
         Part selectedPart = partListView.getSelectionModel().getSelectedItem();
 
         if (selectedCar != null) {
+            boolean alreadyOwned = getGameManager().getPlayer().getCarsOwned().stream()
+                    .anyMatch(car -> car.getName().equalsIgnoreCase(selectedCar.getName()));
+            if (alreadyOwned) {
+                showAlert("Already Owned", "You already have this car in your garage.");
+                return;
+            }
+
             boolean success = shopService.buyCar(getGameManager().getPlayer(), selectedCar);
             if (success) {
                 showAlert("Success", "You bought the car for $" + selectedCar.getCost());
@@ -80,9 +79,16 @@ public class ShopScreenController extends ScreenController {
                 updateMoneyLabel();
             } else {
                 showAlert("Error", "Not enough money to buy this car.");
-
             }
+
         } else if (selectedPart != null) {
+            boolean alreadyOwned = getGameManager().getPlayer().getPartsOwned().stream()
+                    .anyMatch(part -> part.getName().equalsIgnoreCase(selectedPart.getName()));
+            if (alreadyOwned) {
+                showAlert("Already Owned", "You already own this part.");
+                return;
+            }
+
             boolean success = shopService.buyPart(getGameManager().getPlayer(), selectedPart);
             if (success) {
                 showAlert("Success", "You bought the part for $" + selectedPart.getCost());
@@ -102,12 +108,12 @@ public class ShopScreenController extends ScreenController {
         Part selectedPart = partListView.getSelectionModel().getSelectedItem();
 
         if (selectedCar != null) {
-            double salePrice = selectedCar.getCost() * 0.5; // example resale value
+            double salePrice = selectedCar.getCost() * 0.5;
             getGameManager().getPlayer().addMoney((int) salePrice);
             showAlert("Sold", "You sold the car for $" + String.format("%.2f", salePrice));
             updateMoneyLabel();
         } else if (selectedPart != null) {
-            double salePrice = selectedPart.getCost() * 0.5; // example resale value
+            double salePrice = selectedPart.getCost() * 0.5;
             getGameManager().getPlayer().addMoney((int) salePrice);
             showAlert("Sold", "You sold the part for $" + String.format("%.2f", salePrice));
             updateMoneyLabel();
