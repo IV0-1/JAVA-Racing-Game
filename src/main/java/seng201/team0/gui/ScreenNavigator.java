@@ -61,6 +61,11 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchTestScreen(GameManager gameManager) {
+        ScreenController controller = new TestScreenController(gameManager);
+        launchScreen(controller);
+    }
+
 
     /**
      * Use this to launch the screens.

@@ -45,6 +45,10 @@ public class GameManager {
         navigator.launchGameScreen(this);
     }
 
+    public void testScreenEnter(){
+        navigator.launchTestScreen(this);
+    }
+
     public void onQuitRequested() {
         System.exit(0);
     }

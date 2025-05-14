@@ -4,6 +4,7 @@ import seng201.team0.GameManager;
 
 
 import javafx.event.ActionEvent;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -60,7 +61,8 @@ public class StartMenuScreenController extends ScreenController {
 
     @FXML
     void onStartClicked(ActionEvent event) {
-        getGameManager().gameScreenEnter();
+//        getGameManager().gameScreenEnter(); //Uncomment this later
+        getGameManager().testScreenEnter();
     }
 
     @FXML

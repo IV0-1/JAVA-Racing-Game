@@ -243,7 +243,6 @@ public class GameScreenController extends ScreenController{
             // Slow down dramatically if on grass
             fPlayerSpeed *= 0.95;
         }
-
         // Could add more game over conditions here
     }
 
