@@ -1,27 +1,60 @@
 package seng201.team0.gui;
 
 import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.util.Duration;
 import seng201.team0.GameManager;
+import seng201.team0.services.CarService;
+import seng201.team0.models.Car;
+
+import java.util.Optional;
 
 public class TestScreenController extends ScreenController{
 
 
-    private double trackDistance  = 100;
-    private double playerDistance = 0;
+    private Car playerCar;
+    private Car racer1Car;
+    private Car racer2Car;
+    private Car racer3Car;
+    private Car racer4Car;
+
+    private double trackDistance  = 500;
+    private double playerDistance = 1;
     private double racer1Distance = 1;
-
-
-    private double player_progress = 0;
+    private double racer2Distance = 1;
+    private double racer3Distance = 1;
+    private double racer4Distance = 1;
 
     private double playerSpeed = 1;
+    private double racer1Speed = 1;
+    private double racer2Speed = 1;
+    private double racer3Speed = 1;
+    private double racer4Speed = 1;
 
     private double racingTime = 0;
     private boolean gameOver = false;
     private boolean inTestGame = false;
+
+    // Track if player car is paused for refueling
+    private boolean playerPaused = false;
+
+    // Track refuel checkpoints
+    private boolean checkpoint25 = false;
+    private boolean checkpoint50 = false;
+    private boolean checkpoint75 = false;
+
+    // Fuel system
+    private double currentFuel = 100.0; // Start with full fuel
+    private double maxFuel = 100.0;
+    private double fuelConsumptionRate = 5.0; // Units per second
+
+
 
     @FXML
     private ProgressBar racer1ProgressBar;
@@ -41,14 +74,52 @@ public class TestScreenController extends ScreenController{
     @FXML
     private Label time;
 
+    @FXML
+    private Label racer1Label;
+
+    @FXML
+    private Label racer2Label;
+
+    @FXML
+    private Label racer3Label;
+
+    @FXML
+    private Label racer4Label;
+
+    @FXML
+    private Label playerLabel;
+
+    @FXML
+    private ProgressBar fuelBar;
+
 
 
     private AnimationTimer gameLoop;
+    private CarService carService;
 
 
     @FXML
     public void initialize(){
-        playerSpeed = getGameManager().getPlayer().getCarEquipped().getSpeed();
+
+        carService = new CarService();
+
+        playerCar = getGameManager().getPlayer().getCarEquipped();
+        playerSpeed = playerCar.getSpeed();
+
+        // Initialize fuel based on car's fuel economy
+        maxFuel = playerCar.getMaxFuel();
+        currentFuel = playerCar.getCurrentFuel();
+        fuelConsumptionRate = (playerCar.getSpeed() / playerCar.getFuelEconomy()) * 2; // Faster cars use more fuel
+
+        if (fuelBar != null) {
+            double fuelPercentage = playerCar.getCurrentFuel() / playerCar.getMaxFuel();
+            fuelBar.setProgress(fuelPercentage); // Start with full fuel
+            fuelBar.setStyle("-fx-accent: green;"); // Set initial color to green
+        }
+
+
+        generateRandomRacers();
+        updateLabels();
         startTestGameLoop();
     }
 
@@ -57,6 +128,12 @@ public class TestScreenController extends ScreenController{
         stopTestGameLoop();
         gameOver = false;
         inTestGame = false;
+
+        // Reset checkpoints
+        checkpoint25 = false;
+        checkpoint50 = false;
+        checkpoint75 = false;
+        playerPaused = false;
 
         gameLoop = new AnimationTimer() {
             private long lastUpdate = 0;
@@ -78,10 +155,9 @@ public class TestScreenController extends ScreenController{
                     inTestGame = true;
                     playerDistance = 1;
                     racer1Distance = 1;
-//                    racer2Distance = 0;
-//                    racer3Distance = 0;
-//                    racer4Distance = 0;
-                    playerProgressBar.setProgress(0);
+                    racer2Distance = 1;
+                    racer3Distance = 1;
+                    racer4Distance = 1;
                     racingTime = 0;
                 }
 
@@ -89,6 +165,7 @@ public class TestScreenController extends ScreenController{
                     racingTime += elapsedSeconds;
                     updateTestGameState(elapsedSeconds);
                     checkGameOver();
+                    checkRefuelPoints();
                 }
             }
         };
@@ -102,8 +179,19 @@ public class TestScreenController extends ScreenController{
     }
 
     private void updateTestGameState(double elapsedTime){
-        playerDistance += playerSpeed * elapsedTime;
-        racer1Distance += racer1Distance * elapsedTime;
+
+        if (!playerPaused) {
+            playerDistance += playerSpeed * elapsedTime;
+
+            // Consume fuel when moving
+            updateFuel(elapsedTime);
+        }
+
+        racer1Distance += racer1Speed * elapsedTime;
+        racer2Distance += racer2Speed * elapsedTime;
+        racer3Distance += racer3Speed * elapsedTime;
+        racer4Distance += racer4Speed * elapsedTime;
+
 
         System.out.println("Player distance: " + playerDistance + ", Progress: " + (playerDistance / trackDistance));
         System.out.println("Racer1 distance: " + racer1Distance + ", Progress: " + (racer1Distance / trackDistance));
@@ -114,11 +202,115 @@ public class TestScreenController extends ScreenController{
             // Update progress bars (ensure values are between 0.0 and 1.0)
             playerProgressBar.setProgress(playerDistance/trackDistance);
             racer1ProgressBar.setProgress(racer1Distance/trackDistance);
+            racer2ProgressBar.setProgress(racer2Distance/trackDistance);
+            racer3ProgressBar.setProgress(racer3Distance/trackDistance);
+            racer4ProgressBar.setProgress(racer4Distance/trackDistance);
 
             // Update time display
             time.setText(String.format("Time: %.2f", racingTime));
         });
     }
+
+    private void updateFuel(double elapsedTime) {
+        // Decrease fuel based on consumption rate
+        double fuelUsed = fuelConsumptionRate * elapsedTime;
+        playerCar.deductFuel(fuelUsed);
+
+        // Ensure fuel doesn't go below 0
+        if (playerCar.getCurrentFuel() < 0) {
+            playerCar.setCurrentFuel(0);
+            // If out of fuel, slow down the car significantly
+            playerSpeed = playerCar.getSpeed() * 0.3; // 30% of original speed
+        }
+
+        // Update fuel bar
+        Platform.runLater(() -> {
+            if (fuelBar != null) {
+                double fuelPercentage = playerCar.getCurrentFuel()/ playerCar.getMaxFuel();
+                fuelBar.setProgress(fuelPercentage);
+
+                // Change color based on fuel level
+                if (fuelPercentage > 0.6) {
+                    fuelBar.setStyle("-fx-accent: green;");
+                } else if (fuelPercentage > 0.3) {
+                    fuelBar.setStyle("-fx-accent: orange;");
+                } else {
+                    fuelBar.setStyle("-fx-accent: red;");
+                }
+            }
+        });
+    }
+
+    private void checkRefuelPoints() {
+        double progress = playerDistance / trackDistance;
+        double fuelPercentage = playerCar.getCurrentFuel() / playerCar.getMaxFuel();
+
+        // 25% checkpoint
+        if (!checkpoint25 && progress >= 0.25 && progress < 0.5) {
+            checkpoint25 = true;
+            showRefuelDialog("25%");
+        }
+
+        // 50% checkpoint
+        if (!checkpoint50 && progress >= 0.5 && progress < 0.75) {
+            checkpoint50 = true;
+            showRefuelDialog("50%");
+        }
+
+        // 75% checkpoint
+        if (!checkpoint75 && progress >= 0.75 && progress < 1.0) {
+            checkpoint75 = true;
+            showRefuelDialog("75%");
+        }
+    }
+
+
+private void showRefuelDialog(String checkpoint) {
+    // Pause player's car
+    playerPaused = true;
+
+    // Create dialog in JavaFX thread
+    Platform.runLater(() -> {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Refuel Opportunity");
+        alert.setHeaderText("You've reached " + checkpoint + " of the track!");
+        alert.setContentText("Do you want to refuel? It will take 2 seconds but your opponents will keep racing.");
+
+        // Add buttons
+        ButtonType yesButton = new ButtonType("Yes, refuel");
+        ButtonType noButton = new ButtonType("No, continue racing");
+        alert.getButtonTypes().setAll(yesButton, noButton);
+
+        // Show dialog and handle response
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == yesButton) {
+            // User chose to refuel
+            refuelCar();
+        } else {
+            // User chose to continue without refueling
+            playerPaused = false;
+        }
+    });
+}
+
+/**
+ * Handle refueling the car
+ */
+private void refuelCar() {
+
+    // Create a 2-second delay
+    PauseTransition pause = new PauseTransition(Duration.seconds(2));
+    pause.setOnFinished(event -> {
+        // After delay, resume player movement
+        playerPaused = false;
+
+        // You could increase fuel economy or add bonus speed here
+        playerCar.addFuel(5); // Example - add 50 fuel units
+
+    });
+    pause.play();
+}
+
 
     private void checkGameOver() {
 
@@ -127,6 +319,29 @@ public class TestScreenController extends ScreenController{
             stopTestGameLoop();
             getGameManager().startMenuEnter();
         }
+    }
+
+
+    private void generateRandomRacers() {
+        // Generate random cars with different speeds for each racer
+        racer1Car = carService.getRandomCar();
+        racer2Car = carService.getRandomCar();
+        racer3Car = carService.getRandomCar();
+        racer4Car = carService.getRandomCar();
+
+        // Set the speeds from the generated cars
+        racer1Speed = racer1Car.getSpeed();
+        racer2Speed = racer2Car.getSpeed();
+        racer3Speed = racer3Car.getSpeed();
+        racer4Speed = racer4Car.getSpeed();
+    }
+
+    private void updateLabels(){
+        playerLabel.setText(playerCar.getName());
+        racer1Label.setText(racer1Car.getName());
+        racer2Label.setText(racer2Car.getName());
+        racer3Label.setText(racer3Car.getName());
+        racer4Label.setText(racer4Car.getName());
     }
 
     /**

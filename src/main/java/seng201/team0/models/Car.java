@@ -24,8 +24,8 @@ public class Car {
     // Movement & Fuel
     private int xPosition;
     private int yPosition;
-    private int currentFuel;
-    private final int maxFuel;
+    private double currentFuel;
+    private double maxFuel;
 
     private boolean hasCrashed;
     private Random random;
@@ -83,11 +83,13 @@ public class Car {
     public int getFuelEconomy() { return fuelEconomy; }
     public int getCost() { return cost; }
     public ArrayList<Part> getUpgrades() { return upgrades; }
-    public void deductFuel(int amount){this.fuelEconomy -= amount;}
-    public void addFuel(int amount){this.fuelEconomy += amount;}
+    public double getCurrentFuel(){return currentFuel;}
+    public void deductFuel(double amount){this.currentFuel -= amount;}
+    public void addFuel(double amount){this.currentFuel += amount;}
     public String getImage(){
         return image;
     }
+    public double getMaxFuel(){return maxFuel;}
 
     //Upgrade system
     public int getUpgradeLevel(){return upgradeLevel;}
@@ -112,6 +114,7 @@ public class Car {
     public void setHandling(int handling) { this.handling = handling; }
     public void setReliability(int reliability) { this.reliability = reliability; }
     public void setFuelEconomy(int fuelEconomy) { this.fuelEconomy = fuelEconomy; }
+    public void setCurrentFuel(float fuel) {this.currentFuel = fuel;}
 
     public void addUpgrade(Part part) {
         upgrades.add(part);

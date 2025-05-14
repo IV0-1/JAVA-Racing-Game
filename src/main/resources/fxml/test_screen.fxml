@@ -8,12 +8,13 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Text?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.TestScreenController">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.TestScreenController">
   <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="0.0" prefWidth="76.0" />
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="862.0" minWidth="10.0" prefWidth="728.0" />
-      <ColumnConstraints hgrow="SOMETIMES" maxWidth="132.0" minWidth="0.0" prefWidth="94.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="0.0" prefWidth="176.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="887.0" minWidth="10.0" prefWidth="847.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.0" minWidth="0.0" prefWidth="215.0" />
   </columnConstraints>
   <rowConstraints>
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -26,7 +27,7 @@
   </rowConstraints>
    <children>
       <ProgressBar fx:id="racer1ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-      <ProgressBar fx:id="racer4Progress" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+      <ProgressBar fx:id="racer4ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
       <ProgressBar fx:id="racer3ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
       <ProgressBar fx:id="racer2ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
       <ProgressBar fx:id="playerProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" style="-fx-border-color: RED;" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="5">
@@ -35,31 +36,40 @@
          </effect>
       </ProgressBar>
       <Label fx:id="time" text="Time:" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-      <Label text="Racer4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+      <Label fx:id="racer4Label" text="Racer4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets left="20.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Racer3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+      <Label fx:id="racer3Label" text="Racer3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets left="20.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Racer2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+      <Label fx:id="racer2Label" text="Racer2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets left="20.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Racer1" GridPane.halignment="CENTER" GridPane.rowIndex="4">
+      <Label fx:id="racer1Label" text="Racer1" GridPane.halignment="CENTER" GridPane.rowIndex="4">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets left="20.0" />
          </GridPane.margin>
       </Label>
-      <Label text="Player" GridPane.halignment="CENTER" GridPane.rowIndex="5">
+      <Label fx:id="playerLabel" text="Player" GridPane.halignment="CENTER" GridPane.rowIndex="5">
          <GridPane.margin>
-            <Insets left="10.0" />
+            <Insets left="20.0" />
          </GridPane.margin>
       </Label>
       <Button mnemonicParsing="false" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+      <ProgressBar fx:id="fuelBar" prefHeight="100.0" prefWidth="300.0" progress="0.62" rotate="-90.0" scaleX="3.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowSpan="5" GridPane.valignment="CENTER" GridPane.vgrow="NEVER">
+         <GridPane.margin>
+            <Insets />
+         </GridPane.margin>
+         <padding>
+            <Insets right="40.0" />
+         </padding>
+      </ProgressBar>
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="FUEL LEVEL:" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="BOTTOM" />
    </children>
 </GridPane>
