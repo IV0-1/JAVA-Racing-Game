@@ -60,9 +60,14 @@ public class StartMenuScreenController extends ScreenController {
     }
 
     @FXML
-    void onStartClicked(ActionEvent event) {
+    void onSeasonStartClicked(ActionEvent event) {
 //        getGameManager().gameScreenEnter(); //Uncomment this later
         getGameManager().testScreenEnter();
+    }
+
+    @FXML
+    void onTrackStartClicked(ActionEvent event) {
+        getGameManager().gameScreenEnter();
     }
 
     @FXML

@@ -92,8 +92,6 @@ public class TestScreenController extends ScreenController{
     @FXML
     private ProgressBar fuelBar;
 
-
-
     private AnimationTimer gameLoop;
     private CarService carService;
 
