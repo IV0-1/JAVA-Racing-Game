@@ -16,6 +16,9 @@ import seng201.team0.services.Garage_Handler;
 
 public class GarageScreenController extends ScreenController {
 
+    private Car selectedCar;
+    private Part selectedPart;
+
     private Garage_Handler garageHandler;
 
     @FXML
@@ -72,8 +75,8 @@ public class GarageScreenController extends ScreenController {
 
     @FXML
     void onSellClicked(ActionEvent event) {
-        Car selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
-        Part selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
+        selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
+        selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
         boolean soldSomething = false;
 
         if (selectedCar != null) {
@@ -93,6 +96,10 @@ public class GarageScreenController extends ScreenController {
 
     @FXML
     void onEquipClicked(ActionEvent event) {
+        selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
+        selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
+
+        getGameManager().getPlayer().setCarEquipped(selectedCar);
         showAlert(AlertType.INFORMATION, "Equip Feature", "Equip feature is under development.");
     }
 

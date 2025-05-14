@@ -20,10 +20,6 @@ public class Player {
         this.partsOwned = new ArrayList<Part>();
         this.money = 40000;
         this.season_length = 20;
-
-        Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
-        carsOwned.add(starterCar);
-        this.carEquipped = starterCar;
         addStarterItems();
         //carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
     };
@@ -39,7 +35,9 @@ public class Player {
     }
 
     private void addStarterItems() {
-        carsOwned.add(new Car("Starter Car", 10, 10, 10, 10, 10));
+        Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
+        carsOwned.add(starterCar);
+        this.carEquipped = starterCar;
         partsOwned.add(new Part("Starter Engine", "Speed", 5, 1000));
     }
 

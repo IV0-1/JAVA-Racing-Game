@@ -76,6 +76,7 @@ public class ShopScreenController extends ScreenController {
             boolean success = shopService.buyCar(getGameManager().getPlayer(), selectedCar);
             if (success) {
                 showAlert("Success", "You bought the car for $" + selectedCar.getCost());
+                getGameManager().getPlayer().getCarsOwned().add(selectedCar);
                 updateMoneyLabel();
             } else {
                 showAlert("Error", "Not enough money to buy this car.");
@@ -85,6 +86,7 @@ public class ShopScreenController extends ScreenController {
             boolean success = shopService.buyPart(getGameManager().getPlayer(), selectedPart);
             if (success) {
                 showAlert("Success", "You bought the part for $" + selectedPart.getCost());
+                getGameManager().getPlayer().getPartsOwned().add(selectedPart);
                 updateMoneyLabel();
             } else {
                 showAlert("Error", "Not enough money to buy this part.");
