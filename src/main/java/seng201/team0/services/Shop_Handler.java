@@ -5,6 +5,8 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 
 
+
+
 import java.util.ArrayList;
 
 public class Shop_Handler {
@@ -19,9 +21,10 @@ public class Shop_Handler {
         carsForSale.add(new Car("Sports Car", 20, 20, 20, 20, 20, "/images/sports_car.png"));
         carsForSale.add(new Car("Vintage", 20, 20, 20, 20, 20, "/images/vintage_car.png"));
 
-        partsForSale.add(new Part("Part 1","Speed", 20, 20));
-        partsForSale.add(new Part("Part 2", "Speed", 20, 20));
-        partsForSale.add(new Part("Part 3", "Speed", 20, 20));
+        partsForSale.add(new Part.Engine("Engine Upgrade", 100, 1000)); // Doubles speed
+        partsForSale.add(new Part.Tank("Extra Fuel Tank", 80, 1000));  // Increases fuel
+        partsForSale.add(new Part.Body("Reinforced Body", 60, 1000));   // Increases reliability
+
     }
 
     public Shop_Handler(ArrayList<Car> cars, ArrayList<Part> parts){
@@ -38,6 +41,12 @@ public class Shop_Handler {
     }
 
     public boolean buyCar(Player player, Car car){
+        for (Car ownedCar : player.getCarsOwned()) {
+            if (ownedCar.getName().equalsIgnoreCase(car.getName())) {
+                System.out.println("Player already owns this car.");
+                return false; // Indicate failure due to duplicate
+            }
+        }
         if(player.getMoney() >= car.getCost()){
             player.deductMoney(car.getCost());
             System.out.println("New car!");
