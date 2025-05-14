@@ -59,7 +59,7 @@ public class GameManager {
      */
     public void setPlayer(String name){
         player = new Player(name);
-        player.addCar(new Car("Basic 2", 10, 10, 10, 10, 10));
+        //player.addCar(new Car("Basic 2", 10, 10, 10, 10, 10));
     }
 
     /**

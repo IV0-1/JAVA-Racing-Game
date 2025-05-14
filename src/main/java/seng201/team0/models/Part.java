@@ -5,7 +5,7 @@ public class Part {
     //
     private final String statAffected;
     private final int modifierValue;
-    private static int cost = 0;
+    private int cost = 0;
 
     public Part(String name, String statAffected, int modifierValue, int cost) {
         this.name = name;
@@ -18,5 +18,5 @@ public class Part {
     public String getName() { return name; }
     public String getStatAffected() { return statAffected; }
     public int getModifierValue() { return modifierValue; }
-    public static int getCost() { return cost; }
+    public int getCost() { return cost; }
 }

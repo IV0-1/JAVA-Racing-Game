@@ -28,9 +28,9 @@
    <children>
       <ListView fx:id="carsOnSaleListView" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.rowSpan="2" />
       <ListView fx:id="partListView" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" GridPane.rowSpan="2" />
-      <Button mnemonicParsing="false" text="Buy" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-      <Button mnemonicParsing="false" text="Sell" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-      <Label text="Money:" GridPane.halignment="CENTER">
+      <Button fx:id="buyButton" mnemonicParsing="false" onAction="#onBuyClicked" text="Buy" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+      <Button fx:id="sellButton" mnemonicParsing="false" onAction="#onSellClicked" text="Sell" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+      <Label fx:id="MoneyLabel" text="Money:" GridPane.halignment="CENTER">
          <font>
             <Font size="18.0" />
          </font>

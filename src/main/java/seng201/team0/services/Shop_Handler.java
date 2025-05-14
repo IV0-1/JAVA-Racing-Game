@@ -14,6 +14,7 @@ public class Shop_Handler {
     public Shop_Handler(){
         this.carsForSale = new ArrayList<>();
         this.partsForSale = new ArrayList<>();
+
         carsForSale.add(new Car("Car 2", 20, 20, 20, 20, 20));
         carsForSale.add(new Car("Car 3", 20, 20, 20, 20, 20));
         carsForSale.add(new Car("Car 4", 20, 20, 20, 20, 20));
@@ -38,7 +39,7 @@ public class Shop_Handler {
     }
 
     public boolean buyCar(Player player, Car car){
-        if(car.getCost() >= player.getMoney()){
+        if(player.getMoney() >= car.getCost()){
             player.deductMoney(car.getCost());
             System.out.println("New car!");
 //            player.addCar(car);

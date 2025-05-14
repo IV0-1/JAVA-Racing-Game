@@ -19,8 +19,8 @@ public class Player {
         this.partsOwned = new ArrayList<Part>();
         this.money = 40000;
         this.season_length = 20;
-
-        carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
+        addStarterItems();
+        //carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
     };
 
     public Player(String name, int difficulty, int season_length, int money) {
@@ -29,7 +29,13 @@ public class Player {
         this.money = money;
         this.carsOwned = new ArrayList<Car>();
         this.partsOwned = new ArrayList<Part>();
+        addStarterItems();
 
+    }
+
+    private void addStarterItems() {
+        carsOwned.add(new Car("Starter Car", 10, 10, 10, 10, 10));
+        partsOwned.add(new Part("Starter Engine", "Speed", 5, 1000));
     }
 
     // Getters
