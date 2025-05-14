@@ -41,7 +41,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                             new Label(String.format("Fuel level: %s",car.getFuelEconomy())),
                             new Label(String.format("Handling level: %s", car.getHandling())),
                             new Label(String.format("Fuel level: %s",car.getSpeed())),
-                            new Label(String.format("Fuel level: %s",car.getCost())),
+                            new Label(String.format("Cost: %s",car.getCost())),
                             new Label(String.format("Handling level: %s", car.getReliability()))
                     );
                     // Add the image and the VBox to the HBox

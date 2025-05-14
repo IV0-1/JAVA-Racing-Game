@@ -24,6 +24,8 @@ public class Player {
         Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
         carsOwned.add(starterCar);
         this.carEquipped = starterCar;
+        addStarterItems();
+        //carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
     };
 
     public Player(String name, int season_length, int money) {
@@ -32,6 +34,13 @@ public class Player {
         this.money = money;
         this.carsOwned = new ArrayList<Car>();
         this.partsOwned = new ArrayList<Part>();
+        addStarterItems();
+
+    }
+
+    private void addStarterItems() {
+        carsOwned.add(new Car("Starter Car", 10, 10, 10, 10, 10));
+        partsOwned.add(new Part("Starter Engine", "Speed", 5, 1000));
     }
 
     // Getters

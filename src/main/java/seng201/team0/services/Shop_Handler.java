@@ -38,7 +38,7 @@ public class Shop_Handler {
     }
 
     public boolean buyCar(Player player, Car car){
-        if(car.getCost() >= player.getMoney()){
+        if(player.getMoney() >= car.getCost()){
             player.deductMoney(car.getCost());
             System.out.println("New car!");
 //            player.addCar(car);

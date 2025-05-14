@@ -1,65 +1,131 @@
 package seng201.team0.gui;
 
 import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
 import javafx.event.ActionEvent;
-import javafx.scene.control.ListView;
-import seng201.team0.GameManager;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.control.*;
+import seng201.team0.GameManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.Shop_Handler;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 
 
-public class ShopScreenController extends ScreenController{
+public class ShopScreenController extends ScreenController {
 
-    private final Shop_Handler shopService;
+    private  Shop_Handler shopService;
 
     @FXML
-    ListView<Car> carsOnSaleListView;
+    private Label MoneyLabel;
+
     @FXML
-    ListView<Part> partListView;
+    private Button buyButton;
+
+    @FXML
+    private Button sellButton;
+
+    @FXML
+    private ListView<Car> carsOnSaleListView;
+
+    @FXML
+    private ListView<Part> partListView;
 
     @FXML
     private Button backButton;
+
+    public ShopScreenController(GameManager manager) {
+        super(manager);
+        shopService = new Shop_Handler();
+    }
+
+    @FXML
+    public void initialize() {
+        updateMoneyLabel();
+
+        // Set cell factories
+        carsOnSaleListView.setCellFactory(new CarCellFactory());
+        partListView.setCellFactory(new PartCellFactory());
+
+        // Load shop items
+        carsOnSaleListView.setItems(FXCollections.observableArrayList(shopService.getCarsForSale()));
+        partListView.setItems(FXCollections.observableArrayList(shopService.getPartsForSale()));
+
+        // Allow only one selection at a time
+        carsOnSaleListView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                partListView.getSelectionModel().clearSelection();
+            }
+        });
+
+        partListView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
+            if (newSelection != null) {
+                carsOnSaleListView.getSelectionModel().clearSelection();
+            }
+        });
+    }
+
+    @FXML
+    void onBuyClicked(ActionEvent event) {
+        Car selectedCar = carsOnSaleListView.getSelectionModel().getSelectedItem();
+        Part selectedPart = partListView.getSelectionModel().getSelectedItem();
+
+        if (selectedCar != null) {
+            boolean success = shopService.buyCar(getGameManager().getPlayer(), selectedCar);
+            if (success) {
+                showAlert("Success", "You bought the car for $" + selectedCar.getCost());
+                updateMoneyLabel();
+            } else {
+                showAlert("Error", "Not enough money to buy this car.");
+
+            }
+        } else if (selectedPart != null) {
+            boolean success = shopService.buyPart(getGameManager().getPlayer(), selectedPart);
+            if (success) {
+                showAlert("Success", "You bought the part for $" + selectedPart.getCost());
+                updateMoneyLabel();
+            } else {
+                showAlert("Error", "Not enough money to buy this part.");
+            }
+        } else {
+            showAlert("No Selection", "Please select a car or part to buy.");
+        }
+    }
+
+    @FXML
+    void onSellClicked(ActionEvent event) {
+        Car selectedCar = carsOnSaleListView.getSelectionModel().getSelectedItem();
+        Part selectedPart = partListView.getSelectionModel().getSelectedItem();
+
+        if (selectedCar != null) {
+            double salePrice = selectedCar.getCost() * 0.5; // example resale value
+            getGameManager().getPlayer().addMoney((int) salePrice);
+            showAlert("Sold", "You sold the car for $" + String.format("%.2f", salePrice));
+            updateMoneyLabel();
+        } else if (selectedPart != null) {
+            double salePrice = selectedPart.getCost() * 0.5; // example resale value
+            getGameManager().getPlayer().addMoney((int) salePrice);
+            showAlert("Sold", "You sold the part for $" + String.format("%.2f", salePrice));
+            updateMoneyLabel();
+        } else {
+            showAlert("No Selection", "Please select a car or part to sell.");
+        }
+    }
 
     @FXML
     void onBackClicked(ActionEvent event) {
         getGameManager().startMenuEnter();
     }
 
-    /**
-     * Intialize stuff
-     */
-    @FXML
-    public void initialize() {
-        carsOnSaleListView.setCellFactory(new CarCellFactory());
-        partListView.setCellFactory(new PartCellFactory());
-//        carsOnSaleListView.setItems(FXCollections.observableArrayList(getGameManager().getPlayer().getCarsOwned()));
-        carsOnSaleListView.setItems(FXCollections.observableArrayList(shopService.getCarsForSale()));
-        partListView.setItems(FXCollections.observableArrayList(shopService.getPartsForSale()));
+    private void updateMoneyLabel() {
+        double playerMoney = getGameManager().getPlayer().getMoney();
+        MoneyLabel.setText("$" + String.format("%.2f", playerMoney));
+    }
 
-//        carsOwnedListView.getSelectionModel().getSelectionMode(SelectionMode.MULTIPLE);
-        carsOnSaleListView.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Car>) r -> {
-            System.out.println("Action");
-            System.out.println("Current Selection: " + carsOnSaleListView.getSelectionModel().getSelectedItems());
-        });
-
-        partListView.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>) r -> {
-            System.out.println("Action");
-            System.out.println("Current Selection: " + partListView.getSelectionModel().getSelectedItems());
-        });
-    };
-
-    /**
-     * Do all these 3 for each controller
-     * @param manager
-     */
-    public ShopScreenController(GameManager manager)
-    {
-        super(manager);
-        shopService = new Shop_Handler();
+    public void refreshMoneyDisplay() {
+        updateMoneyLabel();
     }
 
     @Override
@@ -70,5 +136,13 @@ public class ShopScreenController extends ScreenController{
     @Override
     protected String getTitle() {
         return "Shop Screen";
+    }
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setHeaderText(null);
+        alert.setTitle(title);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 }
