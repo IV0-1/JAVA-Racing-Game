@@ -10,25 +10,34 @@ public class Car {
     private int reliability;
     private int fuelEconomy;
     private static int cost = 0;
+    private String image;
+
+
     private int upgradeLevel;
     private final int maxUpgradgeLevel = 5;
     private int baseUpgradeCost = 500;
+
+
     private final ArrayList<Part> upgrades;
+
+
     // Movement & Fuel
     private int xPosition;
     private int yPosition;
     private int currentFuel;
     private final int maxFuel;
+
     private boolean hasCrashed;
     private Random random;
     private static final int SEED = 201;
 
-    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost) {
+    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image) {
         this.name = name;
         this.speed = speed;
         this.handling = handling;
         this.reliability = reliability;
         this.fuelEconomy = fuelEconomy;
+        this.image = image;
         this.cost = cost;
         this.upgrades = new ArrayList<>();
         this.upgradeLevel = 0;
@@ -76,6 +85,9 @@ public class Car {
     public ArrayList<Part> getUpgrades() { return upgrades; }
     public void deductFuel(int amount){this.fuelEconomy -= amount;}
     public void addFuel(int amount){this.fuelEconomy += amount;}
+    public String getImage(){
+        return image;
+    }
 
     //Upgrade system
     public int getUpgradeLevel(){return upgradeLevel;}
@@ -104,6 +116,10 @@ public class Car {
     public void addUpgrade(Part part) {
         upgrades.add(part);
     }
+
+
+
+
     public boolean checkForCrash() {
         if (hasCrashed) {
             return true; // Car already crashed

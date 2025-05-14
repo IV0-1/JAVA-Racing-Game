@@ -36,6 +36,11 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchDifficultyScreen(GameManager gameManager) {
+        ScreenController controller = new DifficultyScreenController(gameManager);
+        launchScreen(controller);
+    }
+
     public void launchStartMenuScreen(GameManager gameManager){
         ScreenController controller = new StartMenuScreenController(gameManager);
         launchScreen(controller);

@@ -1,4 +1,5 @@
 package seng201.team0.gui;
+import javafx.scene.image.Image;
 import seng201.team0.GameManager;
 
 
@@ -6,12 +7,28 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 
 public class StartMenuScreenController extends ScreenController {
 
 
     @FXML
-    private Label DifficultyLabel;
+    private ImageView carImage;
+
+    @FXML
+    private Label difficultyLabel;
+
+    @FXML
+    private Label handlingLabel;
+
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label reliabilityLabel;
+
+    @FXML
+    private Label speedLabel;
 
     @FXML
     private Button EasyButton;
@@ -32,18 +49,6 @@ public class StartMenuScreenController extends ScreenController {
     private Button startGameButton;
 
     @FXML
-    void onHardButtonClicked(ActionEvent event) {
-        String difficulty = getGameManager().setDifficulty("Hard");
-        DifficultyLabel.setText("Difficulty:" + difficulty);
-    }
-
-    @FXML
-    void onEasyButtonClicked(ActionEvent event) {
-        String difficulty = getGameManager().setDifficulty("Easy");
-        DifficultyLabel.setText("Difficulty:" + difficulty);
-    }
-
-    @FXML
     void onGarageClicked(ActionEvent event) {
         getGameManager().garageScreenEnter();
     }
@@ -61,6 +66,9 @@ public class StartMenuScreenController extends ScreenController {
     @FXML
     private void initialize() {
         updateHelloLabel();
+        updateStats();
+        Image image = new Image(getGameManager().getPlayer().getCarEquipped().getImage());
+        carImage.setImage(image);
     }
 
 
@@ -68,6 +76,20 @@ public class StartMenuScreenController extends ScreenController {
         if (getGameManager().getPlayer() != null) {
             String playerName = getGameManager().getPlayer().getName();
             helloLabel.setText("Hello, " + playerName + "!");
+        }
+    }
+
+    public void updateStats(){
+        if (getGameManager().getPlayer() != null) {
+            String carName = getGameManager().getPlayer().getCarEquipped().getName();
+            int carSpeed = getGameManager().getPlayer().getCarEquipped().getSpeed();
+            int carHandling = getGameManager().getPlayer().getCarEquipped().getHandling();
+            int carReliability = getGameManager().getPlayer().getCarEquipped().getReliability();
+
+            nameLabel.setText("Name: " + carName);
+            speedLabel.setText("Speed: " + carSpeed);
+            handlingLabel.setText("Handling: " + carHandling);
+            reliabilityLabel.setText("Reliability: " + carReliability);
         }
     }
 

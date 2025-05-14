@@ -9,6 +9,7 @@ public class Player {
     private int money;
     private String name;
     private int season_length;
+    private Car carEquipped;
 
     // ?? I could not use the partsOwned therefore intelij suggested to create this
     public boolean getPartsOwned;
@@ -20,16 +21,17 @@ public class Player {
         this.money = 40000;
         this.season_length = 20;
 
-        carsOwned.add(new Car("Basic", 10, 10, 10, 10, 10));
+        Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
+        carsOwned.add(starterCar);
+        this.carEquipped = starterCar;
     };
 
-    public Player(String name, int difficulty, int season_length, int money) {
+    public Player(String name, int season_length, int money) {
         this.name = name;
         this.season_length = season_length;
         this.money = money;
         this.carsOwned = new ArrayList<Car>();
         this.partsOwned = new ArrayList<Part>();
-
     }
 
     // Getters
@@ -49,10 +51,23 @@ public class Player {
         return name;
     }
 
-    public void setName(String name){name = name;}
+    public Car getCarEquipped(){
+        return carEquipped;
+    }
 
     public int getSeason() {
         return season_length;
+    }
+
+
+    public void setName(String name){name = name;}
+
+    public void setCarEquipped(Car car) {
+        if (carsOwned.contains(car)) {
+            this.carEquipped = car;
+        } else {
+            throw new IllegalArgumentException("Player does not own this car");
+        }
     }
 
     public void addPart(Part part) {

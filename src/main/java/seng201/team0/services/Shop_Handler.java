@@ -14,10 +14,10 @@ public class Shop_Handler {
     public Shop_Handler(){
         this.carsForSale = new ArrayList<>();
         this.partsForSale = new ArrayList<>();
-        carsForSale.add(new Car("Car 2", 20, 20, 20, 20, 20));
-        carsForSale.add(new Car("Car 3", 20, 20, 20, 20, 20));
-        carsForSale.add(new Car("Car 4", 20, 20, 20, 20, 20));
-        carsForSale.add(new Car("Car 5", 20, 20, 20, 20, 20));
+        carsForSale.add(new Car("Formula Car", 20, 20, 20, 20, 20, "/images/formula_car.png"));
+        carsForSale.add(new Car("Rally Car", 20, 20, 20, 20, 20, "/images/rally_car.png"));
+        carsForSale.add(new Car("Sports Car", 20, 20, 20, 20, 20, "/images/sports_car.png"));
+        carsForSale.add(new Car("Vintage", 20, 20, 20, 20, 20, "/images/vintage_car.png"));
 
         partsForSale.add(new Part("Part 1","Speed", 20, 20));
         partsForSale.add(new Part("Part 2", "Speed", 20, 20));

@@ -45,6 +45,11 @@ public class ShopScreenController extends ScreenController{
             System.out.println("Action");
             System.out.println("Current Selection: " + carsOnSaleListView.getSelectionModel().getSelectedItems());
         });
+
+        partListView.getSelectionModel().getSelectedItems().addListener((ListChangeListener<Part>) r -> {
+            System.out.println("Action");
+            System.out.println("Current Selection: " + partListView.getSelectionModel().getSelectedItems());
+        });
     };
 
     /**

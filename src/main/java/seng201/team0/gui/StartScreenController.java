@@ -40,7 +40,7 @@ public class StartScreenController extends ScreenController {
 
     @FXML
     void onStartClicked(ActionEvent event) {
-        getGameManager().startMenuEnter();
+        getGameManager().difficultyScreenEnter();
 
         System.out.println(NameField.getText());
         System.out.println(getGameManager().getPlayer().getName());

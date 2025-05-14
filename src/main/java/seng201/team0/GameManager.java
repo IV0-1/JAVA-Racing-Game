@@ -13,7 +13,12 @@ public class GameManager {
 
     private Player player;
 
-    private String Difficulty = "Easy";
+    private enum Difficulty {
+        Easy,
+        Hard
+    }
+
+    private Difficulty myDifficulty = Difficulty.Easy;
 
     public GameManager(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -22,6 +27,10 @@ public class GameManager {
 
     public void startMenuEnter(){
         navigator.launchStartMenuScreen(this);
+    }
+
+    public void difficultyScreenEnter(){
+        navigator.launchDifficultyScreen(this);
     }
 
     public void garageScreenEnter(){
@@ -59,29 +68,29 @@ public class GameManager {
      */
     public void setPlayer(String name){
         player = new Player(name);
-        player.addCar(new Car("Basic 2", 10, 10, 10, 10, 10));
+//        player.addCar(new Car("Basic 2", 10, 10, 10, 10, 10));
     }
 
     /**
      * Create a new player with custom settings (fOR USE IN FUTURE)
      * @param name Player's name
-     * @param difficulty Game difficulty level
      * @param seasonLength Season length
      * @param startingMoney Starting amount of money
      */
-    public void setPlayer(String name, int difficulty, int seasonLength, int startingMoney) {
-        player = new Player(name, difficulty, seasonLength, startingMoney);
+    public void setPlayer(String name, int seasonLength, int startingMoney) {
+        player = new Player(name, seasonLength, startingMoney);
         // Add a basic starter car to the player
-        player.addCar(new Car("Basic", 10, 10, 10, 10, 10));
+//        player.addCar(new Car("Basic", 10, 10, 10, 10, 10));
     }
 
 
-    /**
-     * Set Game difficutly
-     * @param difficulty
-     */
-    public String setDifficulty(String difficulty) {
-        difficulty = difficulty;
-        return difficulty;
+
+    public void setDifficultyEasy() {
+        myDifficulty = Difficulty.Easy;
+    }
+
+
+    public void setDifficultyHard() {
+        myDifficulty = Difficulty.Hard;
     }
 }
