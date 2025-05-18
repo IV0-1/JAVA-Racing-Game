@@ -12,14 +12,14 @@ public class Shop_Handler {
     public Shop_Handler(){
         this.carsForSale = new ArrayList<>();
         this.partsForSale = new ArrayList<>();
-        carsForSale.add(new Car("Formula Car", 20, 20, 20, 20, 20, "/images/formula_car.png"));
-        carsForSale.add(new Car("Rally Car", 20, 20, 20, 20, 20, "/images/rally_car.png"));
-        carsForSale.add(new Car("Sports Car", 20, 20, 20, 20, 20, "/images/sports_car.png"));
-        carsForSale.add(new Car("Vintage", 20, 20, 20, 20, 20, "/images/vintage_car.png"));
+        carsForSale.add(new Car("Formula Car", 220, 100, 90, 40, 200000, "/images/formula_car.png"));
+        carsForSale.add(new Car("Rally Car", 180, 80, 80, 35, 100000, "/images/rally_car.png"));
+        carsForSale.add(new Car("Sports Car", 150, 60, 70, 30, 60000, "/images/sports_car.png"));
+        carsForSale.add(new Car("Vintage", 120, 40, 60, 20, 30000, "/images/vintage_car.png"));
 
-        partsForSale.add(new Part.Engine("Engine Upgrade", 1000,100)); // Increases speed
-        partsForSale.add(new Part.Tank("Extra Fuel Tank", 1000, 100));  // Increases fuel
-        partsForSale.add(new Part.Body("Reinforced Body", 1000, 100));   // reliability
+        partsForSale.add(new Engine("Engine Upgrade", 1000,100)); // Increases speed
+        partsForSale.add(new Tank("Extra Fuel Tank", 1000, 100));  // Increases fuel
+        partsForSale.add(new Body("Reinforced Body", 1000, 100));   // reliability
         partsForSale.add(new Part.Suspension("Racing Suspension", 1000, 100));   // Increases handling
 
     }

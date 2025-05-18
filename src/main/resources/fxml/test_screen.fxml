@@ -8,61 +8,78 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.TestScreenController">
   <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="0.0" prefWidth="76.0" />
-    <ColumnConstraints hgrow="SOMETIMES" maxWidth="965.0" minWidth="10.0" prefWidth="953.0" />
-      <ColumnConstraints hgrow="SOMETIMES" maxWidth="192.0" minWidth="0.0" prefWidth="101.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="10.0" prefWidth="124.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="352.0" minWidth="0.0" prefWidth="90.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="965.0" minWidth="10.0" prefWidth="890.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="223.0" minWidth="0.0" prefWidth="176.0" />
   </columnConstraints>
   <rowConstraints>
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="95.0" minHeight="10.0" prefHeight="55.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="145.0" minHeight="10.0" prefHeight="145.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <ProgressBar fx:id="racer1ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
-      <ProgressBar fx:id="racer4ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-      <ProgressBar fx:id="racer3ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-      <ProgressBar fx:id="racer2ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-      <ProgressBar fx:id="playerProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" style="-fx-border-color: RED;" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="5">
+      <ProgressBar fx:id="racer1ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+      <ProgressBar fx:id="racer4ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+      <ProgressBar fx:id="racer3ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+      <ProgressBar fx:id="racer2ProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="4" />
+      <ProgressBar fx:id="playerProgressBar" prefHeight="50.0" prefWidth="700.0" progress="0.0" style="-fx-border-color: RED;" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="6">
          <effect>
             <Glow />
          </effect>
       </ProgressBar>
-      <Label fx:id="time" text="Time:" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
-      <Label fx:id="racer4Label" text="Racer4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+      <Label fx:id="racer4Label" text="Racer4" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <GridPane.margin>
             <Insets left="10.0" />
          </GridPane.margin>
+         <font>
+            <Font name="Yet R" size="24.0" />
+         </font>
       </Label>
-      <Label fx:id="racer3Label" text="Racer3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+      <Label fx:id="racer3Label" text="Racer3" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
          <GridPane.margin>
             <Insets left="10.0" />
          </GridPane.margin>
+         <font>
+            <Font name="Yet R" size="24.0" />
+         </font>
       </Label>
-      <Label fx:id="racer2Label" text="Racer2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+      <Label fx:id="racer2Label" text="Racer2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="4">
          <GridPane.margin>
             <Insets left="10.0" />
          </GridPane.margin>
+         <font>
+            <Font name="Yet R" size="24.0" />
+         </font>
       </Label>
-      <Label fx:id="racer1Label" text="Racer1" GridPane.halignment="CENTER" GridPane.rowIndex="4">
+      <Label fx:id="racer1Label" text="Racer1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="5">
          <GridPane.margin>
             <Insets left="10.0" />
          </GridPane.margin>
+         <font>
+            <Font name="Yet R" size="24.0" />
+         </font>
       </Label>
-      <Label fx:id="playerLabel" text="Player" GridPane.halignment="CENTER" GridPane.rowIndex="5">
+      <Label fx:id="playerLabel" text="Player" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6">
          <GridPane.margin>
             <Insets left="10.0" />
          </GridPane.margin>
+         <font>
+            <Font name="Yet R" size="24.0" />
+         </font>
       </Label>
-      <Button mnemonicParsing="false" prefHeight="78.0" prefWidth="209.0" text="Single Boost" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
-      <ProgressBar fx:id="fuelBar" prefHeight="100.0" prefWidth="300.0" progress="1.0" rotate="-90.0" scaleX="3.0" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowSpan="5" GridPane.valignment="CENTER">
+      <Button mnemonicParsing="false" prefHeight="78.0" prefWidth="209.0" text="Single Boost" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="7" />
+      <ProgressBar fx:id="fuelBar" prefHeight="100.0" prefWidth="300.0" progress="1.0" rotate="-90.0" scaleX="3.0" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.rowSpan="5" GridPane.valignment="CENTER">
          <GridPane.margin>
             <Insets />
          </GridPane.margin>
@@ -70,6 +87,32 @@
             <Insets right="20.0" />
          </padding>
       </ProgressBar>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="FUEL LEVEL" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="5" />
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="FUEL LEVEL" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="6" />
+      <GridPane GridPane.columnIndex="2" GridPane.rowIndex="1">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label fx:id="time" text="Time:" GridPane.halignment="CENTER">
+               <font>
+                  <Font name="Yet R" size="24.0" />
+               </font>
+            </Label>
+            <Label fx:id="distanceLabel" text="Distance:" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+               <font>
+                  <Font name="Yet R" size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </GridPane>
+      <Label fx:id="trackLabel" text="Track: Route:" GridPane.columnIndex="2" GridPane.halignment="CENTER">
+         <font>
+            <Font name="Yet R" size="36.0" />
+         </font>
+      </Label>
    </children>
 </GridPane>

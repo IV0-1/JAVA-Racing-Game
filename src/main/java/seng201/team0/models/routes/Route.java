@@ -21,9 +21,13 @@ public abstract class Route {
     // Each route must implement these values
     protected double[] trackSections;
 
+    protected int trackDistance;
+
     protected String track_map;
 
     protected String track_name;
+
+    protected int award;
 
     // Constructor
     public Route() {
@@ -54,5 +58,11 @@ public abstract class Route {
 
     public String getTrackName(){
         return track_name;
+    }
+
+    public int getTrackDistance(){return  trackDistance;}
+
+    public int getAward(){
+        return award;
     }
 }

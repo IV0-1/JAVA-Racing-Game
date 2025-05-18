@@ -7,6 +7,5 @@ public class Tank extends Part {
 
     @Override
     public void applyEffect(Car car) {
-        car.setFuelEconomy(50);}
-
-}
+        car.setFuelEconomy((int) (car.getFuelEconomy()*2));}
+    }

@@ -8,6 +8,11 @@ public class Aranui extends Route {
         GRASS_COLOR = Color.rgb(0, 128, 0);
         SKY_COLOR = Color.rgb(0, 0, 255);
         DARK_GRASS_COLOR = Color.rgb(0, 64, 0);
+
+        trackDistance = 2000;
+
+        award = 5000;
+
     }
 
     @Override

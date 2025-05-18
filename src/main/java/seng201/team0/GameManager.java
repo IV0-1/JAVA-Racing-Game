@@ -17,6 +17,14 @@ public class GameManager {
 
     private Route current_route;
 
+    private int season_length;
+
+    private int racesCompleted;
+
+    private int previous_race_placement;
+
+    private int lastRaceAward;
+
     private enum Difficulty {
         Easy,
         Hard
@@ -55,6 +63,12 @@ public class GameManager {
         navigator.launchTestScreen(this);
     }
 
+    public void placementScreenEnter(){navigator.launchPlacementScreen(this);}
+
+    public void endScreenEnter(){
+        navigator.launchEndGameScreen(this);
+    }
+
     public void onQuitRequested() {
         System.exit(0);
     }
@@ -70,6 +84,10 @@ public class GameManager {
      */
     public Player getPlayer(){
         return player;
+    }
+
+    public int getSeasonLength(){
+        return season_length;
     }
 
     /**
@@ -89,10 +107,15 @@ public class GameManager {
      */
     public void setPlayer(String name, int seasonLength, int startingMoney) {
         player = new Player(name, seasonLength, startingMoney);
-        // Add a basic starter car to the player
-//        player.addCar(new Car("Basic", 10, 10, 10, 10, 10));
     }
 
+    public void setSeasonLength(int season_length){
+        this.season_length = season_length;
+    }
+
+    public Difficulty getMyDifficulty(){
+        return myDifficulty;
+    }
 
 
     public void setDifficultyEasy() {
@@ -105,5 +128,30 @@ public class GameManager {
 
     public void setGameRoute(Route route) {
         current_route = route;
+    }
+
+
+    public void setPrevious_race_placement(int previous_race_placement){
+        this.previous_race_placement = previous_race_placement;
+    }
+
+    public int getPrevious_race_placement(){
+        return previous_race_placement;
+    }
+
+    public void setLastRaceAward(int lastRaceAward) {
+        this.lastRaceAward = lastRaceAward;
+    }
+
+    public int getLastRaceAward(){
+        return lastRaceAward;
+    }
+
+    public void incrementRacesCompleted(){
+        racesCompleted++;
+    }
+
+    public int getRacesCompleted(){
+        return  racesCompleted;
     }
 }

@@ -13,11 +13,11 @@
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.ShopScreenController">
 
   <columnConstraints>
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="251.0" minWidth="0.0" prefWidth="164.0" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="650.0" minWidth="10.0" prefWidth="490.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="212.0" minWidth="0.0" prefWidth="49.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="513.0" minWidth="10.0" prefWidth="444.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="173.0" minWidth="10.0" prefWidth="99.0" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -28,12 +28,15 @@
    <children>
       <ListView fx:id="carsOnSaleListView" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.rowSpan="2" />
       <ListView fx:id="partListView" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="3" GridPane.rowIndex="1" GridPane.rowSpan="2" />
-      <Button fx:id="buyButton" mnemonicParsing="false" onAction="#onBuyClicked" text="Buy" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-      <Button fx:id="sellButton" mnemonicParsing="false" onAction="#onSellClicked" text="Sell" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
-      <Label fx:id="MoneyLabel" text="Money:" GridPane.halignment="CENTER">
+      <Button fx:id="buyButton" mnemonicParsing="false" onAction="#onBuyClicked" prefHeight="64.0" prefWidth="230.0" text="Buy" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+      <Button fx:id="sellButton" mnemonicParsing="false" onAction="#onSellClicked" prefHeight="67.0" prefWidth="211.0" text="Sell" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+      <Label fx:id="MoneyLabel" text="Money:" GridPane.columnSpan="4" GridPane.halignment="LEFT">
          <font>
             <Font size="18.0" />
          </font>
+         <padding>
+            <Insets left="100.0" />
+         </padding>
       </Label>
       <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackClicked" text="Back" GridPane.columnIndex="4" GridPane.halignment="CENTER" />
       <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Cars" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM">

@@ -8,6 +8,10 @@ public class Istanbul extends Route {
         GRASS_COLOR = Color.rgb(203, 196, 109);
         DARK_GRASS_COLOR = Color.rgb(203, 170, 107);
         SKY_COLOR = Color.rgb(79, 114, 188);
+
+        trackDistance = 3000;
+
+        award = 6000;
     }
 
 

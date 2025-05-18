@@ -9,7 +9,6 @@ public class CarService {
 
 
     private final Random random;
-    private static final int SEED = 201;
 
     // Define car image paths
     private final String[] carImages = {
@@ -27,7 +26,7 @@ public class CarService {
     };
 
     public CarService() {
-        this.random = new Random(SEED);
+        this.random = new Random();
     }
 
     /**
@@ -35,6 +34,8 @@ public class CarService {
      * @return a randomly generated Car
      */
     public Car getRandomCar() {
+        Random random = new Random();
+
         String name = carNames[random.nextInt(carNames.length)];
         int speed = 5 + random.nextInt(16);  // Speed between 5-20
         int handling = 5 + random.nextInt(16);  // Handling between 5-20
@@ -58,21 +59,4 @@ public class CarService {
         }
         return cars;
     }
-
-    /**
-     * Generate a car with a specific speed (other attributes random)
-     * @param speed the desired speed value
-     * @return a Car with the specified speed
-     */
-    public Car getCarWithSpeed(int speed) {
-        String name = carNames[random.nextInt(carNames.length)];
-        int handling = 5 + random.nextInt(16);
-        int reliability = 5 + random.nextInt(16);
-        int fuelEconomy = 5 + random.nextInt(16);
-        int cost = 500 + random.nextInt(1500);
-        String image = carImages[random.nextInt(carImages.length)];
-
-        return new Car(name, speed, handling, reliability, fuelEconomy, cost, image);
-    }
-
 }

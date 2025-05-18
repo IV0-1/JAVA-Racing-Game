@@ -19,10 +19,19 @@ public class StartMenuScreenController extends ScreenController {
     private Label difficultyLabel;
 
     @FXML
+    private Label fuelEconomyLabel;
+
+    @FXML
+    private Label fuelLabel;
+
+    @FXML
     private Label handlingLabel;
 
     @FXML
     private Label nameLabel;
+
+    @FXML
+    private Label moneyLabel;
 
     @FXML
     private Label reliabilityLabel;
@@ -48,7 +57,12 @@ public class StartMenuScreenController extends ScreenController {
     @FXML
     private Button startGameButton;
 
+    @FXML
+    private Label seasonLabel;
+
+
     int routeIndex = 0;
+
 
     @FXML
     void onGarageClicked(ActionEvent event) {
@@ -91,6 +105,7 @@ public class StartMenuScreenController extends ScreenController {
 
         Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
         routePhoto.setImage(route_image);
+
     }
 
 
@@ -113,13 +128,27 @@ public class StartMenuScreenController extends ScreenController {
         if (getGameManager().getPlayer() != null) {
             String carName = getGameManager().getPlayer().getCarEquipped().getName();
             int carSpeed = getGameManager().getPlayer().getCarEquipped().getSpeed();
-            int carHandling = getGameManager().getPlayer().getCarEquipped().getHandling();
-            int carReliability = getGameManager().getPlayer().getCarEquipped().getReliability();
+            double carHandling = getGameManager().getPlayer().getCarEquipped().getHandling();
+            double carReliability = getGameManager().getPlayer().getCarEquipped().getReliability();
+            double carFuel = getGameManager().getPlayer().getCarEquipped().getCurrentFuel();
+            double carFuelEconomy = getGameManager().getPlayer().getCarEquipped().getFuelEconomy();
+            int playerMoney = getGameManager().getPlayer().getMoney();
+
+            String difficulty = String.valueOf(getGameManager().getMyDifficulty());
+
+            double fuel_reset = getGameManager().getPlayer().getCarEquipped().getMaxFuel();
+            getGameManager().getPlayer().getCarEquipped().setCurrentFuel((float) fuel_reset);
+
 
             nameLabel.setText("Name: " + carName);
+            fuelLabel.setText("Fuel: " + carFuel);
+            fuelEconomyLabel.setText("Fuel Economy: " + carFuelEconomy);
             speedLabel.setText("Speed: " + carSpeed);
             handlingLabel.setText("Handling: " + carHandling);
             reliabilityLabel.setText("Reliability: " + carReliability);
+            seasonLabel.setText("SEASON: " + getGameManager().getRacesCompleted() + "/" + getGameManager().getSeasonLength());
+            moneyLabel.setText("MONEY: $" + playerMoney);
+            difficultyLabel.setText("Game Diffficulty: " + difficulty);
         }
     }
 

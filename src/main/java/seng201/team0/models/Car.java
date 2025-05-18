@@ -1,17 +1,15 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Random;
 import java.util.List;
 
 
 public class Car {
     private String name;
     private int speed;
-    private int handling;
-    private int reliability;
-    private int fuelEconomy;
+    private double handling;
+    private double reliability;
+    private double fuelEconomy;
     private static int cost = 0;
     private String image;
 
@@ -25,14 +23,8 @@ public class Car {
 
 
     // Movement & Fuel
-    private int xPosition;
-    private int yPosition;
     private double currentFuel;
     private double maxFuel;
-
-    private boolean hasCrashed;
-    private Random random;
-    private static final int SEED = 201;
 
     public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image) {
         this.name = name;
@@ -45,36 +37,11 @@ public class Car {
         this.upgrades = new ArrayList<>();
         this.upgradeLevel = 0;
 
-        // Initialize fuel system
-        this.maxFuel = fuelEconomy * 10; // you can change this multiplier
+        double targetRange = 1000.0;
+        this.maxFuel = targetRange / fuelEconomy;
+        this.maxFuel = Math.round(this.maxFuel);
         this.currentFuel = maxFuel;
-        this.xPosition = 0;
-        this.yPosition = 0;
-
-        this.hasCrashed = false;
-        this.random = new Random(SEED);
     }
-
-    private boolean move(int dx, int dy) {
-        int fuelNeeded = 10; // Customize if different moves cost different fuel
-        if (currentFuel < fuelNeeded) {
-            System.out.println("Not enough fuel to move!");
-            return false;
-        }
-        xPosition += dx;
-        yPosition += dy;
-        currentFuel -= fuelNeeded;
-        System.out.println("Moved to (" + xPosition + ", " + yPosition + ")");
-        System.out.println("Remaining Fuel: " + currentFuel);
-        return true;
-    }
-
-
-    // Movement Methods and its a working progress, not UI yet to test
-    public boolean moveForward() { return move(0, 1); }
-    public boolean moveBackward() { return move(0, -1); }
-    public boolean moveLeft() { return move(-1, 0); }
-    public boolean moveRight() { return move(1, 0); }
 
     public List<Part> getEquippedParts() {
         return equippedParts;
@@ -85,19 +52,35 @@ public class Car {
 
     // Getters
     public String getName() { return name; }
+
     public int getSpeed() { return speed; }
-    public int getHandling() { return handling; }
-    public int getReliability() { return reliability; }
-    public int getFuelEconomy() { return fuelEconomy; }
+
+    public double getHandling() { return handling; }
+
+    public double getReliability() { return reliability; }
+
+    public double getFuelEconomy() { return fuelEconomy; }
+
     public int getCost() { return cost; }
+
     public ArrayList<Part> getUpgrades() { return upgrades; }
+
     public double getCurrentFuel(){return currentFuel;}
+
     public void deductFuel(double amount){this.currentFuel -= amount;}
-    public void addFuel(double amount){this.currentFuel += amount;}
+
+    public void addFuel(double amount){
+        this.currentFuel += amount;
+        if (currentFuel < 0) {
+            currentFuel = 0;
+        }
+    }
+
     public String getImage(){
         return image;
     }
-    public double getMaxFuel(){return maxFuel;}
+
+    public float getMaxFuel(){return (float) maxFuel;}
 
 
 
@@ -129,41 +112,22 @@ public class Car {
     public void setHandling(int handling) { this.handling = handling; }
     public void setReliability(int reliability) { this.reliability = reliability; }
     public void setFuelEconomy(int fuelEconomy) { this.fuelEconomy = fuelEconomy; }
-    public void setCurrentFuel(float fuel) {this.currentFuel = fuel;}
+    public void setMaxFuel(int maxFuel) {this.maxFuel = maxFuel;}
+
+
+    public void resetCurrentFuel(){
+        double fuel = this.getMaxFuel();
+        this.setCurrentFuel(fuel);
+    }
+
+    public void setCurrentFuel(double fuel) {
+        this.currentFuel = fuel;
+    }
 
     public void addUpgrade(Part part) {
         upgrades.add(part);
     }
 
-
-
-
-    public boolean checkForCrash() {
-        if (hasCrashed) {
-            return true; // Car already crashed
-        }
-
-        // Simple crash calculation:
-        // Base chance (20%) minus reliability factor
-        // For reliability 100, crash chance is 0%
-        // For reliability 0, crash chance is 20%
-        double crashChance = 20.0 - (reliability / 5.0);
-
-        // Ensure crash chance is always at least 1% (even for very reliable cars)
-        crashChance = Math.max(1.0, crashChance);
-
-        // Generate random number between 0-100
-        double randomValue = random.nextDouble() * 100;
-
-        // Check if crash occurs
-        boolean crashes = randomValue < crashChance;
-
-        if (crashes) {
-            this.hasCrashed = true;
-            System.out.println(name + " has crashed!");
-        }
-        return crashes;
-    }
 
     private List<Part> equippedParts = new ArrayList<>();
 

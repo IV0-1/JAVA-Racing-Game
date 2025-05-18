@@ -23,38 +23,38 @@ public abstract class Part {
     public int getCost() { return cost; }
 
 
-    public static class Engine extends Part {
-        public Engine(String name, int cost, int AffectedValue) {
-            super(name, "Speed", cost, AffectedValue);
-        }
-
-        @Override
-        public void applyEffect(Car car) {
-            car.setSpeed(car.getSpeed() + this.getAffectedValue());
-        }
-    }
-
-    public static class Tank extends Part {
-        public Tank(String name, int cost, int AffectedValue) {
-            super(name, "Fuel Capacity", cost, AffectedValue);
-        }
-
-        @Override
-        public void applyEffect(Car car) {
-            car.setFuelEconomy(this.getAffectedValue() + car.getFuelEconomy());}
-
-    }
-
-    public static class Body extends Part {
-        public Body(String name, int cost, int AffectedValue) {
-            super(name, "Reliability", cost, AffectedValue);
-        }
-
-        @Override
-        public void applyEffect(Car car) {
-            car.setReliability(car.getReliability() + this.getAffectedValue()); // Example effect
-        }
-    }
+//    public static class Engine extends Part {
+//        public Engine(String name, int cost, int AffectedValue) {
+//            super(name, "Speed", cost, AffectedValue);
+//        }
+//
+//        @Override
+//        public void applyEffect(Car car) {
+//            car.setSpeed(car.getSpeed() + this.getAffectedValue());
+//        }
+//    }
+//
+//    public static class Tank extends Part {
+//        public Tank(String name, int cost, int AffectedValue) {
+//            super(name, "Fuel Capacity", cost, AffectedValue);
+//        }
+//
+//        @Override
+//        public void applyEffect(Car car) {
+//            car.setFuelEconomy(this.getAffectedValue() + car.getFuelEconomy());}
+//
+//    }
+//
+//    public static class Body extends Part {
+//        public Body(String name, int cost, int AffectedValue) {
+//            super(name, "Reliability", cost, AffectedValue);
+//        }
+//
+//        @Override
+//        public void applyEffect(Car car) {
+//            car.setReliability(car.getReliability() + this.getAffectedValue()); // Example effect
+//        }
+//    }
 
     public static class Suspension extends Part{
         public Suspension(String name, int cost, int AffectedValue){
@@ -63,7 +63,7 @@ public abstract class Part {
 
         @Override
         public void applyEffect(Car car) {
-            car.setHandling(car.getHandling() + this.getAffectedValue()); // Example effect
+            car.setHandling((int) (car.getHandling() + this.getAffectedValue())); // Example effect
         }
     }
 

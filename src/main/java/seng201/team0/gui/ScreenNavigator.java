@@ -66,6 +66,16 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchPlacementScreen(GameManager gameManager) {
+        ScreenController controller = new PlacementScreenController(gameManager);
+        launchScreen(controller);
+    }
+
+    public void launchEndGameScreen(GameManager gameManager){
+        ScreenController controller = new EndScreenController(gameManager);
+        launchScreen(controller);
+    }
+
 
     /**
      * Use this to launch the screens.

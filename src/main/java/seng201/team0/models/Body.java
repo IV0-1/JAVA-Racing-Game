@@ -7,6 +7,6 @@ public class Body extends Part {
 
     @Override
     public void applyEffect(Car car) {
-        car.setReliability(car.getReliability() + 25); // Example effect
+        car.setReliability((int) (car.getReliability() + 25)); // Example effect
     }
 }

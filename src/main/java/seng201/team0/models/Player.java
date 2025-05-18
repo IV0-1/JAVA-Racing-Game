@@ -45,7 +45,7 @@ public class Player {
     }
 
     private void addStarterItems() {
-        Car starterCar = new Car("Fonda Hit", 10, 10, 10, 10, 10, "/images/silver_car.png");
+        Car starterCar = new Car("Fonda Hit", 120, 10, 10, 5, 10, "/images/silver_car.png");
         carsOwned.add(starterCar);
         this.carEquipped = starterCar;
     }
