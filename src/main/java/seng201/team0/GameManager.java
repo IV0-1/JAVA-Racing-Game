@@ -4,6 +4,8 @@ import seng201.team0.gui.ScreenController;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Player;
+import seng201.team0.models.routes.Aranui;
+import seng201.team0.models.routes.Route;
 
 import java.util.ArrayList;
 
@@ -12,6 +14,8 @@ public class GameManager {
     private final ScreenNavigator navigator;
 
     private Player player;
+
+    private Route current_route;
 
     private enum Difficulty {
         Easy,
@@ -23,6 +27,8 @@ public class GameManager {
     public GameManager(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchStartScreen(this);
+
+        current_route = new Aranui();
     }
 
     public void startMenuEnter(){
@@ -93,8 +99,11 @@ public class GameManager {
         myDifficulty = Difficulty.Easy;
     }
 
-
     public void setDifficultyHard() {
         myDifficulty = Difficulty.Hard;
+    }
+
+    public void setGameRoute(Route route) {
+        current_route = route;
     }
 }

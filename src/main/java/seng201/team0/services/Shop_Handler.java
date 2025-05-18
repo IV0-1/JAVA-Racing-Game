@@ -1,10 +1,6 @@
 package seng201.team0.services;
 
-import seng201.team0.models.Player;
-import seng201.team0.models.Car;
-import seng201.team0.models.Part;
-
-
+import seng201.team0.models.*;
 
 
 import java.util.ArrayList;
@@ -20,10 +16,9 @@ public class Shop_Handler {
         carsForSale.add(new Car("Rally Car", 20, 20, 20, 20, 20, "/images/rally_car.png"));
         carsForSale.add(new Car("Sports Car", 20, 20, 20, 20, 20, "/images/sports_car.png"));
         carsForSale.add(new Car("Vintage", 20, 20, 20, 20, 20, "/images/vintage_car.png"));
-
-        partsForSale.add(new Part.Engine("Engine Upgrade", 100, 1000)); // Doubles speed
-        partsForSale.add(new Part.Tank("Extra Fuel Tank", 80, 1000));  // Increases fuel
-        partsForSale.add(new Part.Body("Reinforced Body", 60, 1000));   // Increases reliability
+        partsForSale.add(new Engine("Engine Upgrade", 100, 1000)); // Doubles speed
+        partsForSale.add(new Tank("Extra Fuel Tank", 80, 1000));  // Increases fuel
+        partsForSale.add(new Body("Reinforced Body", 60, 1000));   // Increases reliability
 
     }
 

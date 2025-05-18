@@ -9,6 +9,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import seng201.team0.GameManager;
+import seng201.team0.models.routes.Aranui;
+import seng201.team0.models.routes.Route;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -35,29 +37,33 @@ public class GameScreenController extends ScreenController{
     private double fPlayerCurvature = 0; // Player position across the track, left to right
     private double fPlayerSpeed = 0;     // Player forward speed
 
-    // Track sections and curvatures
-    private final double[] trackSections = {
-            0.0, 2.0, -1.0, -2.0, 2.0,    // Straight
-//            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
-//            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-//            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
-//            -1.0, -1.0, -1.0, -1.0, -1.0, // Left bend
-//            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-//            -0.5, -0.5, -0.5, -0.5, -0.5, // Gentle left
-//            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-//            0.5, 0.5, 0.5, 0.5, 0.5,      // Gentle right
-//            0.0, 0.0, 0.0, 0.0, 0.0       // Straight (finish)
-    };
+//    // Track sections and curvatures
+//    private final double[] trackSections = {
+//            0.0, 2.0, -1.0, -2.0, 2.0,    // Straight
+////            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
+////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
+////            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
+////            -1.0, -1.0, -1.0, -1.0, -1.0, // Left bend
+////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
+////            -0.5, -0.5, -0.5, -0.5, -0.5, // Gentle left
+////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
+////            0.5, 0.5, 0.5, 0.5, 0.5,      // Gentle right
+////            0.0, 0.0, 0.0, 0.0, 0.0       // Straight (finish)
+//    };
 
-    // Colors
-    private final Color COLOR_GREEN = Color.rgb(0, 128, 0);
-    private final Color COLOR_DARK_GREEN = Color.rgb(0, 64, 0);
-    private final Color COLOR_RED = Color.rgb(255, 0, 0);
-    private final Color COLOR_WHITE = Color.rgb(255, 255, 255);
-    private final Color COLOR_GREY = Color.rgb(128, 128, 128);
-    private final Color COLOR_BLUE = Color.rgb(0, 0, 255);
-    private final Color COLOR_YELLOW = Color.rgb(255, 255, 0);
-    private final Color COLOR_BLACK = Color.rgb(0, 0, 0);
+    // Track route
+    private Route currentRoute;
+    private double[] trackSections;
+
+//    // Colors
+//    private final Color GRASS_COLOR = Color.rgb(0, 128, 0);
+//    private final Color COLOR_DARK_GREEN = Color.rgb(0, 64, 0);
+//    private final Color COLOR_RED = Color.rgb(255, 0, 0);
+//    private final Color COLOR_WHITE = Color.rgb(255, 255, 255);
+//    private final Color COLOR_GREY = Color.rgb(128, 128, 128);
+//    private final Color SKY_COLOR = Color.rgb(0, 0, 255);
+//    private final Color COLOR_YELLOW = Color.rgb(255, 255, 0);
+//    private final Color COLOR_BLACK = Color.rgb(0, 0, 0);
 
     // Key tracking
     private Set<KeyCode> keysPressed = new HashSet<>();
@@ -76,11 +82,17 @@ public class GameScreenController extends ScreenController{
      */
     public GameScreenController(GameManager gameManager) {
         super(gameManager);
+
+        currentRoute = getGameManager().getPlayer().getRoutePicked();
+        trackSections = currentRoute.getTrackSections();
     }
 
     @FXML
     public void initialize() {
         gc = gameCanvas.getGraphicsContext2D();
+
+        currentRoute = getGameManager().getPlayer().getRoutePicked();
+        trackSections = currentRoute.getTrackSections();
 
         Platform.runLater(() -> {
             // Set up key listeners
@@ -273,11 +285,11 @@ public class GameScreenController extends ScreenController{
 
             // Using periodic oscillatory functions to give lines, where the phase is controlled
             // by the distance around the track
-            Color nGrassColour = Math.sin(20.0 * Math.pow(1.0 - fPerspective, 3) + fDistance * 0.1) > 0.0 ? COLOR_GREEN : COLOR_DARK_GREEN;
-            Color nClipColour = Math.sin(80.0 * Math.pow(1.0 - fPerspective, 2) + fDistance) > 0.0 ? COLOR_RED : COLOR_WHITE;
+            Color nGrassColour = Math.sin(20.0 * Math.pow(1.0 - fPerspective, 3) + fDistance * 0.1) > 0.0 ? currentRoute.GRASS_COLOR : currentRoute.DARK_GRASS_COLOR;
+            Color nClipColour = Math.sin(80.0 * Math.pow(1.0 - fPerspective, 2) + fDistance) > 0.0 ? currentRoute.COLOR_RED : currentRoute.COLOR_WHITE;
 
             // Start finish straight changes the road color to inform the player lap is reset
-            Color nRoadColour = (nTrackSection == 0) ? COLOR_WHITE : COLOR_GREY;
+            Color nRoadColour = (nTrackSection == 0) ? currentRoute.COLOR_WHITE : currentRoute.COLOR_GREY;
 
             // Draw the row segments
 
@@ -305,7 +317,7 @@ public class GameScreenController extends ScreenController{
 
     private void drawPlayer(GraphicsContext gc) {
         // Draw a simple car
-        gc.setFill(COLOR_BLUE);
+        gc.setFill(currentRoute.SKY_COLOR);
 
         // Calculate car position based on player curvature
         double carPos = (0.5 + fPlayerCurvature * 0.2) * screenWidth;
@@ -322,12 +334,12 @@ public class GameScreenController extends ScreenController{
         gc.fillRect(carX, carY, carWidth, carHeight);
 
         // Draw wheels
-        gc.setFill(COLOR_BLACK);
+        gc.setFill(currentRoute.COLOR_BLACK);
         gc.fillRect(carX - 3, carY, 6, carHeight);
         gc.fillRect(carX + carWidth - 3, carY, 6, carHeight);
 
         // Draw windshield
-        gc.setFill(COLOR_YELLOW);
+        gc.setFill(currentRoute.COLOR_YELLOW);
         gc.fillRect(carX + 5, carY + 3, carWidth - 10, 5);
     }
 
@@ -366,6 +378,27 @@ public class GameScreenController extends ScreenController{
         stopGameLoop();
         // Navigate back to a different screen (e.g., the garage)
         getGameManager().garageScreenEnter();
+    }
+
+    /**
+     * Set the current route for the game
+     * @param route The route to use
+     */
+    public void setTrackRaceRoute(Route route) {
+        this.currentRoute = route;
+        this.trackSections = route.getTrackSections();
+        // Reset game state when changing routes
+        fDistance = 0;
+        fCurvature = 0;
+        fTrackCurvature = 0;
+        nTrackSection = 1;
+        fPlayerCurvature = 0;
+        fPlayerSpeed = 0;
+        inGame = false;
+        gameOver = false;
+        currentLap = 0;
+        lapTime = 0;
+        bestLapTime = Double.MAX_VALUE;
     }
 
     @Override

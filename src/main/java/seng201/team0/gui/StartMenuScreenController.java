@@ -12,7 +12,6 @@ import javafx.scene.image.ImageView;
 
 public class StartMenuScreenController extends ScreenController {
 
-
     @FXML
     private ImageView carImage;
 
@@ -29,13 +28,10 @@ public class StartMenuScreenController extends ScreenController {
     private Label reliabilityLabel;
 
     @FXML
+    private Label routeLabel;
+
+    @FXML
     private Label speedLabel;
-
-    @FXML
-    private Button EasyButton;
-
-    @FXML
-    private Button HardButton;
 
     @FXML
     private Button garageButton;
@@ -47,7 +43,12 @@ public class StartMenuScreenController extends ScreenController {
     private Label helloLabel;
 
     @FXML
+    private ImageView routePhoto;
+
+    @FXML
     private Button startGameButton;
+
+    int routeIndex = 0;
 
     @FXML
     void onGarageClicked(ActionEvent event) {
@@ -61,7 +62,6 @@ public class StartMenuScreenController extends ScreenController {
 
     @FXML
     void onSeasonStartClicked(ActionEvent event) {
-//        getGameManager().gameScreenEnter(); //Uncomment this later
         getGameManager().testScreenEnter();
     }
 
@@ -71,11 +71,26 @@ public class StartMenuScreenController extends ScreenController {
     }
 
     @FXML
+    void onLeftRouteClicked(ActionEvent event){
+        routeIndex = (routeIndex - 1 + 3) % 3;
+        updateRoute();
+    }
+
+    @FXML
+    void onRightRouteClicked(ActionEvent event){
+        routeIndex = (routeIndex + 1) % 3;
+        updateRoute();
+    }
+
+    @FXML
     private void initialize() {
         updateHelloLabel();
         updateStats();
         Image image = new Image(getGameManager().getPlayer().getCarEquipped().getImage());
         carImage.setImage(image);
+
+        Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
+        routePhoto.setImage(route_image);
     }
 
 
@@ -84,6 +99,14 @@ public class StartMenuScreenController extends ScreenController {
             String playerName = getGameManager().getPlayer().getName();
             helloLabel.setText("Hello, " + playerName + "!");
         }
+    }
+
+    public void updateRoute(){
+        getGameManager().getPlayer().setRoutePicked(routeIndex);
+        Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
+        routePhoto.setImage(route_image);
+
+        routeLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());
     }
 
     public void updateStats(){

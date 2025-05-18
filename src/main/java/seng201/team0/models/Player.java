@@ -1,15 +1,28 @@
 package seng201.team0.models;
 
+import seng201.team0.models.routes.Aranui;
+import seng201.team0.models.routes.Istanbul;
+import seng201.team0.models.routes.Route;
+import seng201.team0.models.routes.Vegas;
+
 import java.util.ArrayList;
 
 public class Player {
 
     private ArrayList<Car> carsOwned;
     private ArrayList<Part> partsOwned;
+
+    private ArrayList<Route> routesList = new ArrayList<Route>() {{
+        add(new Aranui());
+        add(new Vegas());
+        add(new Istanbul());
+    }};
+
     private int money;
     private String name;
     private int season_length;
     private Car carEquipped;
+    private Route routePicked;
 
     public Player(String name) {
         this.name = name;
@@ -18,6 +31,8 @@ public class Player {
         this.money = 40000;
         this.season_length = 20;
         addStarterItems();
+
+        this.routePicked = routesList.get(0);
     }
 
     public Player(String name, int season_length, int money) {
@@ -35,6 +50,12 @@ public class Player {
         this.carEquipped = starterCar;
     }
 
+    private void addRoutes() {
+        routesList.add(new Aranui());
+        routesList.add(new Vegas());
+        routesList.add(new Istanbul());
+    }
+
     // Getters
     public ArrayList<Car> getCarsOwned() {
         return carsOwned;
@@ -42,6 +63,14 @@ public class Player {
 
     public ArrayList<Part> getPartsOwned() {
         return partsOwned;
+    }
+
+    public ArrayList<Route> getRoutesList() {
+        return routesList;
+    }
+
+    public Route getRoutePicked() {
+        return routePicked;
     }
 
     public int getMoney() {
@@ -70,6 +99,14 @@ public class Player {
             this.carEquipped = car;
         } else {
             throw new IllegalArgumentException("Player does not own this car");
+        }
+    }
+
+    public void setRoutePicked(int i) {
+        if ( i <= 2) {
+            this.routePicked = routesList.get(i);
+        } else {
+            throw new IllegalArgumentException("Index error");
         }
     }
 
