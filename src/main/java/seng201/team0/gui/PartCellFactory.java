@@ -10,7 +10,7 @@ import javafx.scene.text.Font;
 import javafx.util.Callback;
 import seng201.team0.models.Part;
 
-public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>{
+public class git PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>{
     @Override
     public ListCell<Part> call(ListView<Part> param) {
         return new ListCell<>() {
