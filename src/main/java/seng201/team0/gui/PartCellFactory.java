@@ -38,10 +38,8 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
                     // Add the fuel and cleanliness labels to the VBox
                     vBox.getChildren().addAll(
                             nameLabel,
-                            new Label(String.format("Fuel level: %s",part.getName())),
-                            new Label(String.format("Handling level: %s", part.getModifierValue())),
-                            new Label(String.format("Fuel level: %s",part.getStatAffected())),
-                            new Label(String.format("Price: %s",part.getCost()))
+                            new Label(String.format("+%s %s", part.getAffectedValue(),part.getStatAffected())),
+                            new Label(String.format("Price: $%s",part.getCost()))
 
                     );
                     // Add the image and the VBox to the HBox
