@@ -34,7 +34,7 @@
             <Insets left="10.0" right="10.0" />
          </padding>
       </ListView>
-      <ListView prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+      <ListView fx:id="CarWithEngineListView" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
          <padding>
             <Insets left="10.0" right="10.0" />
          </padding>
@@ -49,20 +49,21 @@
         <rowConstraints>
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Button fx:id="backButton" mnemonicParsing="false" onAction="#onBackClicked" text="Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
-            <Label text="Owned Tuning:" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+            <Label text="Owned Tuning:" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="18.0" />
                </font>
             </Label>
-            <Label text="Cars Owned:" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+            <Label text="Cars Owned:" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="18.0" />
                </font>
             </Label>
-            <Label text="Tunings:" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+            <Label text="Tunings:" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                <font>
                   <Font size="18.0" />
                </font>
@@ -75,5 +76,6 @@
          </children>
       </GridPane>
       <Button fx:id="equipButton" mnemonicParsing="false" onAction="#onEquipClicked" prefHeight="69.0" prefWidth="152.0" text="Equip" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+      <Button fx:id="viewButton" mnemonicParsing="false" onAction="#onViewClicked" prefHeight="56.0" prefWidth="427.0" text="View" GridPane.rowIndex="2" />
    </children>
 </GridPane>

@@ -1,8 +1,10 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
 import java.util.Random;
+import java.util.List;
+
 
 public class Car {
     private String name;
@@ -73,6 +75,11 @@ public class Car {
     public boolean moveBackward() { return move(0, -1); }
     public boolean moveLeft() { return move(-1, 0); }
     public boolean moveRight() { return move(1, 0); }
+
+    public List<Part> getEquippedParts() {
+        return equippedParts;
+    }
+
 
 
 

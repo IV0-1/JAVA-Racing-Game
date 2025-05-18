@@ -16,9 +16,11 @@ public class Shop_Handler {
         carsForSale.add(new Car("Rally Car", 20, 20, 20, 20, 20, "/images/rally_car.png"));
         carsForSale.add(new Car("Sports Car", 20, 20, 20, 20, 20, "/images/sports_car.png"));
         carsForSale.add(new Car("Vintage", 20, 20, 20, 20, 20, "/images/vintage_car.png"));
-        partsForSale.add(new Engine("Engine Upgrade", 100, 1000)); // Doubles speed
-        partsForSale.add(new Tank("Extra Fuel Tank", 80, 1000));  // Increases fuel
-        partsForSale.add(new Body("Reinforced Body", 60, 1000));   // Increases reliability
+
+        partsForSale.add(new Part.Engine("Engine Upgrade", 1000,100)); // Increases speed
+        partsForSale.add(new Part.Tank("Extra Fuel Tank", 1000, 100));  // Increases fuel
+        partsForSale.add(new Part.Body("Reinforced Body", 1000, 100));   // reliability
+        partsForSale.add(new Part.Suspension("Racing Suspension", 1000, 100));   // Increases handling
 
     }
 
