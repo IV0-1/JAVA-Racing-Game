@@ -9,20 +9,27 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import seng201.team0.GameManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
+import seng201.team0.models.Player;
 import seng201.team0.services.Garage_Handler;
 
 public class GarageScreenController extends ScreenController {
 
     private Car selectedCar;
     private Part selectedPart;
-
     private Garage_Handler garageHandler;
 
     @FXML
+    private Button viewEquippedButton;
+
+    @FXML
     private Label MoneyLabel;
+
+    @FXML
+    private ImageView carImage;
 
     @FXML
     private Button sellButton;
@@ -35,6 +42,11 @@ public class GarageScreenController extends ScreenController {
 
     @FXML
     ListView<Part> partsOwnedListView;
+
+    @FXML
+    ListView<Object> CarWithEngineListView;
+
+    private Player player;
 
     @FXML
     private Button backButton;
@@ -50,6 +62,8 @@ public class GarageScreenController extends ScreenController {
 
         carsOwnedListView.setCellFactory(new CarCellFactory());
         partsOwnedListView.setCellFactory(new PartCellFactory());
+        CarWithEngineListView.setCellFactory(listView -> new CarWithEngineCellFactory());
+
 
         refreshGarageLists();
 
@@ -74,31 +88,66 @@ public class GarageScreenController extends ScreenController {
     }
 
     @FXML
+    void onViewClicked(ActionEvent event){
+        Car selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
+        if (selectedCar == null) {
+            CarWithEngineListView.getItems().clear();
+            showAlert(AlertType.WARNING, "Attention!", "Please Select A Car!");
+            return;
+        }
+
+        CarWithEngineListView.getItems().clear();
+        CarWithEngineListView.getItems().add(selectedCar); // Add the car
+        CarWithEngineListView.getItems().addAll(selectedCar.getEquippedParts()); // Add all parts
+    }
+
+
+
+    @FXML
     void onSellClicked(ActionEvent event) {
         selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
         selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
         boolean soldSomething = false;
 
-        if (selectedCar != null) {
-            if (garageHandler.getOwnedCars().size() <= 1) {
-                showAlert(AlertType.WARNING, "Sale Blocked", "You cannot sell your last remaining car!");
-                return;
-            }
-            soldSomething = garageHandler.sellCar(selectedCar);
-        } else if (selectedPart != null) {
-            soldSomething = garageHandler.sellPart(selectedPart);
+        String selectionState;
+        if (selectedCar == null && selectedPart == null) {
+            selectionState = "NONE";
+        } else if (selectedCar != null && selectedPart == null) {
+            selectionState = "CAR_ONLY";
+        } else if (selectedCar == null && selectedPart != null) {
+            selectionState = "PART_ONLY";
+        } else {
+            selectionState = "BOTH"; // Both selected, prioritize car
+        }
+
+        switch (selectionState) {
+            case "NONE":
+                showAlert(AlertType.ERROR, "No Selection", "Please select a car or part to sell.");
+                break;
+
+            case "CAR_ONLY":
+            case "BOTH":  // In case both selected, prioritize car
+                if (garageHandler.getOwnedCars().size() <= 1) {
+                    showAlert(AlertType.WARNING, "Sale Blocked", "You cannot sell your last remaining car!");
+                    return;
+                }
+                soldSomething = garageHandler.sellCar(selectedCar);
+                break;
+
+            case "PART_ONLY":
+                soldSomething = garageHandler.sellPart(selectedPart);
+                break;
         }
 
         if (soldSomething) {
             refreshGarageLists();
             updateMoneyLabel();
             showAlert(AlertType.INFORMATION, "Sale Successful", "You have successfully sold the item!");
-        } else if (selectedCar == null && selectedPart == null) {
-            showAlert(AlertType.ERROR, "No Selection", "Please select a car or part to sell.");
-        } else {
+        } else if (!selectionState.equals("NONE")) {
             showAlert(AlertType.ERROR, "Sale Failed", "The selected item could not be sold.");
         }
     }
+
 
 
     @FXML
@@ -106,25 +155,50 @@ public class GarageScreenController extends ScreenController {
         selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
         selectedPart = partsOwnedListView.getSelectionModel().getSelectedItem();
 
-        if (selectedCar == null || selectedPart == null) {
-            showAlert(AlertType.ERROR, "No Selection", "Please select both a car and a part to equip.");
-            return;
+        // Simulated switch using strings or enums
+        String selectionState;
+        if (selectedCar == null && selectedPart == null) {
+            selectionState = "NONE";
+        } else if (selectedCar != null && selectedPart == null) {
+            selectionState = "CAR_ONLY";
+        } else if (selectedCar == null && selectedPart != null) {
+            selectionState = "PART_ONLY";
+        } else {
+            selectionState = "BOTH";
         }
 
-        // Prevent equipping same part type twice
-        if (selectedCar.hasEquippedPartType(selectedPart.getClass())) {
-            showAlert(AlertType.WARNING, "Equip Blocked", "This type of part is already equipped on the selected car.");
-            return;
+        switch (selectionState) {
+            case "NONE":
+                showAlert(AlertType.INFORMATION, "No Selection", "Please select a car to equip, with or without parts!");
+                return;
+
+            case "CAR_ONLY":
+                getGameManager().getPlayer().setCarEquipped(selectedCar);
+                showAlert(AlertType.INFORMATION, "Car Equipped", selectedCar.getName() + " is now your current car.");
+                return;
+
+            case "PART_ONLY":
+                showAlert(AlertType.INFORMATION, "No Car Selected", "Please select a car before equipping a part!");
+                return;
+
+            case "BOTH":
+                getGameManager().getPlayer().setCarEquipped(selectedCar);
+
+                if (selectedCar.hasEquippedPartType(selectedPart.getClass())) {
+                    showAlert(AlertType.WARNING, "Equip Blocked", "This type of part is already equipped on the selected car.");
+                    return;
+                }
+
+                selectedPart.applyEffect(selectedCar);
+                selectedCar.equipPart(selectedPart);
+                getGameManager().getPlayer().getPartsOwned().remove(selectedPart);
+
+                refreshGarageLists();
+                showAlert(AlertType.INFORMATION, "Equipped", selectedPart.getName() + " equipped to " + selectedCar.getName());
+                break;
         }
-
-        // Apply effect and equip
-        selectedPart.applyEffect(selectedCar);
-        selectedCar.equipPart(selectedPart);  // You need to implement this in the Car class
-        getGameManager().getPlayer().getPartsOwned().remove(selectedPart); // Remove part from inventory
-
-        refreshGarageLists(); // Update UI list
-        showAlert(AlertType.INFORMATION, "Equipped", selectedPart.getName() + " equipped to " + selectedCar.getName());
     }
+
 
 
     private void showAlert(AlertType type, String title, String message) {
