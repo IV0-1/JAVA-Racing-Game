@@ -44,8 +44,8 @@ public class DifficultyScreenController extends ScreenController{
     @FXML
     void onEasyClicked(ActionEvent event) {
         getGameManager().setDifficultyEasy();
-        getGameManager().startMenuEnter();
         getGameManager().getPlayer().setMoney(25000);
+        getGameManager().startMenuEnter();
     }
     /**
      * Handles the Hard difficulty button click event.
@@ -57,8 +57,8 @@ public class DifficultyScreenController extends ScreenController{
     @FXML
     void onHardClicked(ActionEvent event) {
         getGameManager().setDifficultyHard();
-        getGameManager().startMenuEnter();
         getGameManager().getPlayer().setMoney(15000);
+        getGameManager().startMenuEnter();
     }
     /**
      * Constructs a new DifficultyScreenController with the specified GameManager.
