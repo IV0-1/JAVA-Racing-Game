@@ -44,7 +44,7 @@ public class DifficultyScreenController extends ScreenController{
     @FXML
     void onEasyClicked(ActionEvent event) {
         getGameManager().setDifficultyEasy();
-        getGameManager().getPlayer().setMoney(50000);
+        getGameManager().getPlayer().setMoney(25000);
         getGameManager().startMenuEnter();
     }
     /**
