@@ -40,6 +40,14 @@ public class StartScreenController extends ScreenController {
 
     @FXML
     void onStartClicked(ActionEvent event) {
+        String name = NameField.getText().trim();
+
+        // Validate again on start click
+        if (name.length() < 3 || name.length() > 15) {
+            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name must be between 3 and 15 characters.");
+            return;
+        }
+
         getGameManager().difficultyScreenEnter();
 
         System.out.println(NameField.getText());
@@ -64,4 +72,13 @@ public class StartScreenController extends ScreenController {
     protected String getTitle() {
         return "Start Screen";
     }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
 }
