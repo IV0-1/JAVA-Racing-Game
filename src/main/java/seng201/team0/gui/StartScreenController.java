@@ -128,8 +128,9 @@ public class StartScreenController extends ScreenController {
     void nameEntered(ActionEvent event) {
         String name = NameField.getText();
         validateName(name);
-    }
+        StartButton.setDisable(true);
 
+    }
     /**
      * Handles game start initiation with final validation
      * @param event The button click event
@@ -164,10 +165,8 @@ public class StartScreenController extends ScreenController {
      * Constructs a StartScreenController with game manager reference
      * @param manager The game state manager
      */
-    public StartScreenController(GameManager manager)
-    {
-        super(manager);
-    }
+    public StartScreenController(GameManager manager) {
+        super(manager);}
 
     /**
      * @return Path to start screen FXML file
