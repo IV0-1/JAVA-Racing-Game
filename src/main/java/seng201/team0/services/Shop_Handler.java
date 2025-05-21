@@ -1,5 +1,6 @@
 package seng201.team0.services;
 
+import javafx.scene.paint.Color;
 import seng201.team0.models.*;
 import java.util.ArrayList;
 /**
@@ -19,10 +20,15 @@ public class Shop_Handler {
         this.carsForSale = new ArrayList<>();
         /** List of parts currently available for sale in the shop. */
         this.partsForSale = new ArrayList<>();
-        carsForSale.add(new Car("Vintage", 120, 40, 40, 20, 30000, "/images/vintage_car.png"));
-        carsForSale.add(new Car("Sports Car", 150, 50, 50, 30, 60000, "/images/sports_car.png"));
-        carsForSale.add(new Car("Rally Car", 180, 70, 60, 35, 100000, "/images/rally_car.png"));
-        carsForSale.add(new Car("Formula Car", 220, 80, 70, 40, 200000, "/images/formula_car.png"));
+
+        Color vintage_color = Color.rgb(128, 0, 0);
+        Color sports_color =  Color.rgb(255, 20, 20);
+        Color rally_color =  Color.rgb(255, 255, 0);
+        Color formula_color = Color.rgb(255,153,51);
+        carsForSale.add(new Car("Vintage", 120, 40, 40, 20, 30000, "/images/vintage_car.png", vintage_color));
+        carsForSale.add(new Car("Sports Car", 150, 50, 50, 30, 60000, "/images/sports_car.png", sports_color));
+        carsForSale.add(new Car("Rally Car", 180, 70, 60, 35, 100000, "/images/rally_car.png", rally_color));
+        carsForSale.add(new Car("Formula Car", 220, 80, 70, 40, 200000, "/images/formula_car.png", formula_color));
 
         partsForSale.add(new Engine("Engine Upgrade", 10000,100)); // Increases speed
         partsForSale.add(new Tank("Extra Fuel Tank", 10000, 100));  // Increases fuel

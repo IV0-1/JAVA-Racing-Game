@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import javafx.scene.paint.Color;
+
 import java.util.ArrayList;
 import java.util.List;
 // I used ChatGpt to assist me with writing JavaDoc//
@@ -9,6 +11,10 @@ import java.util.List;
  * for performance modifications and maintenance operations.
  */
 public class Car {
+
+    public Color BODY_COLOR;
+    public Color TIRE_COLOR = Color.rgb(10,10,15);
+    public Color WINDSHIELD_COLOR = Color.rgb(102,102,153);
     private String name;
     private int speed;
     private double handling;
@@ -47,6 +53,23 @@ public class Car {
         this.maxFuel = targetRange / fuelEconomy;
         this.maxFuel = Math.round(this.maxFuel);
         this.currentFuel = maxFuel;
+    }
+
+    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image, Color body_color) {
+        this.name = name;
+        this.speed = speed;
+        this.handling = handling;
+        this.reliability = reliability;
+        this.fuelEconomy = fuelEconomy;
+        this.image = image;
+        this.cost = cost;
+        this.upgrades = new ArrayList<>();
+
+        double targetRange = 1000.0;
+        this.maxFuel = targetRange / fuelEconomy;
+        this.maxFuel = Math.round(this.maxFuel);
+        this.currentFuel = maxFuel;
+        this.BODY_COLOR = body_color;
     }
     /**
      * Gets list of currently equipped parts

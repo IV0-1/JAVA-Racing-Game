@@ -5,10 +5,12 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Alert;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import seng201.team0.GameManager;
+import seng201.team0.models.Car;
 import seng201.team0.models.routes.Aranui;
 import seng201.team0.models.routes.Route;
 
@@ -42,33 +44,9 @@ public class GameScreenController extends ScreenController{
     private double fPlayerCurvature = 0; // Player position across the track, left to right
     private double fPlayerSpeed = 0;     // Player forward speed
 
-//    // Track sections and curvatures
-//    private final double[] trackSections = {
-//            0.0, 2.0, -1.0, -2.0, 2.0,    // Straight
-////            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
-////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-////            1.0, 1.0, 1.0, 1.0, 1.0,      // Right bend
-////            -1.0, -1.0, -1.0, -1.0, -1.0, // Left bend
-////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-////            -0.5, -0.5, -0.5, -0.5, -0.5, // Gentle left
-////            0.0, 0.0, 0.0, 0.0, 0.0,      // Straight
-////            0.5, 0.5, 0.5, 0.5, 0.5,      // Gentle right
-////            0.0, 0.0, 0.0, 0.0, 0.0       // Straight (finish)
-//    };
-
     // Track route
     private Route currentRoute;
     private double[] trackSections;
-
-//    // Colors
-//    private final Color GRASS_COLOR = Color.rgb(0, 128, 0);
-//    private final Color COLOR_DARK_GREEN = Color.rgb(0, 64, 0);
-//    private final Color COLOR_RED = Color.rgb(255, 0, 0);
-//    private final Color COLOR_WHITE = Color.rgb(255, 255, 255);
-//    private final Color COLOR_GREY = Color.rgb(128, 128, 128);
-//    private final Color SKY_COLOR = Color.rgb(0, 0, 255);
-//    private final Color COLOR_YELLOW = Color.rgb(255, 255, 0);
-//    private final Color COLOR_BLACK = Color.rgb(0, 0, 0);
 
     // Key tracking
     private Set<KeyCode> keysPressed = new HashSet<>();
@@ -81,6 +59,9 @@ public class GameScreenController extends ScreenController{
     private double lapTime = 0;
     private double bestLapTime = Double.MAX_VALUE;
 
+    //Current car
+    private Car currentCar;
+
     /**
      * Constructs a new GameScreenController with the specified GameManager
      * @param gameManager The game manager controlling application state
@@ -90,6 +71,8 @@ public class GameScreenController extends ScreenController{
 
         currentRoute = getGameManager().getPlayer().getRoutePicked();
         trackSections = currentRoute.getTrackSections();
+
+        currentCar = getGameManager().getPlayer().getCarEquipped();
     }
     /**
      * Initializes the game screen components and starts the game loop
@@ -197,6 +180,7 @@ public class GameScreenController extends ScreenController{
             gameLoop.stop();
         }
     }
+
     /**
      * Updates player controls based on keyboard input
      * @param elapsedTime Time since last update in seconds
@@ -240,6 +224,7 @@ public class GameScreenController extends ScreenController{
         if (fPlayerCurvature > 2) fPlayerCurvature = 2;
         if (fPlayerCurvature < -2) fPlayerCurvature = -2;
     }
+
     /**
      * Updates game state including position, curvature, and lap tracking
      * @param elapsedTime Time since last update in seconds
@@ -276,6 +261,7 @@ public class GameScreenController extends ScreenController{
         // Set the track section (used for start/finish line coloring)
         nTrackSection = trackSection / 5;
     }
+
     /**
      * Checks game over conditions and handles collisions
      */
@@ -286,8 +272,14 @@ public class GameScreenController extends ScreenController{
             // Slow down dramatically if on grass
             fPlayerSpeed *= 0.95;
         }
-        // Could add more game over conditions here
+
+        if (currentLap >= 1){
+            getGameManager().getPlayer().addMoney(5000);
+            gameLoop.stop();
+            getGameManager().startMenuEnter();
+        }
     }
+
     /**
      * Renders the track visualization
      * @param gc GraphicsContext for drawing operations
@@ -305,7 +297,6 @@ public class GameScreenController extends ScreenController{
             double fClipWidth = fRoadWidth * 0.15;
             fRoadWidth *= 0.5; // Halve it as track is symmetrical around center of track, but offset...
 
-            // ...depending on where the middle point is, which is defined by the current
             // track curvature.
             double fMiddlePoint = 0.5 + fCurvature * Math.pow((1.0 - fPerspective), 3);
 
@@ -348,13 +339,14 @@ public class GameScreenController extends ScreenController{
             gc.fillRect(nRightGrass, nRow, screenWidth - nRightGrass, 1);
         }
     }
+
     /**
      * Draws the player's car
      * @param gc GraphicsContext for drawing operations
      */
     private void drawPlayer(GraphicsContext gc) {
         // Draw a simple car
-        gc.setFill(currentRoute.SKY_COLOR);
+        gc.setFill(currentCar.BODY_COLOR);
 
         // Calculate car position based on player curvature
         double carPos = (0.5 + fPlayerCurvature * 0.2) * screenWidth;
@@ -371,14 +363,15 @@ public class GameScreenController extends ScreenController{
         gc.fillRect(carX, carY, carWidth, carHeight);
 
         // Draw wheels
-        gc.setFill(currentRoute.COLOR_BLACK);
+        gc.setFill(currentCar.TIRE_COLOR);
         gc.fillRect(carX - 3, carY, 6, carHeight);
         gc.fillRect(carX + carWidth - 3, carY, 6, carHeight);
 
         // Draw windshield
-        gc.setFill(currentRoute.COLOR_YELLOW);
+        gc.setFill(currentCar.WINDSHIELD_COLOR);
         gc.fillRect(carX + 5, carY + 3, carWidth - 10, 5);
     }
+
     /**
      * Draws heads-up display elements
      * @param gc GraphicsContext for drawing operations
