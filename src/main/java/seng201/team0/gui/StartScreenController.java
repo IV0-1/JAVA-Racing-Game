@@ -107,15 +107,14 @@ public class StartScreenController extends ScreenController {
             String errorMessage = "";
             if (name.isEmpty()) {
                 errorMessage = "Name cannot be empty";
-            } else if (name.length() < 3) {
-                errorMessage = "Name must be at least 3 characters long";
-            } else if (name.length() > 15) {
-                errorMessage = "Name cannot exceed 15 characters";
-            } else if (!validNamePattern.matcher(name).matches()) {
+            } else if (name.length() < 3 || name.length() > 15) {
+                errorMessage = "Name must be at least 3 characters long and cannot exceed 15 characters";
+            }
+            if (!validNamePattern.matcher(name).matches()) {
                 showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
                 return;
-            }
 
+            }
             // Display validation message
             displayValidationMessage(errorMessage, true);
         }
@@ -129,31 +128,32 @@ public class StartScreenController extends ScreenController {
     void nameEntered(ActionEvent event) {
         String name = NameField.getText();
         validateName(name);
-    }
+        StartButton.setDisable(true);
 
+    }
     /**
      * Handles game start initiation with final validation
      * @param event The button click event
      */
     @FXML
     void onStartClicked(ActionEvent event) {
-        String name = NameField.getText().trim();
-
-        // Final validation before proceeding
-        if (name.length() < 3) {
-            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name must be at least 3 characters long.");
-            return;
-        }
-
-        if (name.length() > 15) {
-            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name cannot exceed 15 characters.");
-            return;
-        }
-
-        if (!validNamePattern.matcher(name).matches()) {
-            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
-            return;
-        }
+//        String name = NameField.getText().trim();
+//
+//        // Final validation before proceeding
+//        if (name.length() < 3) {
+//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name must be at least 3 characters long.");
+//            return;
+//        }
+//
+//        if (name.length() > 15) {
+//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name cannot exceed 15 characters.");
+//            return;
+//        }
+//
+//        if (!validNamePattern.matcher(name).matches()) {
+//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
+//            return;
+//        }
 
         getGameManager().difficultyScreenEnter();
 
@@ -165,10 +165,8 @@ public class StartScreenController extends ScreenController {
      * Constructs a StartScreenController with game manager reference
      * @param manager The game state manager
      */
-    public StartScreenController(GameManager manager)
-    {
-        super(manager);
-    }
+    public StartScreenController(GameManager manager) {
+        super(manager);}
 
     /**
      * @return Path to start screen FXML file
