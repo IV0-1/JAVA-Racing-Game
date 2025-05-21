@@ -13,6 +13,14 @@ public class Aranui extends Route {
 
         award = 5000;
 
+        random_event_multiplier = 1.0;
+
+        route_Info = "Route: Main Subburb Route\n" +
+                "Entries: 4\n" +
+                "Prize money:" + award +  "\n" +
+                "Description: This place has a lot of flat roads \nbut heaps of people.\n" + "Distance: " + trackDistance + "\n" +
+                "Fuel Stops: 4\n" +
+                "Difficulty: Easy";
     }
 
     @Override

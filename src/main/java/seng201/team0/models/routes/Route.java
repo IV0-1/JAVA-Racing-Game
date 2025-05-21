@@ -23,9 +23,13 @@ public abstract class Route {
 
     protected int trackDistance;
 
+    protected String route_Info;
+
     protected String track_map;
 
     protected String track_name;
+
+    protected double random_event_multiplier;
 
     protected int award;
 
@@ -64,5 +68,13 @@ public abstract class Route {
 
     public int getAward(){
         return award;
+    }
+
+    public String getRoute_Info(){
+        return route_Info;
+    }
+
+    public double getRandom_event_multiplier(){
+        return random_event_multiplier;
     }
 }

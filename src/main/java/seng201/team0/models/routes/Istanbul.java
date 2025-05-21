@@ -12,6 +12,15 @@ public class Istanbul extends Route {
         trackDistance = 3000;
 
         award = 6000;
+
+        random_event_multiplier = 1.1;
+
+        route_Info = "Route: Main Istanbul Route\n" +
+                "Entries: 4\n" +
+                "Prize money:" + award +  "\n" +
+                "Description: Istanbul has coastline roads. \n Weather can sometimes be bad.\n" + "Distance: " + trackDistance + "\n" +
+                "Fuel Stops: 4\n" +
+                "Difficulty: Medium";
     }
 
 

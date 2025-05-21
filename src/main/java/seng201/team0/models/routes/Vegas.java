@@ -12,6 +12,15 @@ public class Vegas extends Route {
         trackDistance = 4000;
 
         award = 10000;
+
+        random_event_multiplier = 1.2;
+
+        route_Info = "Route: Main Desert Route\n" +
+                "Entries: 4\n" +
+                "Prize money:" + award +  "\n" +
+                "Description: Hopefully no hurricanes in this dessert\n" + "Distance: " + trackDistance + "\n" +
+                "Fuel Stops: 4\n" +
+                "Difficulty: Medium";
     }
     @Override
     protected void initializeTrackSections() {

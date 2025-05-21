@@ -118,6 +118,7 @@ public class TestScreenController extends ScreenController{
     private Label trackLabel;
 
 
+
     @FXML
     private Label distanceLabel;
 
@@ -497,17 +498,17 @@ private void showRefuelDialog(String checkpoint) {
     }
 
     private void checkEvents(){
-        if (weatherService.weatherBad()) {
+        if (weatherService.weatherBad(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
             showWeatherDialog();
             return;
         }
         // Then check for crash events (second priority)
-        if (crashService.checkForCrash()) {
+        if (crashService.checkForCrash(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
             showCrashDialog();
             return;
         }
         // Finally check for stranger events (lowest priority)
-        if (strangerService.pickedUpStranger()) {
+        if (strangerService.pickedUpStranger(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
             showStrangerDialog();
         }
     }

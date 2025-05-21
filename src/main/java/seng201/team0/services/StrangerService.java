@@ -13,8 +13,8 @@ public class StrangerService {
         this.random = new Random();
     }
 
-    public boolean pickedUpStranger(){
-        double strangerChance = Math.abs(50);
+    public boolean pickedUpStranger(double multiplier){
+        double strangerChance = 50 * multiplier;
         double randomValue = random.nextDouble() * 100;
         boolean stranger = randomValue < strangerChance;
 

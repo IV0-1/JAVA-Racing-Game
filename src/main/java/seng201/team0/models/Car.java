@@ -10,7 +10,7 @@ public class Car {
     private double handling;
     private double reliability;
     private double fuelEconomy;
-    private static int cost = 0;
+    private int cost = 0;
     private String image;
 
 

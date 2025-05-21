@@ -13,9 +13,9 @@ public class WeatherService {
         this.random = new Random(SEED); // Using the same seed as other services for consistency
     }
 
-    public boolean weatherBad() {
+    public boolean weatherBad(double multiplier) {
         // 30% chance of bad weather
-        double badWeatherChance = 10.0;
+        double badWeatherChance = 10.0 * multiplier;
 
         // Generate random number between 0-100
         double randomValue = random.nextDouble() * 100;

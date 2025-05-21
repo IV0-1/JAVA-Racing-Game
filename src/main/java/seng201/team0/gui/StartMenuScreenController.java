@@ -58,6 +58,9 @@ public class StartMenuScreenController extends ScreenController {
     private Button startGameButton;
 
     @FXML
+    private Label routeInfo;
+
+    @FXML
     private Label seasonLabel;
 
 
@@ -100,11 +103,12 @@ public class StartMenuScreenController extends ScreenController {
     private void initialize() {
         updateHelloLabel();
         updateStats();
+
         Image image = new Image(getGameManager().getPlayer().getCarEquipped().getImage());
         carImage.setImage(image);
 
-        Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
-        routePhoto.setImage(route_image);
+        getGameManager().getPlayer().setRoutePicked(0);
+        updateRoute();
 
     }
 
@@ -122,6 +126,7 @@ public class StartMenuScreenController extends ScreenController {
         routePhoto.setImage(route_image);
 
         routeLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());
+        routeInfo.setText(getGameManager().getPlayer().getRoutePicked().getRoute_Info());
     }
 
     public void updateStats(){
