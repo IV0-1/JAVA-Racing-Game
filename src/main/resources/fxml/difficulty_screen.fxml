@@ -30,7 +30,7 @@
             <Font name="Yu Gothic Medium" size="18.0" />
          </font>
       </Label>
-      <Slider fx:id="seaseonSlider" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" snapToTicks="true" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+      <Slider fx:id="seaseonSlider" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" snapToTicks="true" value="5.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <padding>
             <Insets left="30.0" right="30.0" />
          </padding>

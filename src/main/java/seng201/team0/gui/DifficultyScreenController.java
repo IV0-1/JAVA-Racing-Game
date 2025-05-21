@@ -12,7 +12,11 @@ public class DifficultyScreenController extends ScreenController{
     @FXML
     private Slider seaseonSlider;
 
+
     @FXML void initialize(){
+
+        getGameManager().setSeasonLength((int) seaseonSlider.getValue());
+
         seaseonSlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observableValue, Number number, Number t1) {

@@ -12,7 +12,11 @@ import javafx.util.Duration;
 import seng201.team0.GameManager;
 import seng201.team0.services.CarService;
 import seng201.team0.models.Car;
+import seng201.team0.services.CrashService;
+import seng201.team0.services.StrangerService;
+import seng201.team0.services.WeatherService;
 
+import javax.swing.plaf.synth.SynthTextAreaUI;
 import java.util.Optional;
 
 public class TestScreenController extends ScreenController{
@@ -48,6 +52,16 @@ public class TestScreenController extends ScreenController{
     private boolean checkpoint25 = false;
     private boolean checkpoint50 = false;
     private boolean checkpoint75 = false;
+
+    //Track Crash/Stranger/Weather points
+    private boolean checkpoint10 = false;
+    private boolean checkpoint20 = false;
+    private boolean checkpoint30 = false;
+    private boolean checkpoint40 = false;
+    private boolean checkpoint60 = false;
+    private boolean checkpoint70 = false;
+    private boolean checkpoint80 = false;
+    private boolean checkpoint90 = false;
 
     //Break Down System
     private boolean playerBrokenDown = false;
@@ -111,14 +125,22 @@ public class TestScreenController extends ScreenController{
 
     private AnimationTimer gameLoop;
     private CarService carService;
+    private CrashService crashService;
+    private StrangerService strangerService;
+    private WeatherService weatherService;
 
 
     @FXML
     public void initialize() {
         carService = new CarService();
+        crashService = new CrashService(getGameManager().getPlayer().getCarEquipped());
+        strangerService = new StrangerService();
+        weatherService = new WeatherService();
 
         playerCar = getGameManager().getPlayer().getCarEquipped();
         playerSpeed = playerCar.getSpeed();
+
+
 
         // Initialize fuel based on car's fuel economy
         updateFuelDisplay();
@@ -137,20 +159,28 @@ public class TestScreenController extends ScreenController{
         double[] distances = {playerDistance, racer1Distance, racer2Distance, racer3Distance, racer4Distance};
         int[] places = {1, 1, 1, 1, 1}; // Initialize all to first place
 
-        // Calculate places based on distances (larger distance = better place)
-        for (int i = 0; i < distances.length; i++) {
-            for (int j = 0; j < distances.length; j++) {
-                if (distances[j] > distances[i]) {
-                    places[i]++; // If another racer is ahead, increment place (1st→2nd, etc.)
+        if(playerCar.getCurrentFuel() < 0){
+            playerPlace = 5;
+        } else {
+
+            // Calculate places based on distances (larger distance = better place)
+            for (int i = 0; i < distances.length; i++) {
+                for (int j = 0; j < distances.length; j++) {
+                    if (distances[j] > distances[i]) {
+                        places[i]++; // If another racer is ahead, increment place (1st→2nd, etc.)
+                    }
                 }
             }
+
+            // Update individual place variables
+            playerPlace = places[0];
+            racer1Place = places[1];
+            racer2Place = places[2];
+            racer3Place = places[3];
+            racer4Place = places[4];
+
+
         }
-        // Update individual place variables
-        playerPlace = places[0];
-        racer1Place = places[1];
-        racer2Place = places[2];
-        racer3Place = places[3];
-        racer4Place = places[4];
     }
 
     private void updateFuelDisplay() {
@@ -176,9 +206,18 @@ public class TestScreenController extends ScreenController{
         inTestGame = false;
 
         // Reset checkpoints
+        checkpoint10 = false;
+        checkpoint20 = false;
         checkpoint25 = false;
+        checkpoint30 = false;
+        checkpoint40 = false;
         checkpoint50 = false;
+        checkpoint60 = false;
+        checkpoint70 = false;
         checkpoint75 = false;
+        checkpoint80 = false;
+        checkpoint90 = false;
+
         playerPaused = false;
 
         gameLoop = new AnimationTimer() {
@@ -211,7 +250,7 @@ public class TestScreenController extends ScreenController{
                     racingTime += elapsedSeconds;
                     updateTestGameState(elapsedSeconds);
                     checkGameOver();
-                    checkRefuelPoints();
+                    checkPoints();
                 }
             }
         };
@@ -230,20 +269,6 @@ public class TestScreenController extends ScreenController{
             playerDistance += playerSpeed * elapsedTime;
             // Consume fuel when moving - improved calculation
             updateFuel(elapsedTime);
-        } else if (playerBrokenDown) {
-            // Handle breakdown repair
-            breakdownTimer += elapsedTime;
-            if (breakdownTimer >= breakdownRepairTime) {
-                playerBrokenDown = false;
-                breakdownTimer = 0;
-                Platform.runLater(() -> {
-                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Car Repaired");
-                    alert.setHeaderText("Your car has been repaired!");
-                    alert.setContentText("You can continue racing now.");
-                    alert.showAndWait();
-                });
-            }
         }
 
         racer1Distance += racer1Speed * elapsedTime;
@@ -259,7 +284,7 @@ public class TestScreenController extends ScreenController{
 
         // Update UI on JavaFX application thread
         Platform.runLater(() -> {
-            // Update progress bars (ensure values are between 0.0 and 1.0)
+            // Update progress bars
             playerProgressBar.setProgress(playerDistance/trackDistance);
             racer1ProgressBar.setProgress(racer1Distance/trackDistance);
             racer2ProgressBar.setProgress(racer2Distance/trackDistance);
@@ -284,35 +309,83 @@ public class TestScreenController extends ScreenController{
 
         playerCar.deductFuel(fuelUsed);
 
-        // Ensure fuel doesn't go below 0
-        if (playerCar.getCurrentFuel() < 0) {
-            playerCar.setCurrentFuel(0);
-            // If out of fuel, slow down the car significantly
-            playerSpeed = playerCar.getSpeed() * 0.3; // 30% of original speed
-        }
         // Update fuel bar
         Platform.runLater(this::updateFuelDisplay);
     }
 
-    private void checkRefuelPoints() {
+    /**
+     * Check refuel points at 25, 50, and 75 percent of each track.
+     */
+    private void checkPoints() {
         double progress = playerDistance / trackDistance;
 
-        // 25% checkpoint
-        if (!checkpoint25 && progress >= 0.25 && progress < 0.5) {
-            checkpoint25 = true;
-            showRefuelDialog("25%");
-        }
+        if (!gameOver){
 
-        // 50% checkpoint
-        if (!checkpoint50 && progress >= 0.5 && progress < 0.75) {
-            checkpoint50 = true;
-            showRefuelDialog("50%");
-        }
+            // 10% checkpoint
+            if (!checkpoint10 && progress >= 0.10 && progress < 0.20) {
+                checkpoint10 = true;
+                checkEvents();
+            }
 
-        // 75% checkpoint
-        if (!checkpoint75 && progress >= 0.75 && progress < 1.0) {
-            checkpoint75 = true;
-            showRefuelDialog("75%");
+            // 20% checkpoint
+            if (!checkpoint20 && progress >= 0.20 && progress < 0.30) {
+                checkpoint20 = true;
+                checkEvents();
+            }
+
+            // 25% checkpoint
+            if (!checkpoint25 && progress >= 0.25 && progress < 0.30) {
+                checkpoint25 = true;
+                showRefuelDialog("25%");
+            }
+
+            // 30% checkpoint
+            if (!checkpoint30 && progress >= 0.30 && progress < 0.40) {
+                checkpoint30 = true;
+                checkEvents();
+            }
+
+            // 40% checkpoint
+            if (!checkpoint40 && progress >= 0.40 && progress < 0.50) {
+                checkpoint40 = true;
+                checkEvents();
+            }
+
+            // 50% checkpoint
+            if (!checkpoint50 && progress >= 0.50 && progress < 0.60) {
+                checkpoint50 = true;
+                showRefuelDialog("50%");
+            }
+
+            // 60% checkpoint
+            if (!checkpoint60 && progress >= 0.60 && progress < 0.70) {
+                checkpoint60 = true;
+                checkEvents();
+            }
+
+            // 70% checkpoint
+            if (!checkpoint70 && progress >= 0.70 && progress < 0.75) {
+                checkpoint70 = true;
+                checkEvents();
+            }
+
+            // 75% checkpoint
+            if (!checkpoint75 && progress >= 0.75 && progress < 0.80) {
+                checkpoint75 = true;
+                showRefuelDialog("75%");
+            }
+
+            // 80% checkpoint
+            if (!checkpoint80 && progress >= 0.80 && progress < 0.90) {
+                checkpoint80 = true;
+                checkEvents();
+            }
+
+            // 90% checkpoint
+            if (!checkpoint90 && progress >= 0.90 && progress < 1.0) {
+                checkpoint90 = true;
+                checkEvents();
+            }
         }
     }
 
@@ -324,9 +397,8 @@ private void showRefuelDialog(String checkpoint) {
     // Create dialog in JavaFX thread
     Platform.runLater(() -> {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Refuel Opportunity");
+        alert.setTitle("Pitstop Refuel");
         alert.setHeaderText("You've reached " + checkpoint + " of the track!");
-        alert.setContentText("Do you want to refuel? It will take 2 seconds but your opponents will keep racing.");
 
         ButtonType yesButton = new ButtonType("Yes, refuel");
         ButtonType noButton = new ButtonType("No, continue racing");
@@ -340,16 +412,114 @@ private void showRefuelDialog(String checkpoint) {
             // User chose to continue without refueling
             playerPaused = false;
         }
-    });
-}
+        });
+    }
+
+    /**
+     * Handle Crash event
+     */
+    private void showCrashDialog(){
+
+            playerPaused = true;
+
+            Platform.runLater(() -> {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Crashhhhh!");
+                alert.setHeaderText("Your car crashed!");
+
+                ButtonType yesButton = new ButtonType("Call Repair!");
+                ButtonType noButton = new ButtonType("Retire");
+                alert.getButtonTypes().setAll(yesButton, noButton);
+
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == yesButton) {
+                    // User chose to refuel
+                    repairCar();
+                } else {
+                    gameOver = true;
+                    stopTestGameLoop();
+                    getGameManager().incrementRacesCompleted();
+                    getGameManager().startMenuEnter();
+                }
+            });
+    }
+
+    /**
+     * Handle Random Stranger event
+     */
+    private void showStrangerDialog(){
+
+            playerPaused = true;
+
+            Platform.runLater(() -> {
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Random Event!");
+                alert.setHeaderText("A Stranger has appeared!");
+
+                ButtonType yesButton = new ButtonType("Pick up and drop off");
+                ButtonType noButton = new ButtonType("Leave the person");
+                alert.getButtonTypes().setAll(yesButton, noButton);
+
+                Optional<ButtonType> result = alert.showAndWait();
+                if (result.isPresent() && result.get() == yesButton) {
+                    // User chose to refuel
+                    pickUpStranger();
+                } else {
+                    playerPaused = false;
+                }
+            });
+    }
+
+    /**
+     * Handle Weather Event
+     */
+    private void showWeatherDialog(){
+
+            playerPaused = true;
+            gameOver = true;
+
+            Platform.runLater(() -> {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Severe Weather Warning!");
+                alert.setHeaderText("Race is Cancelled!");
+                alert.setContentText("Due to dangerous weather conditions, all races have been cancelled.");
+
+                // Show alert and wait for user acknowledgment
+                alert.showAndWait();
+
+                // Stop the game loop
+                stopTestGameLoop();
+
+                // Return to the main menu or appropriate screen without counting this race
+                getGameManager().incrementRacesCompleted();
+                getGameManager().startMenuEnter();
+            });
+    }
+
+    private void checkEvents(){
+        if (weatherService.weatherBad()) {
+            showWeatherDialog();
+            return;
+        }
+        // Then check for crash events (second priority)
+        if (crashService.checkForCrash()) {
+            showCrashDialog();
+            return;
+        }
+        // Finally check for stranger events (lowest priority)
+        if (strangerService.pickedUpStranger()) {
+            showStrangerDialog();
+        }
+    }
+
 
     /**
     * Handle refueling the car
     */
     private void refuelCar() {
 
-    // Create a 2-second delay
-    PauseTransition pause = new PauseTransition(Duration.seconds(2));
+    // Create a 1-second delay
+    PauseTransition pause = new PauseTransition(Duration.seconds(1));
     pause.setOnFinished(event -> {
         // After delay, resume player movement
         playerPaused = false;
@@ -359,46 +529,47 @@ private void showRefuelDialog(String checkpoint) {
     pause.play();
     }
 
-    private void checkForRandomEvents(double elapsedTime) {
-        // Only check for breakdown if not already broken down or paused
-        if (!playerBrokenDown && !playerPaused && Math.random() < 0.0005) { // very small chance per frame
-            // Check against car reliability (higher reliability = less chance of breakdown)
-            double breakdownChance = 1.0 - (playerCar.getReliability() / 100.0);
-            if (Math.random() < breakdownChance) {
-                triggerBreakdown();
-            }
-        }
+    /**
+     * Handle refueling the car
+     */
+    private void repairCar() {
+        // Create a 4-second delay
+        PauseTransition pause = new PauseTransition(Duration.seconds(4));
+        pause.setOnFinished(event -> {
+            // After delay, resume player movement
+            playerPaused = false;
+        });
+        pause.play();
     }
 
-    private void triggerBreakdown() {
-        playerBrokenDown = true;
-        breakdownTimer = 0;
-
-        Platform.runLater(() -> {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Car Breakdown");
-            alert.setHeaderText("Your car has broken down!");
-            alert.setContentText(String.format(
-                    "Due to reliability issues, your car needs repairs.\n" +
-                            "Repairs will take %.1f seconds.\n" +
-                            "Your opponents will continue racing.",
-                    breakdownRepairTime));
-            alert.show();
+    private void pickUpStranger(){
+        // Create a 4-second delay
+        PauseTransition pause = new PauseTransition(Duration.seconds(4));
+        pause.setOnFinished(event -> {
+            // After delay, resume player movement
+            playerPaused = false;
+            getGameManager().getPlayer().addMoney(1000);
         });
+        pause.play();
     }
 
 
     private void checkGameOver() {
 
-        if (playerDistance > trackDistance) {
+        if (playerDistance > trackDistance || playerCar.getCurrentFuel() < 0) {
+
             gameOver = true;
             playerCar.setCurrentFuel(playerCar.getMaxFuel());
             getGameManager().setPrevious_race_placement(playerPlace);
+
             award = award/playerPlace;
             getGameManager().getPlayer().addMoney(award);
             getGameManager().setLastRaceAward(award);
+
             stopTestGameLoop();
+
             getGameManager().incrementRacesCompleted();
+
             int races = getGameManager().getRacesCompleted();
             int season = getGameManager().getSeasonLength();
             if (races >= season) {
@@ -406,7 +577,6 @@ private void showRefuelDialog(String checkpoint) {
             } else {
                 getGameManager().placementScreenEnter();
             }
-
         }
     }
 

@@ -26,7 +26,7 @@ public class CrashService {
         // Base chance (20%) minus reliability factor
         // For reliability 100, crash chance is 0%
         // For reliability 0, crash chance is 20%
-        double crashChance = 20.0 - (car.getReliability() / 5.0);
+        double crashChance = Math.abs(80.00 - car.getReliability());
 
         // Ensure crash chance is always at least 1% (even for very reliable cars)
         crashChance = Math.max(1.0, crashChance);
@@ -43,5 +43,4 @@ public class CrashService {
         }
         return crashes;
     }
-
 }

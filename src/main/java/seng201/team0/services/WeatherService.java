@@ -1,0 +1,32 @@
+package seng201.team0.services;
+
+import java.util.Random;
+
+import seng201.team0.models.*;
+
+public class WeatherService {
+
+    private Random random;
+    private static final int SEED = 201;
+
+    public WeatherService() {
+        this.random = new Random(SEED); // Using the same seed as other services for consistency
+    }
+
+    public boolean weatherBad() {
+        // 30% chance of bad weather
+        double badWeatherChance = 10.0;
+
+        // Generate random number between 0-100
+        double randomValue = random.nextDouble() * 100;
+
+        // Check if weather is bad
+        boolean isBadWeather = randomValue < badWeatherChance;
+
+        if (isBadWeather) {
+            System.out.println("Weather conditions are bad!");
+        }
+
+        return isBadWeather;
+    }
+}
