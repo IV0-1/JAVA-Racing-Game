@@ -4,9 +4,11 @@ import seng201.team0.models.Car;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
+/**
+ * Service class for generating randomized vehicle configurations.
+ * Provides methods to create cars with random attributes for game content generation.
+ */
 public class CarService {
-
 
     private final Random random;
 
@@ -30,8 +32,16 @@ public class CarService {
     }
 
     /**
-     * Generate a random car with random attributes
-     * @return a randomly generated Car
+     * Generates a random car configuration with attributes in following ranges:
+     *   Speed: 5-20<
+     *   Handling: 5-20
+     *   Reliability: 5-20
+     *   Fuel Economy: 5-20
+     *   Cost: $500-$2000
+     * Randomly selects from predefined:
+     *   Names: 12 humorous options
+     *   Images: 4 vehicle types
+     * @return New Car instance with randomized attributes
      */
     public Car getRandomCar() {
         Random random = new Random();
@@ -48,9 +58,9 @@ public class CarService {
     }
 
     /**
-     * Generate a list of random cars
-     * @param count the number of cars to generate
-     * @return a list of randomly generated cars
+     * Generates multiple random car configurations
+     * @param count Number of cars to create (1-∞)
+     * @return List of randomized Car objects
      */
     public List<Car> getRandomCars(int count) {
         List<Car> cars = new ArrayList<>();

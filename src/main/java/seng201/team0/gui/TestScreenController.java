@@ -14,10 +14,16 @@ import seng201.team0.services.CarService;
 import seng201.team0.models.Car;
 
 import java.util.Optional;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Controller class for the test racing screen that manages real-time race simulation.
+ * Handles car physics, opponent AI, fuel management, and random events. Extends
+ * {@link ScreenController} for common screen management functionality.
+ */
 public class TestScreenController extends ScreenController{
 
-
+    // Race state
+    // Player car state
     private Car playerCar;
     private Car racer1Car;
     private Car racer2Car;
@@ -62,7 +68,7 @@ public class TestScreenController extends ScreenController{
 
     public int award;
 
-
+    // UI Components
     @FXML
     private ProgressBar racer1ProgressBar;
 
@@ -108,11 +114,13 @@ public class TestScreenController extends ScreenController{
     private Label distanceLabel;
 
 
-
+    // Services
     private AnimationTimer gameLoop;
     private CarService carService;
 
-
+    /**
+     * Initializes race state and UI components
+     */
     @FXML
     public void initialize() {
         carService = new CarService();
@@ -131,7 +139,9 @@ public class TestScreenController extends ScreenController{
         updateLabels();
         startTestGameLoop();
     }
-
+    /**
+     * Calculates and updates race positions based on current distances
+     */
     private void updatePlaces() {
         // Create arrays to track racers and their distances
         double[] distances = {playerDistance, racer1Distance, racer2Distance, racer3Distance, racer4Distance};
@@ -152,7 +162,9 @@ public class TestScreenController extends ScreenController{
         racer3Place = places[3];
         racer4Place = places[4];
     }
-
+    /**
+     * Updates fuel gauge display with current fuel level and color coding
+     */
     private void updateFuelDisplay() {
         if (fuelBar != null) {
             double fuelPercentage = playerCar.getCurrentFuel() / playerCar.getMaxFuel();
@@ -168,7 +180,9 @@ public class TestScreenController extends ScreenController{
             }
         }
     }
-
+    /**
+     * Starts the core racing simulation loop
+     */
     private void startTestGameLoop(){
 
         stopTestGameLoop();
@@ -223,7 +237,10 @@ public class TestScreenController extends ScreenController{
             gameLoop.stop();
         }
     }
-
+    /**
+     * Updates all race progress and car states
+     * @param elapsedTime Time since last update in seconds
+     */
     private void updateTestGameState(double elapsedTime){
 
         if (!playerPaused && !playerBrokenDown) {
@@ -276,7 +293,10 @@ public class TestScreenController extends ScreenController{
             }
         });
     }
-
+    /**
+     * Manages fuel consumption and UI updates
+     * @param elapsedTime Time since last update in seconds
+     */
     private void updateFuel(double elapsedTime) {
         // Calculate fuel consumption based on speed and fuel economy
         // Fuel economy is km per liter, so higher is better
@@ -293,7 +313,9 @@ public class TestScreenController extends ScreenController{
         // Update fuel bar
         Platform.runLater(this::updateFuelDisplay);
     }
-
+    /**
+     * Checks player progress against refuel checkpoint milestones
+     */
     private void checkRefuelPoints() {
         double progress = playerDistance / trackDistance;
 
@@ -316,7 +338,10 @@ public class TestScreenController extends ScreenController{
         }
     }
 
-
+    /**
+     * Shows refuel confirmation dialog at track checkpoints
+     * @param checkpoint The percentage milestone reached (25%, 50%, 75%)
+     */
 private void showRefuelDialog(String checkpoint) {
     // Pause player's car
     playerPaused = true;
@@ -358,7 +383,10 @@ private void showRefuelDialog(String checkpoint) {
         });
     pause.play();
     }
-
+    /**
+     * Checks for random breakdown events based on car reliability
+     * @param elapsedTime Time since last update in seconds
+     */
     private void checkForRandomEvents(double elapsedTime) {
         // Only check for breakdown if not already broken down or paused
         if (!playerBrokenDown && !playerPaused && Math.random() < 0.0005) { // very small chance per frame
@@ -369,7 +397,9 @@ private void showRefuelDialog(String checkpoint) {
             }
         }
     }
-
+    /**
+     * Handles car breakdown scenario - stops player progress and initiates repair timer
+     */
     private void triggerBreakdown() {
         playerBrokenDown = true;
         breakdownTimer = 0;
@@ -387,7 +417,9 @@ private void showRefuelDialog(String checkpoint) {
         });
     }
 
-
+    /**
+     * Handles race completion and reward calculation
+     */
     private void checkGameOver() {
 
         if (playerDistance > trackDistance) {
@@ -410,7 +442,9 @@ private void showRefuelDialog(String checkpoint) {
         }
     }
 
-
+    /**
+     * Generates a random racers for player to versus with.
+     */
     private void generateRandomRacers() {
         // Generate random cars with different speeds for each racer
         racer1Car = carService.getRandomCar();
@@ -424,7 +458,7 @@ private void showRefuelDialog(String checkpoint) {
         racer3Speed = racer3Car.getSpeed();
         racer4Speed = racer4Car.getSpeed();
     }
-
+    // Set the label for the Npc and player as the names
     private void updateLabels(){
         playerLabel.setText(playerCar.getName());
         racer1Label.setText(racer1Car.getName());
@@ -440,12 +474,16 @@ private void showRefuelDialog(String checkpoint) {
     public TestScreenController(GameManager gameManager) {
         super(gameManager);
     }
-
+    /**
+     * @return Path to test screen FXML file
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/test_screen.fxml";
     }
-
+    /**
+     * @return Title for racing screen
+     */
     @Override
     protected String getTitle() {
         return "Racing Game";
