@@ -61,7 +61,7 @@ public class Player {
      * - Speed: 120
      * - Handling: 10
      * - Reliability: 10
-     * - Fuel Economy: 5 MPG
+     * - Fuel Economy: 5 Km/L
      * - Cost: 10
      * - Image: /images/silver_car.png
      */

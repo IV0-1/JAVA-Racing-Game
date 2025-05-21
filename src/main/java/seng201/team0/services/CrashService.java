@@ -12,8 +12,11 @@ public class CrashService {
     private boolean hasCrashed;
     private Random random;
     private Car car;
+
     /** Fixed randomization seed for consistent crash simulations */
     private static final int SEED = 201;
+
+
     /**
      * Creates crash service for a specific vehicle
      * @param car Vehicle to monitor for crash potential
@@ -23,18 +26,13 @@ public class CrashService {
         this.random = new Random(SEED);
         this.hasCrashed = false;
     }
+
     /**
      * Calculates and executes crash check with following probability formula:
-     *   Base crash chance: 20%
-     *   Reliability mitigation: 1% reduction per 5 reliability points
-     *   Minimum crash chance: 1%
-     * Crash state persists after first occurrence (can only crash once per instance)
-     *
-     * @return true if crash occurs, false otherwise
-     * @implNote Prints crash announcement to System.out on first crash
+     * Base crash chance: 80%
+     * @param multiplier
+     * @return
      */
-    public boolean checkForCrash() {
-
     public boolean checkForCrash(double multiplier) {
         if (hasCrashed) {
             return true; // Car already crashed

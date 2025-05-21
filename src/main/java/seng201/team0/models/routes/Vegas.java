@@ -9,7 +9,7 @@ public class Vegas extends Route {
         DARK_GRASS_COLOR = Color.rgb(133,92,15);
         SKY_COLOR = Color.rgb(247, 129, 15);
 
-        trackDistance = 4000;
+        trackDistance = 12000;
 
         award = 10000;
 

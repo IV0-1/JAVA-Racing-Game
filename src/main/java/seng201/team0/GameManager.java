@@ -113,11 +113,10 @@ public class GameManager {
      */
     public void setPlayer(String name){
         player = new Player(name);
-//        player.addCar(new Car("Basic 2", 10, 10, 10, 10, 10));
     }
 
     /**
-     * Create a new player with custom settings (fOR USE IN FUTURE)
+     * Create a new player with custom settings
      * @param name Player's name
      * @param seasonLength Season length
      * @param startingMoney Starting amount of money
