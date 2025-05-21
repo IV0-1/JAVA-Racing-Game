@@ -9,9 +9,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Controller class for the main menu screen that displays player stats, vehicle information,
+ * and route selection. Serves as the central hub for game preparation. Extends {@link ScreenController}
+ * for common screen management functionality.
+ */
 public class StartMenuScreenController extends ScreenController {
-
+    // UI Components
     @FXML
     private ImageView carImage;
 
@@ -63,10 +68,10 @@ public class StartMenuScreenController extends ScreenController {
     @FXML
     private Label seasonLabel;
 
-
+    // Route selection state
     int routeIndex = 0;
 
-
+    // Navigation handlers
     @FXML
     void onGarageClicked(ActionEvent event) {
         getGameManager().garageScreenEnter();
@@ -86,19 +91,27 @@ public class StartMenuScreenController extends ScreenController {
     void onTrackStartClicked(ActionEvent event) {
         getGameManager().gameScreenEnter();
     }
-
+    /**
+     * Cycles through available routes (left button)
+     * @param event The button click event
+     */
     @FXML
     void onLeftRouteClicked(ActionEvent event){
         routeIndex = (routeIndex - 1 + 3) % 3;
         updateRoute();
     }
-
+    /**
+     * Cycles through available routes (right button)
+     * @param event The button click event
+     */
     @FXML
     void onRightRouteClicked(ActionEvent event){
         routeIndex = (routeIndex + 1) % 3;
         updateRoute();
     }
-
+    /**
+     * Initializes UI components with player and vehicle data
+     */
     @FXML
     private void initialize() {
         updateHelloLabel();
@@ -112,14 +125,18 @@ public class StartMenuScreenController extends ScreenController {
 
     }
 
-
+    /**
+     * Updates player greeting label
+     */
     public void updateHelloLabel(){
         if (getGameManager().getPlayer() != null) {
             String playerName = getGameManager().getPlayer().getName();
             helloLabel.setText("Hello, " + playerName + "!");
         }
     }
-
+    /**
+     * Refreshes route display based on current selection
+     */
     public void updateRoute(){
         getGameManager().getPlayer().setRoutePicked(routeIndex);
         Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
@@ -128,7 +145,9 @@ public class StartMenuScreenController extends ScreenController {
         routeLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());
         routeInfo.setText(getGameManager().getPlayer().getRoutePicked().getRoute_Info());
     }
-
+    /**
+     * Updates all vehicle statistics and game state displays
+     */
     public void updateStats(){
         if (getGameManager().getPlayer() != null) {
             String carName = getGameManager().getPlayer().getCarEquipped().getName();
@@ -159,19 +178,23 @@ public class StartMenuScreenController extends ScreenController {
 
 
     /**
-     * Do all these 3 for each controller
-     * @param manager
+     * Constructs a StartMenuScreenController with game manager reference
+     * @param manager The game state manager
      */
     public StartMenuScreenController(GameManager manager)
     {
         super(manager);
     }
-
+    /**
+     * @return Path to start menu FXML file
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/start_menu.fxml";
     }
-
+    /**
+     * @return Title for start menu screen
+     */
     @Override
     protected String getTitle() {
         return "Start Menu Screen";

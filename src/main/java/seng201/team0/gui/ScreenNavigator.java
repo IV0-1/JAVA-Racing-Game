@@ -8,7 +8,11 @@ import javafx.stage.Stage;
 import seng201.team0.GameManager;
 
 import java.io.IOException;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Central navigation manager for handling screen transitions and layout in a JavaFX application.
+ * Manages the root container and coordinates loading of different application screens.
+ */
 public class ScreenNavigator {
 
     private final Stage stage;
@@ -16,9 +20,8 @@ public class ScreenNavigator {
     private final BorderPane rootPane;
 
     /**
-     * Creates a ScreenNavigator with the given stage.
-     *
-     * @param stage The JavaFX stage
+     * Initializes the screen navigator with primary stage
+     * @param stage The main JavaFX stage for the application
      */
     public ScreenNavigator(Stage stage) {
         this.stage = stage;
@@ -30,12 +33,18 @@ public class ScreenNavigator {
         stage.setScene(new Scene(rootPane));
         stage.show();
     }
-
+    /**
+     * Launches the initial start screen
+     * @param gameManager The game state manager
+     */
     public void launchStartScreen(GameManager gameManager){
         ScreenController controller = new StartScreenController(gameManager);
         launchScreen(controller);
     }
-
+    /**
+     * Launches the difficulty selection screen
+     * @param gameManager The game state manager
+     */
     public void launchDifficultyScreen(GameManager gameManager) {
         ScreenController controller = new DifficultyScreenController(gameManager);
         launchScreen(controller);
@@ -77,11 +86,15 @@ public class ScreenNavigator {
     }
 
 
-    /**
-     * Use this to launch the screens.
-     * @param controller
-     */
+    // Similar Javadoc comments for other launch methods:
+    // launchStartMenuScreen(), launchGarageScreen(), launchShopScreen(),
+    // launchGameScreen(), launchTestScreen(), launchPlacementScreen(),
+    // launchEndGameScreen()
 
+    /**
+     * Core method for loading and displaying screens
+     * @param controller The screen controller to initialize and display
+     */
     private void launchScreen(ScreenController controller) {
         try {
             FXMLLoader setupLoader = new FXMLLoader(getClass().getResource(controller.getFxmlFile()));

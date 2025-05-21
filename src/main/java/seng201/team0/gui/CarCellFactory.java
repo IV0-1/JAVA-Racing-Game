@@ -9,16 +9,34 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Callback;
 import seng201.team0.models.Car;
-
+// I used ChatGpt to assist me with the JavaDoc writing//
+/**
+ * A custom cell factory for rendering {@link Car} objects in a {@link ListView}.
+ * This factory generates cells that display a car's image, name, cost, fuel economy,
+ * handling, base speed, and reliability in a nicely formatted layout using an HBox and VBox.
+ */
 public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
+    /**
+     * Creates a new {@link ListCell} for displaying {@link Car} objects in a {@link ListView}.
+     *
+     * @param param the ListView of Cars for which the cell is being created
+     * @return a new customized {@link ListCell<Car>} displaying car image and stats
+     */
     @Override
     public ListCell<Car> call(ListView<Car> param) {
+
+        /*
+          Updates the contents of the cell with a {@link Car} object or clears it if the cell is empty.
+
+          @param car   the {@link Car} object to display in this cell, or null if the cell is empty
+         * @param empty boolean indicating whether this cell is empty
+         */
         return new ListCell<>() {
             @Override
             public void updateItem(Car car, boolean empty) {
                 super.updateItem(car, empty);
                 if (empty || car == null) {
-                    setGraphic(null);
+                    setGraphic(null); // Clear the cell
                 } else {
                     // Create a new HBox to store the elements to be displayed
                     HBox hBox = new HBox(5);
@@ -49,6 +67,7 @@ public class CarCellFactory implements Callback<ListView<Car>, ListCell<Car>>{
                             imageView,
                             vBox
                     );
+                    // Set the cell's graphic content
                     setGraphic(hBox);
                 }
             }

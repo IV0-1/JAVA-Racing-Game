@@ -1,42 +1,70 @@
 package seng201.team0.services;
 
 import seng201.team0.models.*;
-
-
 import java.util.ArrayList;
-
+/**
+ * The {@code Shop_Handler} class manages the shop system of the game.
+ * It handles the cars and parts available for purchase, and facilitates buying
+ * and selling operations involving a {@link Player}'s resources and inventory.
+ */
 public class Shop_Handler {
     private ArrayList<Car> carsForSale;
     private ArrayList<Part> partsForSale;
-
+    /**
+     * Constructs a default {@code Shop_Handler} with pre-defined cars and parts for sale.
+     * <p>Populates the shop with sample cars and parts including their stats and image paths.</p>
+     */
     public Shop_Handler(){
+        /** List of cars currently available for sale in the shop. */
         this.carsForSale = new ArrayList<>();
+        /** List of parts currently available for sale in the shop. */
         this.partsForSale = new ArrayList<>();
-        carsForSale.add(new Car("Vintage", 120, 40, 60, 20, 30000, "/images/vintage_car.png"));
-        carsForSale.add(new Car("Sports Car", 150, 60, 70, 30, 60000, "/images/sports_car.png"));
-        carsForSale.add(new Car("Rally Car", 180, 80, 80, 35, 100000, "/images/rally_car.png"));
-        carsForSale.add(new Car("Formula Car", 220, 100, 90, 40, 200000, "/images/formula_car.png"));
+        carsForSale.add(new Car("Vintage", 120, 40, 60, 20, 3, "/images/vintage_car.png"));
+        carsForSale.add(new Car("Sports Car", 150, 60, 70, 30, 6, "/images/sports_car.png"));
+        carsForSale.add(new Car("Rally Car", 180, 80, 80, 35, 10, "/images/rally_car.png"));
+        carsForSale.add(new Car("Formula Car", 220, 100, 90, 40, 20, "/images/formula_car.png"));
 
         partsForSale.add(new Engine("Engine Upgrade", 1000,100)); // Increases speed
         partsForSale.add(new Tank("Extra Fuel Tank", 1000, 100));  // Increases fuel
         partsForSale.add(new Body("Reinforced Body", 1000, 100));   // reliability
-        partsForSale.add(new Part.Suspension("Racing Suspension", 1000, 100));   // Increases handling
+        partsForSale.add(new Suspension("Racing Suspension", 1000, 100));   // Increases handling
 
     }
 
+    /**
+     * Constructs a {@code Shop_Handler} with custom lists of cars and parts for sale.
+     *
+     * @param cars  an {@code ArrayList<Car>} of cars to be available in the shop
+     * @param parts an {@code ArrayList<Part>} of parts to be available in the shop
+     */
     public Shop_Handler(ArrayList<Car> cars, ArrayList<Part> parts){
         this.carsForSale = cars;
         this.partsForSale = parts;
     };
-
+    /**
+     * Returns the list of cars currently available in the shop.
+     *
+     * @return an {@code ArrayList<Car>} of cars for sale
+     */
     public ArrayList<Car> getCarsForSale(){
       return carsForSale;
     };
-
+    /**
+     * Returns the list of parts currently available in the shop.
+     *
+     * @return an {@code ArrayList<Part>} of parts for sale
+     */
     public ArrayList<Part> getPartsForSale() {
         return partsForSale;
     }
-
+    /**
+     * Allows the specified player to purchase a car if they have enough money
+     * and do not already own it.
+     *
+     * @param player the {@link Player} attempting to purchase the car
+     * @param car    the {@link Car} the player wishes to purchase
+     * @return {@code true} if the purchase was successful, {@code false} otherwise
+     */
     public boolean buyCar(Player player, Car car){
         for (Car ownedCar : player.getCarsOwned()) {
             if (ownedCar.getName().equalsIgnoreCase(car.getName())) {
@@ -53,7 +81,13 @@ public class Shop_Handler {
         }
         return false;
     }
-
+    /**
+     * Allows the specified player to sell a car if it's not their last one.
+     *
+     * @param player the {@link Player} selling the car
+     * @param car    the {@link Car} to be sold
+     * @return {@code true} if the car was successfully sold, {@code false} otherwise
+     */
     public boolean sellCar(Player player, Car car) {
         if (player.getCarsOwned().size() <= 1) {
             System.out.println("You cannot sell your last car!");
@@ -65,11 +99,22 @@ public class Shop_Handler {
         player.removeCar(car);
         return true;
     }
-
+    /**
+     * Returns a string representation of the given car.
+     *
+     * @param car the {@link Car} to be viewed
+     * @return a {@code String} describing the car
+     */
     public String viewCar(Car car){
         return car.toString();
     }
-
+    /**
+     * Allows the specified player to purchase a part if they have enough money.
+     *
+     * @param player the {@link Player} attempting to buy the part
+     * @param part   the {@link Part} the player wishes to purchase
+     * @return {@code true} if the purchase was successful, {@code false} otherwise
+     */
     public boolean buyPart(Player player, Part part) {
         if (player.getMoney() >= part.getCost()) {
             player.deductMoney(part.getCost());
@@ -81,7 +126,12 @@ public class Shop_Handler {
         return false;
     }
 
-
+    /**
+     * Returns a string representation of the given part.
+     *
+     * @param part the {@link Part} to be viewed
+     * @return a {@code String} describing the part
+     */
     public String viewPart(Part part) {
         return part.toString();
     }

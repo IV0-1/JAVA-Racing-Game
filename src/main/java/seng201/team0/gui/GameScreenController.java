@@ -14,12 +14,17 @@ import seng201.team0.models.routes.Route;
 
 import java.util.HashSet;
 import java.util.Set;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Controller class for the main game screen that handles racing game visualization and logic.
+ * Manages game state, player input, track rendering, and game physics. Extends {@link ScreenController}
+ * to inherit screen management functionality.
+ */
 public class GameScreenController extends ScreenController{
-
+    // FXML UI Elements
     @FXML
     private Canvas gameCanvas;
-
+    // Game dimensions
     private GraphicsContext gc;
     private AnimationTimer gameLoop;
 
@@ -77,8 +82,8 @@ public class GameScreenController extends ScreenController{
     private double bestLapTime = Double.MAX_VALUE;
 
     /**
-     * Creates a new RacingGameScreenController with the given GameManager
-     * @param gameManager The game manager
+     * Constructs a new GameScreenController with the specified GameManager
+     * @param gameManager The game manager controlling application state
      */
     public GameScreenController(GameManager gameManager) {
         super(gameManager);
@@ -86,7 +91,9 @@ public class GameScreenController extends ScreenController{
         currentRoute = getGameManager().getPlayer().getRoutePicked();
         trackSections = currentRoute.getTrackSections();
     }
-
+    /**
+     * Initializes the game screen components and starts the game loop
+     */
     @FXML
     public void initialize() {
         gc = gameCanvas.getGraphicsContext2D();
@@ -108,17 +115,27 @@ public class GameScreenController extends ScreenController{
 
         });
     }
-
+    /**
+     * Handles key press events for player input
+     * @param event The KeyEvent triggered by keyboard input
+     */
     private void handleKeyPressed(KeyEvent event) {
         keysPressed.add(event.getCode());
         event.consume();
     }
 
+    /**
+     * Handles key release events for player input
+     * @param event The KeyEvent triggered by keyboard input
+     */
+
     private void handleKeyReleased(KeyEvent event) {
         keysPressed.remove(event.getCode());
         event.consume();
     }
-
+    /**
+     * Starts the main game animation loop
+     */
     private void startGameLoop() {
         gameLoop = new AnimationTimer() {
             private long lastUpdate = 0;
@@ -126,6 +143,7 @@ public class GameScreenController extends ScreenController{
 
             @Override
             public void handle(long now) {
+                // Implementation details omitted for brevity
                 if (lastUpdate == 0) {
                     lastUpdate = now;
                     return;
@@ -170,12 +188,19 @@ public class GameScreenController extends ScreenController{
         gameLoop.start();
     }
 
+    /**
+     * Stops the game animation loop
+     */
+
     public void stopGameLoop() {
         if (gameLoop != null) {
             gameLoop.stop();
         }
     }
-
+    /**
+     * Updates player controls based on keyboard input
+     * @param elapsedTime Time since last update in seconds
+     */
     private void updatePlayerControls(double elapsedTime) {
         // Handle key inputs
         if (keysPressed.contains(KeyCode.UP) || keysPressed.contains(KeyCode.W)) {
@@ -215,8 +240,12 @@ public class GameScreenController extends ScreenController{
         if (fPlayerCurvature > 2) fPlayerCurvature = 2;
         if (fPlayerCurvature < -2) fPlayerCurvature = -2;
     }
-
+    /**
+     * Updates game state including position, curvature, and lap tracking
+     * @param elapsedTime Time since last update in seconds
+     */
     private void updateGameState(double elapsedTime) {
+        // Implementation details omitted for brevity
         // Move car forward based on speed
         fDistance += fPlayerSpeed * 100.0 * elapsedTime;
 
@@ -247,7 +276,9 @@ public class GameScreenController extends ScreenController{
         // Set the track section (used for start/finish line coloring)
         nTrackSection = trackSection / 5;
     }
-
+    /**
+     * Checks game over conditions and handles collisions
+     */
     private void checkGameOver() {
         // Check if player is off the track (simple collision detection)
         double playerOffset = fPlayerCurvature;
@@ -257,7 +288,10 @@ public class GameScreenController extends ScreenController{
         }
         // Could add more game over conditions here
     }
-
+    /**
+     * Renders the track visualization
+     * @param gc GraphicsContext for drawing operations
+     */
     private void drawTrack(GraphicsContext gc) {
         // Draw sky
         gc.setFill(Color.LIGHTBLUE);
@@ -314,7 +348,10 @@ public class GameScreenController extends ScreenController{
             gc.fillRect(nRightGrass, nRow, screenWidth - nRightGrass, 1);
         }
     }
-
+    /**
+     * Draws the player's car
+     * @param gc GraphicsContext for drawing operations
+     */
     private void drawPlayer(GraphicsContext gc) {
         // Draw a simple car
         gc.setFill(currentRoute.SKY_COLOR);
@@ -342,7 +379,11 @@ public class GameScreenController extends ScreenController{
         gc.setFill(currentRoute.COLOR_YELLOW);
         gc.fillRect(carX + 5, carY + 3, carWidth - 10, 5);
     }
-
+    /**
+     * Draws heads-up display elements
+     * @param gc GraphicsContext for drawing operations
+     * @param totalTime Total elapsed game time in seconds
+     */
     private void drawHUD(GraphicsContext gc, double totalTime) {
         gc.setFill(Color.BLACK);
 
@@ -371,7 +412,9 @@ public class GameScreenController extends ScreenController{
             gc.fillText("GAME OVER", screenWidth / 2 - 50, screenHeight / 2);
         }
     }
-
+    /**
+     * Handles navigation back to garage screen
+     */
     @FXML
     private void onBackButtonClicked() {
         // Stop the game loop before navigating away
@@ -381,8 +424,8 @@ public class GameScreenController extends ScreenController{
     }
 
     /**
-     * Set the current route for the game
-     * @param route The route to use
+     * Sets the current racing route and resets game state
+     * @param route The Route configuration to use
      */
     public void setTrackRaceRoute(Route route) {
         this.currentRoute = route;
@@ -400,12 +443,16 @@ public class GameScreenController extends ScreenController{
         lapTime = 0;
         bestLapTime = Double.MAX_VALUE;
     }
-
+    /**
+     * @return Path to the FXML file for this screen
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/game_screen.fxml";
     }
-
+    /**
+     * @return Title of the game screen
+     */
     @Override
     protected String getTitle() {
         return "Racing Game";

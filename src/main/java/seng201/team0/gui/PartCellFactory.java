@@ -9,11 +9,26 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Callback;
 import seng201.team0.models.Part;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Custom cell factory for rendering {@link Part} objects in a {@link ListView}.
+ * Creates list cells that display part information with icons and formatted text.
+ * Implements {@link Callback} to provide specialized ListCell rendering.
+ */
 public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>{
+    /**
+     * Creates and returns a configured {@link ListCell} for displaying Part objects
+     * @param param The ListView requesting the cell
+     * @return ListCell<Part> configured to display part information
+     */
     @Override
     public ListCell<Part> call(ListView<Part> param) {
         return new ListCell<>() {
+            /**
+             * Updates the cell content based on the part item
+             * @param part The Part object to display or null
+             * @param empty Indicates if the cell represents empty space
+             */
             @Override
             public void updateItem(Part part, boolean empty) {
                 super.updateItem(part, empty);

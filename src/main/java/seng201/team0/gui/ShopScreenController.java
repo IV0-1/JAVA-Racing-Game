@@ -8,11 +8,16 @@ import seng201.team0.GameManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.services.Shop_Handler;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Controller class for the in-game shop screen that handles vehicle and part transactions.
+ * Manages buying/selling mechanics and inventory display. Extends {@link ScreenController}
+ * for common screen management functionality.
+ */
 public class ShopScreenController extends ScreenController {
-
+    // Core components
     private Shop_Handler shopService;
-
+    // FXML UI Elements
     @FXML
     private Label MoneyLabel;
 
@@ -30,22 +35,27 @@ public class ShopScreenController extends ScreenController {
 
     @FXML
     private Button backButton;
-
+    /**
+     * Constructs a ShopScreenController with game manager reference
+     * @param manager The game state manager
+     */
     public ShopScreenController(GameManager manager) {
         super(manager);
         shopService = new Shop_Handler();
     }
-
+    /**
+     * Initializes UI components and inventory lists
+     */
     @FXML
     public void initialize() {
         updateMoneyLabel();
-
+        // Configure list views with custom cell renderers
         carsOnSaleListView.setCellFactory(new CarCellFactory());
         partListView.setCellFactory(new PartCellFactory());
-
+        // Populate with shop inventory
         carsOnSaleListView.setItems(FXCollections.observableArrayList(shopService.getCarsForSale()));
         partListView.setItems(FXCollections.observableArrayList(shopService.getPartsForSale()));
-
+        // Set up mutual exclusive selection
         carsOnSaleListView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, newSelection) -> {
             if (newSelection != null) {
                 partListView.getSelectionModel().clearSelection();
@@ -58,7 +68,10 @@ public class ShopScreenController extends ScreenController {
             }
         });
     }
-
+    /**
+     * Handles purchase transactions for selected items
+     * @param event The button click event
+     */
     @FXML
     void onBuyClicked(ActionEvent event) {
         Car selectedCar = carsOnSaleListView.getSelectionModel().getSelectedItem();
@@ -101,7 +114,10 @@ public class ShopScreenController extends ScreenController {
             showAlert("No Selection", "Please select a car or part to buy.");
         }
     }
-
+    /**
+     * Handles sell transactions for selected items at 50% value
+     * @param event The button click event
+     */
     @FXML
     void onSellClicked(ActionEvent event) {
         Car selectedCar = carsOnSaleListView.getSelectionModel().getSelectedItem();
@@ -121,12 +137,17 @@ public class ShopScreenController extends ScreenController {
             showAlert("No Selection", "Please select a car or part to sell.");
         }
     }
-
+    /**
+     * Returns to start menu
+     * @param event The button click event
+     */
     @FXML
     void onBackClicked(ActionEvent event) {
         getGameManager().startMenuEnter();
     }
-
+    /**
+     * Updates money display from player state
+     */
     private void updateMoneyLabel() {
         double playerMoney = getGameManager().getPlayer().getMoney();
         MoneyLabel.setText("$" + String.format("%.2f", playerMoney));
@@ -135,17 +156,25 @@ public class ShopScreenController extends ScreenController {
     public void refreshMoneyDisplay() {
         updateMoneyLabel();
     }
-
+    /**
+     * @return Path to shop screen FXML file
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/shop.fxml";
     }
-
+    /**
+     * @return Title for shop screen
+     */
     @Override
     protected String getTitle() {
         return "Shop Screen";
     }
-
+    /**
+     * Displays informational alert dialog
+     * @param title Dialog title
+     * @param content Message content
+     */
     private void showAlert(String title, String content) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setHeaderText(null);

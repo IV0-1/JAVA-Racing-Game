@@ -15,55 +15,57 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Part;
 import seng201.team0.models.Player;
 import seng201.team0.services.Garage_Handler;
-
+// I used ChatGpt to assist me with writing JavaDoc//
+/**
+ * Controller class for the Garage screen that manages player inventory of cars and parts.
+ * Handles equipment management, sales transactions, and inventory display. Extends
+ * {@link ScreenController} for common screen management functionality.
+ */
 public class GarageScreenController extends ScreenController {
-
+    // Selection state
     private Car selectedCar;
     private Part selectedPart;
     private Garage_Handler garageHandler;
-
+    private Player player;
+    // FXML UI Elements
     @FXML
     private Button viewEquippedButton;
-
     @FXML
     private Label MoneyLabel;
-
     @FXML
     private ImageView carImage;
-
     @FXML
     private Button sellButton;
-
     @FXML
     private Button equipButton;
-
+    @FXML
+    private Button backButton;
+    // Inventory lists
     @FXML
     ListView<Car> carsOwnedListView;
-
     @FXML
     ListView<Part> partsOwnedListView;
-
     @FXML
     ListView<Object> CarWithEngineListView;
 
-    private Player player;
-
-    @FXML
-    private Button backButton;
-
+    /**
+     * Constructs a new GarageScreenController with the specified GameManager
+     * @param manager The game manager controlling application state
+     */
     public GarageScreenController(GameManager manager) {
         super(manager);
     }
-
+    /**
+     * Initializes UI components and sets up list views
+     */
     @FXML
     public void initialize() {
         this.garageHandler = new Garage_Handler(getGameManager().getPlayer());
         updateMoneyLabel();
-
+        // Set up list cell factories
         carsOwnedListView.setCellFactory(new CarCellFactory());
         partsOwnedListView.setCellFactory(new PartCellFactory());
         CarWithEngineListView.setCellFactory(listView -> new CarWithEngineCellFactory());
-
 
         refreshGarageLists();
 
@@ -71,22 +73,32 @@ public class GarageScreenController extends ScreenController {
             System.out.println("Car selection: " + carsOwnedListView.getSelectionModel().getSelectedItems());
         });
     }
-
+    /**
+     * Updates the money display label with current player funds
+     */
     private void updateMoneyLabel() {
         double playerMoney = getGameManager().getPlayer().getMoney();
         MoneyLabel.setText("$" + String.format("%.2f", playerMoney));
     }
-
+    /**
+     * Refreshes all inventory lists from player data
+     */
     private void refreshGarageLists() {
         carsOwnedListView.setItems(FXCollections.observableArrayList(garageHandler.getOwnedCars()));
         partsOwnedListView.setItems(FXCollections.observableArrayList(garageHandler.getOwnedParts()));
     }
-
+    /**
+     * Handles navigation back to start menu
+     * @param event The button click event
+     */
     @FXML
     void onBackClicked(ActionEvent event) {
         getGameManager().startMenuEnter();
     }
-
+    /**
+     * Displays equipped items for selected car
+     * @param event The button click event
+     */
     @FXML
     void onViewClicked(ActionEvent event){
         Car selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
@@ -101,8 +113,10 @@ public class GarageScreenController extends ScreenController {
         CarWithEngineListView.getItems().addAll(selectedCar.getEquippedParts()); // Add all parts
     }
 
-
-
+    /**
+     * Handles sale of selected items
+     * @param event The button click event
+     */
     @FXML
     void onSellClicked(ActionEvent event) {
         selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
@@ -148,8 +162,10 @@ public class GarageScreenController extends ScreenController {
         }
     }
 
-
-
+    /**
+     * Handles equipment management for selected items
+     * @param event The button click event
+     */
     @FXML
     void onEquipClicked(ActionEvent event) {
         selectedCar = carsOwnedListView.getSelectionModel().getSelectedItem();
@@ -200,7 +216,12 @@ public class GarageScreenController extends ScreenController {
     }
 
 
-
+    /**
+     * Displays an alert dialog to the user
+     * @param type The alert type (ERROR, WARNING, etc.)
+     * @param title The dialog title
+     * @param message The content message
+     */
     private void showAlert(AlertType type, String title, String message) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
@@ -209,15 +230,23 @@ public class GarageScreenController extends ScreenController {
         alert.showAndWait();
     }
 
+    /**
+     * Reloads the money from player object
+     * @params null
+     */
     public void refreshMoneyDisplay() {
         updateMoneyLabel();
     }
-
+    /**
+     * @return Path to the FXML file for this screen
+     */
     @Override
     protected String getFxmlFile() {
         return "/fxml/garage.fxml";
     }
-
+    /**
+     * @return Title of the garage screen
+     */
     @Override
     protected String getTitle() {
         return "Garage";
