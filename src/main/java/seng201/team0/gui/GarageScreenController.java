@@ -232,7 +232,7 @@ public class GarageScreenController extends ScreenController {
 
     /**
      * Reloads the money from player object
-     * @params null
+     *
      */
     public void refreshMoneyDisplay() {
         updateMoneyLabel();

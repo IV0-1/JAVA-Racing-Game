@@ -28,6 +28,7 @@ public class Player {
     private int season_length;
     private Car carEquipped;
     private Route routePicked;
+
     /**
      * Creates a new player with default starting assets
      * @param name Player's display name
@@ -42,6 +43,7 @@ public class Player {
 
         this.routePicked = routesList.get(0);
     }
+
     /**
      * Creates a new player with custom starting conditions
      * @param name Player's display name
@@ -71,6 +73,7 @@ public class Player {
         carsOwned.add(starterCar);
         this.carEquipped = starterCar;
     }
+
     /**
      * Populates the available routes list with default race tracks:
      * 1. Aranui
@@ -84,6 +87,7 @@ public class Player {
     }
 
     // Getters
+
     /**
      * Gets list of owned vehicles
      * @return ArrayList of {@link Car} objects
@@ -91,6 +95,7 @@ public class Player {
     public ArrayList<Car> getCarsOwned() {
         return carsOwned;
     }
+
     /**
      * Gets list of owned parts
      * @return ArrayList of {@link Part} objects
@@ -98,36 +103,42 @@ public class Player {
     public ArrayList<Part> getPartsOwned() {
         return partsOwned;
     }
+
     /**
      * @return List of available race routes
      */
     public ArrayList<Route> getRoutesList() {
         return routesList;
     }
+
     /**
      * @return Currently selected race route
      */
     public Route getRoutePicked() {
         return routePicked;
     }
+
     /**
      * @return Current amount of in-game currency
      */
     public int getMoney() {
         return money;
     }
+
     /**
      * @return Player's display name
      */
     public String getName() {
         return name;
     }
+
     /**
      * @return Currently equipped vehicle
      */
     public Car getCarEquipped() {
         return carEquipped;
     }
+
     /**
      * @return Number of races in current season
      */
@@ -211,14 +222,7 @@ public class Player {
     public boolean removeCar(Car car) {
         return carsOwned.remove(car);
     }
-    /**
-     * Removes part from player's inventory
-     * @param part Part to discard
-     * @return True if part was successfully removed
-     */
-    public boolean removePart(Part part) {
-        return partsOwned.remove(part);
-    }
+
     /**
      * Checks financial capacity for a transaction
      * @param cost Required amount
@@ -243,25 +247,7 @@ public class Player {
     public boolean ownsPart(Part part) {
         return partsOwned.contains(part);
     }
-    /**
-     * Calculates total value of car inventory
-     * @return Sum of all owned cars' base costs
-     */
-    public int getTotalCarValue() {
-        int total = 0;
-        for (Car car : carsOwned) {
-            total += car.getCost();
-        }
-        return total;
-    }
 
-    public int getTotalPartValue() {
-        int total = 0;
-        for (Part part : partsOwned) {
-            total += part.getCost();
-        }
-        return total;
-    }
     /**
      * Generates summary of player's current state
      * @return Formatted string containing:

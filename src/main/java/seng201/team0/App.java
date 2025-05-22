@@ -1,9 +1,5 @@
 package seng201.team0;
 
-import seng201.team0.gui.MainWindow;
-
-import java.util.ArrayList;
-
 import seng201.team0.gui.FXAppEntry;
 
 /**

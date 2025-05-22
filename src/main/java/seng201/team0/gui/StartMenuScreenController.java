@@ -143,7 +143,7 @@ public class StartMenuScreenController extends ScreenController {
         routePhoto.setImage(route_image);
 
         routeLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());
-        routeInfo.setText(getGameManager().getPlayer().getRoutePicked().getRoute_Info());
+        routeInfo.setText(getGameManager().getPlayer().getRoutePicked().getrouteInfo());
     }
     /**
      * Updates all vehicle statistics and game state displays

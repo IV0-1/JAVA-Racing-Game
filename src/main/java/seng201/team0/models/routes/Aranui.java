@@ -2,6 +2,9 @@ package seng201.team0.models.routes;
 
 import javafx.scene.paint.Color;
 
+/**
+ * Aranui Race Route
+ */
 public class Aranui extends Route {
 
     {
@@ -13,9 +16,9 @@ public class Aranui extends Route {
 
         award = 5000;
 
-        random_event_multiplier = 1.0;
+        randomEventMultiplier = 1.0;
 
-        route_Info = "Route: Main Subburb Route\n" +
+        routeInfo = "Route: Main Subburb Route\n" +
                 "Entries: 4\n" +
                 "Prize money:" + award +  "\n" +
                 "Description: This place has a lot of flat roads \nbut heaps of people.\n" + "Distance: " + trackDistance + "\n" +
@@ -23,6 +26,9 @@ public class Aranui extends Route {
                 "Difficulty: Easy";
     }
 
+    /**
+     * Initialise Aranui varabiles and track sections
+     */
     @Override
     protected void initializeTrackSections() {
         trackSections = new double[] {
@@ -34,7 +40,7 @@ public class Aranui extends Route {
                 0.0, 0.0, 0.0, 0.0, 0.0,       // Straight
         };
 
-        track_map = "/images/Aranui_Dela_Monza.png";
-        track_name = "Aranui Dela Monza";
+        trackMap = "/images/Aranui_Dela_Monza.png";
+        trackName = "Aranui Dela Monza";
     }
 }

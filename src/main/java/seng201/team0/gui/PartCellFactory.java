@@ -19,7 +19,7 @@ public class PartCellFactory implements Callback<ListView<Part>, ListCell<Part>>
     /**
      * Creates and returns a configured {@link ListCell} for displaying Part objects
      * @param param The ListView requesting the cell
-     * @return ListCell<Part> configured to display part information
+     *
      */
     @Override
     public ListCell<Part> call(ListView<Part> param) {

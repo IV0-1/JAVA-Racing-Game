@@ -13,9 +13,9 @@ public class Istanbul extends Route {
 
         award = 6000;
 
-        random_event_multiplier = 1.1;
+        randomEventMultiplier = 1.1;
 
-        route_Info = "Route: Main Istanbul Route\n" +
+        routeInfo = "Route: Main Istanbul Route\n" +
                 "Entries: 4\n" +
                 "Prize money:" + award +  "\n" +
                 "Description: Istanbul has coastline roads. \n Weather can sometimes be bad.\n" + "Distance: " + trackDistance + "\n" +
@@ -36,7 +36,7 @@ public class Istanbul extends Route {
                 1.0, 1.0, 0.0, 0.0, 0.0,
         };
 
-        track_map = "/images/Istanbul Circuit.png";
-        track_name = "Istanbul Circuit";
+        trackMap = "/images/Istanbul Circuit.png";
+        trackName = "Istanbul Circuit";
     }
 }

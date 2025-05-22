@@ -2,6 +2,9 @@ package seng201.team0.gui;
 
 import seng201.team0.GameManager;
 
+/**
+ * Screen Controller class used for controlling screens
+ */
 public abstract class ScreenController {
 
     private final GameManager gameManager;

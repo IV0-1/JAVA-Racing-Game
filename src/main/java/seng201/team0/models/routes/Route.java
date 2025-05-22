@@ -23,13 +23,13 @@ public abstract class Route {
 
     protected int trackDistance;
 
-    protected String route_Info;
+    protected String routeInfo;
 
-    protected String track_map;
+    protected String trackMap;
 
-    protected String track_name;
+    protected String trackName;
 
-    protected double random_event_multiplier;
+    protected double randomEventMultiplier;
 
     protected int award;
 
@@ -38,6 +38,9 @@ public abstract class Route {
         initializeTrackSections();
     }
 
+    /**
+     * Initialise given route with its tracks and variables
+     */
     protected abstract void initializeTrackSections();
 
     /**
@@ -56,25 +59,49 @@ public abstract class Route {
         return trackSections.length;
     }
 
+    /**
+     * Returns the track image
+     * @return trackMap
+     */
     public String getTrackImage(){
-        return track_map;
+        return trackMap;
     }
 
+    /**
+     * Returns the track's name
+     * @return trackName
+     */
     public String getTrackName(){
-        return track_name;
+        return trackName;
     }
 
+    /**
+     * Get Track distance
+     * @return trackDistance
+     */
     public int getTrackDistance(){return  trackDistance;}
 
+    /**
+     * Get award pf tracl
+     * @return award
+     */
     public int getAward(){
         return award;
     }
 
-    public String getRoute_Info(){
-        return route_Info;
+    /**
+     * Gets the description and info of track
+     * @return routeInfo
+     */
+    public String getrouteInfo(){
+        return routeInfo;
     }
 
-    public double getRandom_event_multiplier(){
-        return random_event_multiplier;
+    /**
+     * Return the multiplier of maps for events
+     * @return
+     */
+    public double getrandomEventMultiplier(){
+        return randomEventMultiplier;
     }
 }

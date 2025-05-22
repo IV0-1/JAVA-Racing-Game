@@ -272,6 +272,9 @@ public class TestScreenController extends ScreenController{
         gameLoop.start();
     }
 
+    /**
+     * Stops TestGame Loop
+     */
     public void stopTestGameLoop(){
         if (gameLoop != null) {
             gameLoop.stop();
@@ -521,17 +524,17 @@ private void showRefuelDialog(String checkpoint) {
     }
 
     private void checkEvents(){
-        if (weatherService.weatherBad(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
+        if (weatherService.weatherBad(getGameManager().getPlayer().getRoutePicked().getrandomEventMultiplier())) {
             showWeatherDialog();
             return;
         }
         // Then check for crash events (second priority)
-        if (crashService.checkForCrash(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
+        if (crashService.checkForCrash(getGameManager().getPlayer().getRoutePicked().getrandomEventMultiplier())) {
             showCrashDialog();
             return;
         }
         // Finally check for stranger events (lowest priority)
-        if (strangerService.pickedUpStranger(getGameManager().getPlayer().getRoutePicked().getRandom_event_multiplier())) {
+        if (strangerService.pickedUpStranger(getGameManager().getPlayer().getRoutePicked().getrandomEventMultiplier())) {
             showStrangerDialog();
         }
     }
@@ -585,6 +588,8 @@ private void showRefuelDialog(String checkpoint) {
         if (playerDistance > trackDistance || playerCar.getCurrentFuel() < 0) {
 
             gameOver = true;
+            stopTestGameLoop();
+
             playerCar.setCurrentFuel(playerCar.getMaxFuel());
             getGameManager().setPrevious_race_placement(playerPlace);
 
@@ -592,17 +597,18 @@ private void showRefuelDialog(String checkpoint) {
             getGameManager().getPlayer().addMoney(award);
             getGameManager().setLastRaceAward(award);
 
-            stopTestGameLoop();
-
             getGameManager().incrementRacesCompleted();
 
             int races = getGameManager().getRacesCompleted();
             int season = getGameManager().getSeasonLength();
-            if (races >= season) {
-                getGameManager().endScreenEnter();
-            } else {
-                getGameManager().placementScreenEnter();
-            }
+
+            Platform.runLater(() -> {
+                if (races > season) {
+                    getGameManager().endScreenEnter();
+                } else {
+                    getGameManager().placementScreenEnter();
+                }
+            });
         }
     }
 

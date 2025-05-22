@@ -16,16 +16,22 @@ import java.util.ArrayList;
 public class GameManager {
     /** Manages transitions between different game screens. */
     private final ScreenNavigator navigator;
+
     /** The current player of the game. */
     private Player player;
+
     /** The route or track configuration for the current season. */
     private Route current_route;
+
     /** The number of races in the current season. */
     private int season_length;
+
     /** The number of races the player has completed so far. */
     private int racesCompleted;
+
     /** Placement (e.g. 1st, 2nd, etc.) in the most recent race. */
     private int previous_race_placement;
+
     /** The monetary award earned in the last race. */
     private int lastRaceAward;
 
@@ -38,8 +44,10 @@ public class GameManager {
         Easy,
         Hard
     }
+
     /** The current difficulty setting (defaults to Easy). */
     private Difficulty myDifficulty = Difficulty.Easy;
+
     /**
      * Constructs a {@code GameManager} and launches the start screen.
      *
@@ -51,40 +59,50 @@ public class GameManager {
 
         current_route = new Aranui();
     }
+
     /** Navigates to the start menu screen. */
     public void startMenuEnter(){
         navigator.launchStartMenuScreen(this);
     }
+
     /** Navigates to the difficulty selection screen. */
     public void difficultyScreenEnter(){
         navigator.launchDifficultyScreen(this);
     }
+
     /** Navigates to the garage screen. */
     public void garageScreenEnter(){
         navigator.launchGarageScreen(this);
     }
+
     /** Navigates to the shop screen. */
     public void shopScreenEnter(){
         navigator.launchShopScreen(this);
     }
+
     /** Navigates to the main game/race screen. */
     public void gameScreenEnter(){
         navigator.launchGameScreen(this);
     }
+
     /** Navigates to the test screen (possibly for debugging or testing features). */
     public void testScreenEnter(){
         navigator.launchTestScreen(this);
     }
+
     /** Navigates to the placement/results screen after a race. */
     public void placementScreenEnter(){navigator.launchPlacementScreen(this);}
+
     /** Navigates to the end game screen (e.g., after season ends). */
     public void endScreenEnter(){
         navigator.launchEndGameScreen(this);
     }
+
     /** Quits the application. */
     public void onQuitRequested() {
         System.exit(0);
     }
+
     /**
      * Returns the screen navigator instance.
      *
@@ -97,12 +115,17 @@ public class GameManager {
 
     /**
      * GetPlayer
-     * @return
+     * @return player
      */
     public Player getPlayer(){
         return player;
     }
 
+
+    /**
+     * Get player's Season length
+     * @return seasonLength
+     */
     public int getSeasonLength(){
         return season_length;
     }
@@ -124,6 +147,7 @@ public class GameManager {
     public void setPlayer(String name, int seasonLength, int startingMoney) {
         player = new Player(name, seasonLength, startingMoney);
     }
+
     /**
      * Sets the total number of races for the season.
      *
@@ -132,6 +156,7 @@ public class GameManager {
     public void setSeasonLength(int season_length){
         this.season_length = season_length;
     }
+
     /**
      * Returns the current difficulty setting.
      *
@@ -140,10 +165,12 @@ public class GameManager {
     public Difficulty getMyDifficulty(){
         return myDifficulty;
     }
+
     /** Sets the difficulty to Easy mode. */
     public void setDifficultyEasy() {
         myDifficulty = Difficulty.Easy;
     }
+
     /** Sets the difficulty to Hard mode. */
     public void setDifficultyHard() {
         myDifficulty = Difficulty.Hard;
@@ -157,6 +184,7 @@ public class GameManager {
     public void setGameRoute(Route route) {
         current_route = route;
     }
+
     /**
      * Sets the placement (position) in the last race.
      *
@@ -165,6 +193,7 @@ public class GameManager {
     public void setPrevious_race_placement(int previous_race_placement){
         this.previous_race_placement = previous_race_placement;
     }
+
     /**
      * Gets the placement (position) from the last race.
      *
@@ -173,6 +202,7 @@ public class GameManager {
     public int getPrevious_race_placement(){
         return previous_race_placement;
     }
+
     /**
      * Sets the reward received after the most recent race.
      *
@@ -181,6 +211,7 @@ public class GameManager {
     public void setLastRaceAward(int lastRaceAward) {
         this.lastRaceAward = lastRaceAward;
     }
+
     /**
      * Returns the amount of money awarded from the last race.
      *
@@ -189,10 +220,12 @@ public class GameManager {
     public int getLastRaceAward(){
         return lastRaceAward;
     }
+
     /** Increments the number of races the player has completed by one. */
     public void incrementRacesCompleted(){
         racesCompleted++;
     }
+
     /**
      * Returns the total number of races completed by the player.
      *

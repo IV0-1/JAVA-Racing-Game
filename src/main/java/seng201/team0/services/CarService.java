@@ -27,13 +27,16 @@ public class CarService {
             "Batmomovile", "Turbo Jet", "Thunder Bolt", "Lightning"
     };
 
+    /**
+     * Car Service Constructor
+     */
     public CarService() {
         this.random = new Random();
     }
 
     /**
      * Generates a random car configuration with attributes in following ranges:
-     *   Speed: 5-20<
+     *   Speed: 80-140
      *   Handling: 5-20
      *   Reliability: 5-20
      *   Fuel Economy: 5-20
@@ -47,7 +50,7 @@ public class CarService {
         Random random = new Random();
 
         String name = carNames[random.nextInt(carNames.length)];
-        int speed = 80 + random.nextInt(90);  // Speed between 5-20
+        int speed = 80 + random.nextInt(60);  // Speed between 5-20
         int handling = 5 + random.nextInt(16);  // Handling between 5-20
         int reliability = 5 + random.nextInt(16);  // Reliability between 5-20
         int fuelEconomy = 5 + random.nextInt(16);  // Fuel economy between 5-20

@@ -153,9 +153,6 @@ public class ShopScreenController extends ScreenController {
         MoneyLabel.setText("$" + String.format("%.2f", playerMoney));
     }
 
-    public void refreshMoneyDisplay() {
-        updateMoneyLabel();
-    }
     /**
      * @return Path to shop screen FXML file
      */

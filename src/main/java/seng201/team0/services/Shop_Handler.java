@@ -9,16 +9,20 @@ import java.util.ArrayList;
  * and selling operations involving a {@link Player}'s resources and inventory.
  */
 public class Shop_Handler {
+
     private ArrayList<Car> carsForSale;
     private ArrayList<Part> partsForSale;
+
+
     /**
      * Constructs a default {@code Shop_Handler} with pre-defined cars and parts for sale.
      * <p>Populates the shop with sample cars and parts including their stats and image paths.</p>
      */
     public Shop_Handler(){
-        /** List of cars currently available for sale in the shop. */
+        // List of cars currently available for sale in the shop.
         this.carsForSale = new ArrayList<>();
-        /** List of parts currently available for sale in the shop. */
+
+        // List of parts currently available for sale in the shop.
         this.partsForSale = new ArrayList<>();
 
         Color vintage_color = Color.rgb(128, 0, 0);
@@ -47,6 +51,7 @@ public class Shop_Handler {
         this.carsForSale = cars;
         this.partsForSale = parts;
     };
+
     /**
      * Returns the list of cars currently available in the shop.
      *
@@ -55,6 +60,7 @@ public class Shop_Handler {
     public ArrayList<Car> getCarsForSale(){
       return carsForSale;
     };
+
     /**
      * Returns the list of parts currently available in the shop.
      *
@@ -63,6 +69,7 @@ public class Shop_Handler {
     public ArrayList<Part> getPartsForSale() {
         return partsForSale;
     }
+
     /**
      * Allows the specified player to purchase a car if they have enough money
      * and do not already own it.
@@ -81,12 +88,12 @@ public class Shop_Handler {
         if(player.getMoney() >= car.getCost()){
             player.deductMoney(car.getCost());
             System.out.println("New car!");
-//            player.addCar(car);
             this.carsForSale.remove(car);
             return true;
         }
         return false;
     }
+
     /**
      * Allows the specified player to sell a car if it's not their last one.
      *
@@ -105,6 +112,7 @@ public class Shop_Handler {
         player.removeCar(car);
         return true;
     }
+
     /**
      * Returns a string representation of the given car.
      *
@@ -114,6 +122,7 @@ public class Shop_Handler {
     public String viewCar(Car car){
         return car.toString();
     }
+
     /**
      * Allows the specified player to purchase a part if they have enough money.
      *

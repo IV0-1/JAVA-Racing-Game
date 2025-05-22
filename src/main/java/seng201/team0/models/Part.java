@@ -33,19 +33,26 @@ public abstract class Part {
 
     // Getters
     /**
-     * @return Display name of the part
+     * Returns name of Part
+     * @return name
      */
     public String getName() { return name; }
+
     /**
-     * @return The car statistic affected by this part
+     * Returns the stats affected by part
+     * @return statAffected
      */
     public String getStatAffected() { return statAffected; }
+
     /**
-     * @return The numerical value of this part's effect
+     * The numerical value of this part's effect
+     * @return AffectedValue
      */
     public int getAffectedValue() { return AffectedValue; }
+
     /**
-     * @return Purchase cost of the part
+     * Purchase cost of the part
+     * @return cost
      */
     public int getCost() { return cost; }
 

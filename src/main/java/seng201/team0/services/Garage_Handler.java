@@ -13,8 +13,10 @@ import java.util.List;
  * encapsulating operations such as listing owned assets and handling their sales.
  */
 public class Garage_Handler {
+
     /** The player whose garage is being managed. */
     private final Player player;
+
     /**
      * Constructs a {@code Garage_Handler} for a given player.
      *
@@ -23,6 +25,7 @@ public class Garage_Handler {
     public Garage_Handler(Player player) {
         this.player = player;
     }
+
     /**
      * Returns the list of cars owned by the player.
      *
@@ -31,6 +34,7 @@ public class Garage_Handler {
     public List<Car> getOwnedCars() {
         return player.getCarsOwned();
     }
+
     /**
      * Returns the list of parts owned by the player.
      *
@@ -39,6 +43,7 @@ public class Garage_Handler {
     public List<Part> getOwnedParts() {
         return player.getPartsOwned();
     }
+
     /**
      * Attempts to sell a car owned by the player.
      * If the car exists in the player's collection, it is removed and its cost
@@ -55,6 +60,7 @@ public class Garage_Handler {
         }
         return false;
     }
+
     /**
      * Attempts to sell a part owned by the player.
      * If the part exists in the player's inventory, it is removed and its cost

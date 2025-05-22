@@ -23,6 +23,8 @@ public class Car {
     private int cost = 0;
     private String image;
 
+    private List<Part> equippedParts = new ArrayList<>();
+
     private final ArrayList<Part> upgrades;
 
 
@@ -55,6 +57,17 @@ public class Car {
         this.currentFuel = maxFuel;
     }
 
+    /**
+     * Same constructor as before but includes bodyColor variable. Used for Player car.
+     * @param name of Car
+     * @param speed of Car
+     * @param handling of Car
+     * @param reliability of Car
+     * @param fuelEconomy of Car
+     * @param cost of Car
+     * @param image of Car
+     * @param body_color of Car
+     */
     public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image, Color body_color) {
         this.name = name;
         this.speed = speed;
@@ -83,26 +96,56 @@ public class Car {
 
 
     // Getters
-    /** @return Vehicle's display name */
+    /**
+     * Get Vehicle's display name
+     * @return name
+     * */
     public String getName() { return name; }
-    /** @return Current speed rating (0-100) */
+
+
+    /**
+     * Return Current speed rating of Car
+     * @return speed
+     * */
     public int getSpeed() { return speed; }
-    /** @return Current handling capability (0-100) */
+
+    /**
+     * Current handling capability (0-100)
+     * @return handling
+     **/
     public double getHandling() { return handling; }
-    /** @return Current reliability percentage (0-100) */
+
+    /**
+     * Current reliability percentage (0-100)
+     * @return reliability
+     **/
     public double getReliability() { return reliability; }
-    /** @return Fuel efficiency in miles per gallon */
+
+    /**
+     * Fuel efficiency in miles per gallon
+     * @return fuelEconomy
+     *
+     **/
     public double getFuelEconomy() { return fuelEconomy; }
-    /** @return Base purchase price */
+
+    /**
+     * Get Base purchase Price
+     * @return cost
+     * */
     public int getCost() { return cost; }
 
-
+    /**
+     * Get the car's current fuel
+     * @return currentFuel
+     */
     public double getCurrentFuel(){return currentFuel;}
+
     /**
      * Reduces fuel by specified amount
      * @param amount Gallons to deduct (must be positive)
      */
     public void deductFuel(double amount){this.currentFuel -= amount;}
+
     /**
      * Adds fuel to tank with overflow protection
      * @param amount Gallons to add (negative values ignored)
@@ -114,25 +157,56 @@ public class Car {
         }
     }
 
+    /**
+     * Gets the image of the car
+     * @return image
+     */
     public String getImage(){
         return image;
     }
 
+    /**
+     * Gets the max fuel of the car
+     * @return maxFuel
+     */
     public float getMaxFuel(){return (float) maxFuel;}
 
 
     // Setters
-    /** @param name New display name */
+
+    /**
+     * New display name
+     * @param name
+     * */
     public void setName(String name) { this.name = name; }
-    /** @param speed New speed value (0-100) */
+
+    /**
+     * New speed value (0-100)
+     *  @param speed
+     * */
     public void setSpeed(int speed) { this.speed = speed; }
-    /** @param handling New handling value (0-100) */
+
+    /**
+     * New handling value (0-100)
+     * @param handling */
     public void setHandling(int handling) { this.handling = handling; }
-    /** @param reliability New reliability percentage (0-100) */
+
+    /**
+     * New reliability percentage (0-100)
+     * @param reliability*/
     public void setReliability(int reliability) { this.reliability = reliability; }
-    /** @param fuelEconomy New fuel efficiency rating */
+
+    /**
+     * New fuel efficiency rating
+     *  @param fuelEconomy
+     * */
     public void setFuelEconomy(int fuelEconomy) { this.fuelEconomy = fuelEconomy; }
-    /** @param maxFuel New maximum fuel capacity */
+
+    /**
+     *  Change access modifier
+     * @param maxFuel
+     *
+     * */
     public void setMaxFuel(int maxFuel) {this.maxFuel = maxFuel;}
 
     /**
@@ -142,13 +216,16 @@ public class Car {
         double fuel = this.getMaxFuel();
         this.setCurrentFuel(fuel);
     }
-    //Current fuel of the player
+
+    /**
+     * Set tthe current fuel
+     * @param fuel
+     */
     public void setCurrentFuel(double fuel) {
         this.currentFuel = fuel;
     }
 
 
-    private List<Part> equippedParts = new ArrayList<>();
     /**
      * Equips a part to the vehicle
      * @param part {@link Part} to equip

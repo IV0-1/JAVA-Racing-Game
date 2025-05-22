@@ -1,5 +1,8 @@
 package seng201.team0.gui;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import seng201.team0.GameManager;
 // I used ChatGpt to assist me with writing JavaDoc//
 /**
@@ -10,13 +13,31 @@ import seng201.team0.GameManager;
 
 public class EndScreenController extends ScreenController{
 
+
+    @FXML
+    private Label endScreenLabel;
+
+    /**
+     * Initialize
+     */
+    @FXML
+    public void initialize(){
+        endScreenLabel.setText("You have earned " + getGameManager().getPlayer().getMoney() + " dollars for you grandchildren!");
+    }
+
+    @FXML
+    void onBackToStartClicked(ActionEvent event) {
+        getGameManager().difficultyScreenEnter();
+    }
+
+
+
     /**
      * Constructs a new EndScreenController with the specified GameManager.
      *
      * @param gameManager The GameManager instance that controls the game state and logic.
      *                    Must not be null.
      */
-
     public EndScreenController(GameManager gameManager) {
         super(gameManager);
     }

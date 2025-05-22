@@ -2,6 +2,9 @@ package seng201.team0.models.routes;
 
 import javafx.scene.paint.Color;
 
+/**
+ * Vegas Route Class
+ */
 public class Vegas extends Route {
 
     {
@@ -13,9 +16,9 @@ public class Vegas extends Route {
 
         award = 10000;
 
-        random_event_multiplier = 1.2;
+        randomEventMultiplier = 1.2;
 
-        route_Info = "Route: Main Desert Route\n" +
+        routeInfo = "Route: Main Desert Route\n" +
                 "Entries: 4\n" +
                 "Prize money:" + award +  "\n" +
                 "Description: Hopefully no hurricanes in this dessert\n" + "Distance: " + trackDistance + "\n" +
@@ -33,8 +36,8 @@ public class Vegas extends Route {
                 -1.0, 1.0, 1.0, 0.0, 0.0,       // Straight
         };
 
-        track_map = "/images/Las Vegas Strip.png";
-        track_name = "Las Vegas Strip";
+        trackMap = "/images/Las Vegas Strip.png";
+        trackName = "Las Vegas Strip";
 
     }
 

@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.*;
 import java.util.*;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 // I used ChatGpt to assist me with writing JavaDoc//
@@ -27,7 +28,7 @@ public class StartScreenController extends ScreenController {
     private Label validationMessage;
 
     // Regex pattern for validating name (letters and numbers only, no special characters)
-    private final Pattern validNamePattern = Pattern.compile("^[a-zA-Z0-9]+$");
+    private final Pattern validNamePattern = Pattern.compile("^[a-zA-Z0-9]+$", Pattern.CASE_INSENSITIVE);
 
     /**
      * Initializes UI state by disabling the start button and setting up listeners
@@ -57,30 +58,13 @@ public class StartScreenController extends ScreenController {
      * @return True if name is valid, false otherwise
      */
     private boolean isValidName(String name) {
+
+        Matcher matcher = validNamePattern.matcher(name);
         // Check length constraint (3-15 characters)
-        if (name.length() < 3 || name.length() > 15) {
+        if (!matcher.find() ||name.length() < 3 || name.length() > 15) {
             return false;
-        }
-
-        // Check for special characters
-        return validNamePattern.matcher(name).matches();
-    }
-
-    /**
-     * Displays a validation message by setting text on validationMessage label if it exists
-     *
-     * @param message The message to display
-     * @param show Whether to show or hide the message
-     */
-    private void displayValidationMessage(String message, boolean show) {
-        if (validationMessage != null) {
-            validationMessage.setText(message);
-            validationMessage.setVisible(show);
         } else {
-            // Just log to console if no label exists
-            if (show) {
-                System.out.println("Validation message: " + message);
-            }
+            return true;
         }
     }
 
@@ -96,27 +80,9 @@ public class StartScreenController extends ScreenController {
             StartButton.setDisable(false);
             // Reset error styling
             NameField.setStyle("-fx-border-color: inherit;");
-            // Hide validation message
-            displayValidationMessage("", false);
         } else {
             StartButton.setDisable(true);
-            // Add visual indication of invalid input
             NameField.setStyle("-fx-border-color: red;");
-
-            // Create appropriate error message based on validation failure
-            String errorMessage = "";
-            if (name.isEmpty()) {
-                errorMessage = "Name cannot be empty";
-            } else if (name.length() < 3 || name.length() > 15) {
-                errorMessage = "Name must be at least 3 characters long and cannot exceed 15 characters";
-            }
-            if (!validNamePattern.matcher(name).matches()) {
-                showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
-                return;
-
-            }
-            // Display validation message
-            displayValidationMessage(errorMessage, true);
         }
     }
 
@@ -127,9 +93,23 @@ public class StartScreenController extends ScreenController {
     @FXML
     void nameEntered(ActionEvent event) {
         String name = NameField.getText();
-        validateName(name);
-        StartButton.setDisable(true);
+        Matcher matcher = validNamePattern.matcher(name);
 
+        if (!matcher.find() || name.length() < 3 || name.length() > 15) {
+            StartButton.setDisable(true);
+            NameField.setStyle("-fx-border-color: red;");
+
+            if (name.isEmpty()){
+                showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name cannot be empty.");
+            } else if (name.length() < 3 || name.length() > 15) {
+                showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name must be at least 3 characters long and cannot exceed 15 characters");
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
+            }
+        } else {
+            getGameManager().setPlayer(name);
+            StartButton.setDisable(false);
+        }
     }
     /**
      * Handles game start initiation with final validation
@@ -137,24 +117,6 @@ public class StartScreenController extends ScreenController {
      */
     @FXML
     void onStartClicked(ActionEvent event) {
-//        String name = NameField.getText().trim();
-//
-//        // Final validation before proceeding
-//        if (name.length() < 3) {
-//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name must be at least 3 characters long.");
-//            return;
-//        }
-//
-//        if (name.length() > 15) {
-//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name cannot exceed 15 characters.");
-//            return;
-//        }
-//
-//        if (!validNamePattern.matcher(name).matches()) {
-//            showAlert(Alert.AlertType.ERROR, "Invalid Name", "Name can only contain letters and numbers.");
-//            return;
-//        }
-
         getGameManager().difficultyScreenEnter();
 
         System.out.println(NameField.getText());
