@@ -39,9 +39,6 @@ public class Vegas extends Route {
 
         trackMap = "/images/Las Vegas Strip.png";
         trackName = "Las Vegas Strip";
-        trackMapStream = getClass().getResourceAsStream(trackMap);
-        trackImage = new Image(trackMapStream);
-
     }
 
 }

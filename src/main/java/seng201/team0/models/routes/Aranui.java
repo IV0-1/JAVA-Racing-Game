@@ -43,8 +43,6 @@ public class Aranui extends Route {
 
 
         trackMap = "/images/Aranui_Dela_Monza.png";
-        trackMapStream = getClass().getResourceAsStream(trackMap);
         trackName = "Aranui Dela Monza";
-        trackImage = new Image(trackMapStream);
     }
 }
