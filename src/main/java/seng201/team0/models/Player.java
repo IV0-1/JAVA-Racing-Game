@@ -6,6 +6,7 @@ import seng201.team0.models.routes.Istanbul;
 import seng201.team0.models.routes.Route;
 import seng201.team0.models.routes.Vegas;
 
+import java.io.InputStream;
 import java.util.ArrayList;
 // I used ChatGpt to assist me with writing JavaDoc//
 /**
@@ -69,7 +70,7 @@ public class Player {
      * - Image: /images/silver_car.png
      */
     private void addStarterItems() {
-        Car starterCar = new Car("Fonda Hit", 120, 10, 10, 5, 10, "/images/silver_car.png", Color.rgb(102,102,153));
+        Car starterCar = new Car("Fonda Hit", 120, 10, 10, 5, 10, getClass().getResourceAsStream("/images/silver_car.png"), Color.rgb(102,102,153));
         carsOwned.add(starterCar);
         this.carEquipped = starterCar;
     }

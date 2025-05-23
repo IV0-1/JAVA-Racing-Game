@@ -2,8 +2,10 @@ package seng201.team0.models;
 
 import javafx.scene.paint.Color;
 
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.image.Image;
 // I used ChatGpt to assist me with writing JavaDoc//
 /**
  * Represents a vehicle with customizable attributes and upgrade capabilities.
@@ -21,7 +23,7 @@ public class Car {
     private double reliability;
     private double fuelEconomy;
     private int cost = 0;
-    private String image;
+    private Image image;
 
     private List<Part> equippedParts = new ArrayList<>();
 
@@ -39,15 +41,41 @@ public class Car {
      * @param reliability Base reliability percentage (0-100)
      * @param fuelEconomy Fuel efficiency rating (miles per gallon)
      * @param cost Base purchase price
-     * @param image Path to visual representation asset
+     * @param imageStream Path to visual representation asset
      */
-    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image) {
+    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, InputStream imageStream) {
         this.name = name;
         this.speed = speed;
         this.handling = handling;
         this.reliability = reliability;
         this.fuelEconomy = fuelEconomy;
-        this.image = image;
+        this.image = new Image(imageStream);
+        this.cost = cost;
+        this.upgrades = new ArrayList<>();
+
+        double targetRange = 1000.0;
+        this.maxFuel = targetRange / fuelEconomy;
+        this.maxFuel = Math.round(this.maxFuel);
+        this.currentFuel = maxFuel;
+    }
+
+    /**
+     *
+     * This constructor is used for service classes that don't need car image
+     *
+     * @param name of car
+     * @param speed of car
+     * @param handling of car
+     * @param reliability of car
+     * @param fuelEconomy of car
+     * @param cost of car
+     */
+    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost) {
+        this.name = name;
+        this.speed = speed;
+        this.handling = handling;
+        this.reliability = reliability;
+        this.fuelEconomy = fuelEconomy;
         this.cost = cost;
         this.upgrades = new ArrayList<>();
 
@@ -65,16 +93,16 @@ public class Car {
      * @param reliability of Car
      * @param fuelEconomy of Car
      * @param cost of Car
-     * @param image of Car
+     * @param imageStream of Car
      * @param body_color of Car
      */
-    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, String image, Color body_color) {
+    public Car(String name, int speed, int handling, int reliability, int fuelEconomy, int cost, InputStream imageStream, Color body_color) {
         this.name = name;
         this.speed = speed;
         this.handling = handling;
         this.reliability = reliability;
         this.fuelEconomy = fuelEconomy;
-        this.image = image;
+        this.image = new Image(imageStream);
         this.cost = cost;
         this.upgrades = new ArrayList<>();
 
@@ -161,7 +189,7 @@ public class Car {
      * Gets the image of the car
      * @return image
      */
-    public String getImage(){
+    public Image getImage(){
         return image;
     }
 

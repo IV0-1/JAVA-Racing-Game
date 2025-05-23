@@ -117,7 +117,7 @@ public class StartMenuScreenController extends ScreenController {
         updateHelloLabel();
         updateStats();
 
-        Image image = new Image(getGameManager().getPlayer().getCarEquipped().getImage());
+        Image image = getGameManager().getPlayer().getCarEquipped().getImage();
         carImage.setImage(image);
 
         getGameManager().getPlayer().setRoutePicked(0);

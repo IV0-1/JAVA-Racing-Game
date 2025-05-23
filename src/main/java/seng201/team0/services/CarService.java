@@ -55,9 +55,8 @@ public class CarService {
         int reliability = 5 + random.nextInt(16);  // Reliability between 5-20
         int fuelEconomy = 5 + random.nextInt(16);  // Fuel economy between 5-20
         int cost = 500 + random.nextInt(1500);  // Cost between 500-2000
-        String image = carImages[random.nextInt(carImages.length)];
 
-        return new Car(name, speed, handling, reliability, fuelEconomy, cost, image);
+        return new Car(name, speed, handling, reliability, fuelEconomy, cost);
     }
 
     /**
