@@ -21,12 +21,15 @@
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="DaBaby Race" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Team025: The Amazing Race" GridPane.columnIndex="1" GridPane.halignment="CENTER">
          <font>
-            <Font name="Times New Roman" size="24.0" />
+            <Font name="Yet R" size="36.0" />
          </font>
       </Text>
-      <Button fx:id="StartButton" mnemonicParsing="false" onAction="#onStartClicked" prefHeight="98.0" prefWidth="427.0" text="Start" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <Button fx:id="StartButton" mnemonicParsing="false" onAction="#onStartClicked" prefHeight="98.0" prefWidth="427.0" text="Start" GridPane.columnIndex="1" GridPane.rowIndex="2">
+         <font>
+            <Font name="Yet R" size="18.0" />
+         </font></Button>
       <Label text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
       <TextField fx:id="NameField" onAction="#nameEntered" promptText="What is your name?" GridPane.columnIndex="1" GridPane.rowIndex="1">
          <font>

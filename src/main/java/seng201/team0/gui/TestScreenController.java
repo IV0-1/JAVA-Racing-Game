@@ -3,6 +3,7 @@ package seng201.team0.gui;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -161,6 +162,10 @@ public class TestScreenController extends ScreenController{
         generateRandomRacers();
         updateLabels();
         startTestGameLoop();
+
+        Platform.runLater(() -> {
+            trackLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());
+        });
     }
     /**
      * Calculates and updates race positions based on current distances
@@ -561,7 +566,7 @@ private void showRefuelDialog(String checkpoint) {
      */
     private void repairCar() {
         // Create a 4-second delay
-        PauseTransition pause = new PauseTransition(Duration.seconds(4));
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
         pause.setOnFinished(event -> {
             // After delay, resume player movement
             playerPaused = false;
@@ -571,7 +576,7 @@ private void showRefuelDialog(String checkpoint) {
 
     private void pickUpStranger(){
         // Create a 4-second delay
-        PauseTransition pause = new PauseTransition(Duration.seconds(4));
+        PauseTransition pause = new PauseTransition(Duration.seconds(1));
         pause.setOnFinished(event -> {
             // After delay, resume player movement
             playerPaused = false;
@@ -610,6 +615,16 @@ private void showRefuelDialog(String checkpoint) {
                 }
             });
         }
+    }
+
+
+    @FXML
+    void onRetireClicked(ActionEvent event) {
+        gameOver = true;
+        stopTestGameLoop();
+        playerCar.setCurrentFuel(playerCar.getMaxFuel());
+        getGameManager().incrementRacesCompleted();
+        getGameManager().placementScreenEnter();
     }
 
     /**

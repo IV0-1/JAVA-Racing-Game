@@ -50,7 +50,7 @@ public class CarService {
         Random random = new Random();
 
         String name = carNames[random.nextInt(carNames.length)];
-        int speed = 80 + random.nextInt(60);  // Speed between 5-20
+        int speed = 80 + random.nextInt(60);  // Speed between 80 - 140
         int handling = 5 + random.nextInt(16);  // Handling between 5-20
         int reliability = 5 + random.nextInt(16);  // Reliability between 5-20
         int fuelEconomy = 5 + random.nextInt(16);  // Fuel economy between 5-20
