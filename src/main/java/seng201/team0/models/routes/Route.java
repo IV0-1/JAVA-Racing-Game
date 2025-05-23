@@ -1,6 +1,9 @@
 package seng201.team0.models.routes;
 
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
+
+import java.io.InputStream;
 
 public abstract class Route {
 
@@ -33,6 +36,10 @@ public abstract class Route {
 
     protected int award;
 
+    protected InputStream trackMapStream;
+
+    protected Image trackImage;
+
     // Constructor
     public Route() {
         initializeTrackSections();
@@ -63,8 +70,8 @@ public abstract class Route {
      * Returns the track image
      * @return trackMap
      */
-    public String getTrackImage(){
-        return trackMap;
+    public Image getTrackImage(){
+        return trackImage;
     }
 
     /**

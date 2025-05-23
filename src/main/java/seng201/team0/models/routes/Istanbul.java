@@ -1,5 +1,6 @@
 package seng201.team0.models.routes;
 
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 public class Istanbul extends Route {
@@ -38,5 +39,7 @@ public class Istanbul extends Route {
 
         trackMap = "/images/Istanbul Circuit.png";
         trackName = "Istanbul Circuit";
+        trackMapStream = getClass().getResourceAsStream(trackMap);
+        trackImage = new Image(trackMapStream);
     }
 }

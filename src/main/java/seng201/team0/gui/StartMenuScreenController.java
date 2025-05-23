@@ -139,7 +139,7 @@ public class StartMenuScreenController extends ScreenController {
      */
     public void updateRoute(){
         getGameManager().getPlayer().setRoutePicked(routeIndex);
-        Image route_image = new Image(getGameManager().getPlayer().getRoutePicked().getTrackImage());
+        Image route_image = getGameManager().getPlayer().getRoutePicked().getTrackImage();
         routePhoto.setImage(route_image);
 
         routeLabel.setText("Route: " + getGameManager().getPlayer().getRoutePicked().getTrackName());

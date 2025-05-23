@@ -1,5 +1,6 @@
 package seng201.team0.models.routes;
 
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 /**
@@ -40,7 +41,10 @@ public class Aranui extends Route {
                 0.0, 0.0, 0.0, 0.0, 0.0,       // Straight
         };
 
+
         trackMap = "/images/Aranui_Dela_Monza.png";
+        trackMapStream = getClass().getResourceAsStream(trackMap);
         trackName = "Aranui Dela Monza";
+        trackImage = new Image(trackMapStream);
     }
 }
